@@ -18,6 +18,7 @@ No project files were modified. Only this `agent-workspace/analysis/` folder was
 | [`05-next-architecture.md`](05-next-architecture.md) | The post-teacher architecture: student search, adaptive KD, full NSGA-II, edge validation, experiment matrix, budgets, and the phase-by-phase action plan. |
 | [`06-budget-phone-plan.md`](06-budget-phone-plan.md) | Budget-scoped plan: no energy, phone browser/WASM as the edge device, 50-candidate pilot search, and a $11–21 experiment budget. |
 | [`07-student-search-results.md`](07-student-search-results.md) | Measured 50-candidate NSGA-II/random results, KD ablation, and the honest claim boundary. |
+| [`08-plan-to-beat-base.md`](08-plan-to-beat-base.md) | Architecture notes from the teammate’s SE-inverted residual plus the teacher recipe, and the concrete plan to reach ≥94.55% at matched capacity. |
 
 ---
 

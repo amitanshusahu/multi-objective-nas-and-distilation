@@ -114,6 +114,25 @@ It is one seed and did not replicate at 600 epochs.
 
 ---
 
+## 5b. Trail 3 — 0.18 M SE-inverted residual, cached KD (stopped early)
+
+A single 0.18 M SE-inverted-residual model (`channels=(24,36,72,112)`, depths
+`(1,2,1,1)`, 180,946 params, 18.86 M MACs) was trained for 140/600 epochs with
+cached teacher logits + crop/flip and fixed KD α=0.8/T=10/no T².
+
+| Metric | Value |
+|---|---:|
+| Best raw val | 81.60% |
+| Best EMA val | 80.34% (epoch 134) |
+| Last train CE | ~0.925 |
+| Last KD KL | ~0.0054 |
+
+The run was stopped because validation plateaued around 80–82% and could not
+reach 93%. The cached-logit/weak-aug path is not sufficient for this block.
+A zero-init bug in non-residual blocks was found and fixed during the run.
+No final test metrics exist. See
+`../results/trail-3-se-inverted-residual/README.md`.
+
 ## 6. Comparison with the base paper
 
 | Item | Base paper | Trail 1 (200) | Trail 2 (600) |

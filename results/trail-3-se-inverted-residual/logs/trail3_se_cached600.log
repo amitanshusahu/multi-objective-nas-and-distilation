@@ -1,0 +1,59 @@
+✓ Initialized. View run at 
+https://modal.com/apps/amitanshusahu/main/ap-4iLPDTFla8jjxxj1wrMXxL
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search/modal_t
+│   rail3.py
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search
+└── ✓ Created Function run_trail3.
+RUN /usr/local/bin/python -u -m student_search.train_se_trail3 --run-name trail3_se_cached600 --epochs 600 --batch-size 128 --seed 1 --output-dir /checkpoints/cifar10/trail3_se_cached600 --data-root /data/cifar --teacher-path /teacher/cifar10/cifar10_a100/best.pt --cached-kd
+CONFIG se_d1-2-1-1_c24-36-72-112_k3-3-5-5_e4-4-4-4_se1_dil1-1-1-1
+PROFILE {"params": 180946, "macs": 18863968, "flops": 37727936, "size_bytes": 776966}
+CACHED_KD logits=(50000, 10)
+DATA train=45000 val=5000 test=10000
+EPOCH 001/600 lr=0.04000 loss=1.8445 ce=2.3028 kl=0.0114 val_raw=0.1002 val_ema=0.0942 best=0.0942
+EPOCH 002/600 lr=0.06000 loss=1.8447 ce=2.3030 kl=0.0114 val_raw=0.0976 val_ema=0.0942 best=0.0942
+EPOCH 003/600 lr=0.08000 loss=1.8449 ce=2.3032 kl=0.0114 val_raw=0.1002 val_ema=0.0942 best=0.0942
+EPOCH 004/600 lr=0.10000 loss=1.8450 ce=2.3034 kl=0.0114 val_raw=0.0942 val_ema=0.0942 best=0.0942
+EPOCH 005/600 lr=0.10000 loss=1.8451 ce=2.3036 kl=0.0114 val_raw=0.1000 val_ema=0.0942 best=0.0942
+EPOCH 006/600 lr=0.10000 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1028 val_ema=0.0942 best=0.0942
+EPOCH 007/600 lr=0.10000 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.0942 val_ema=0.0942 best=0.0942
+EPOCH 008/600 lr=0.09999 loss=1.8454 ce=2.3039 kl=0.0114 val_raw=0.1014 val_ema=0.0942 best=0.0942
+EPOCH 009/600 lr=0.09999 loss=1.8451 ce=2.3035 kl=0.0114 val_raw=0.1024 val_ema=0.0942 best=0.0942
+EPOCH 010/600 lr=0.09998 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1028 val_ema=0.0942 best=0.0942
+EPOCH 011/600 lr=0.09997 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.0942 val_ema=0.0942 best=0.0942
+EPOCH 012/600 lr=0.09997 loss=1.8454 ce=2.3039 kl=0.0114 val_raw=0.1014 val_ema=0.0942 best=0.0942
+EPOCH 013/600 lr=0.09996 loss=1.8454 ce=2.3040 kl=0.0114 val_raw=0.1002 val_ema=0.0942 best=0.0942
+EPOCH 014/600 lr=0.09994 loss=1.8454 ce=2.3039 kl=0.0114 val_raw=0.1008 val_ema=0.0942 best=0.0942
+EPOCH 015/600 lr=0.09993 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.1014 val_ema=0.0942 best=0.0942
+EPOCH 016/600 lr=0.09992 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.1000 val_ema=0.0942 best=0.0942
+EPOCH 017/600 lr=0.09990 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1064 val_ema=0.0942 best=0.0942
+EPOCH 018/600 lr=0.09988 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.0976 val_ema=0.0942 best=0.0942
+EPOCH 019/600 lr=0.09986 loss=1.8454 ce=2.3039 kl=0.0114 val_raw=0.1000 val_ema=0.0942 best=0.0942
+EPOCH 020/600 lr=0.09984 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1024 val_ema=0.0942 best=0.0942
+EPOCH 021/600 lr=0.09982 loss=1.8451 ce=2.3035 kl=0.0114 val_raw=0.0942 val_ema=0.0942 best=0.0942
+EPOCH 022/600 lr=0.09980 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1024 val_ema=0.0942 best=0.0942
+EPOCH 023/600 lr=0.09977 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.0942 val_ema=0.0942 best=0.0942
+EPOCH 024/600 lr=0.09975 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1002 val_ema=0.0942 best=0.0942
+EPOCH 025/600 lr=0.09972 loss=1.8454 ce=2.3039 kl=0.0114 val_raw=0.0942 val_ema=0.0942 best=0.0942
+EPOCH 026/600 lr=0.09969 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1024 val_ema=0.0942 best=0.0942
+EPOCH 027/600 lr=0.09966 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.0942 val_ema=0.0942 best=0.0942
+EPOCH 028/600 lr=0.09963 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.1014 val_ema=0.0942 best=0.0942
+EPOCH 029/600 lr=0.09960 loss=1.8451 ce=2.3035 kl=0.0114 val_raw=0.1008 val_ema=0.0942 best=0.0942
+EPOCH 030/600 lr=0.09957 loss=1.8453 ce=2.3037 kl=0.0114 val_raw=0.1002 val_ema=0.0942 best=0.0942
+EPOCH 031/600 lr=0.09953 loss=1.8451 ce=2.3035 kl=0.0114 val_raw=0.1000 val_ema=0.0942 best=0.0942
+EPOCH 032/600 lr=0.09949 loss=1.8454 ce=2.3039 kl=0.0114 val_raw=0.1028 val_ema=0.0942 best=0.0942
+EPOCH 033/600 lr=0.09945 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1014 val_ema=0.0942 best=0.0942
+EPOCH 034/600 lr=0.09942 loss=1.8453 ce=2.3037 kl=0.0114 val_raw=0.1014 val_ema=0.0942 best=0.0942
+EPOCH 035/600 lr=0.09937 loss=1.8451 ce=2.3035 kl=0.0114 val_raw=0.1014 val_ema=0.0942 best=0.0942
+EPOCH 036/600 lr=0.09933 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1002 val_ema=0.0942 best=0.0942
+EPOCH 037/600 lr=0.09929 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.0976 val_ema=0.0942 best=0.0942
+EPOCH 038/600 lr=0.09924 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.1008 val_ema=0.0942 best=0.0942
+EPOCH 039/600 lr=0.09920 loss=1.8452 ce=2.3036 kl=0.0114 val_raw=0.0942 val_ema=0.0942 best=0.0942
+EPOCH 040/600 lr=0.09915 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.0942 val_ema=0.0942 best=0.0942
+EPOCH 041/600 lr=0.09910 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.1028 val_ema=0.0942 best=0.0942
+EPOCH 042/600 lr=0.09905 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1024 val_ema=0.0942 best=0.0942
+EPOCH 043/600 lr=0.09900 loss=1.8453 ce=2.3038 kl=0.0114 val_raw=0.1014 val_ema=0.0942 best=0.0942
+EPOCH 044/600 lr=0.09894 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.1028 val_ema=0.0942 best=0.0942
+EPOCH 045/600 lr=0.09889 loss=1.8452 ce=2.3037 kl=0.0114 val_raw=0.1008 val_ema=0.0942 best=0.0942
