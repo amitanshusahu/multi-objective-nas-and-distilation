@@ -1,0 +1,25 @@
+✓ Initialized. View run at 
+https://modal.com/apps/amitanshusahu/main/ap-ADzsGlizDFo8uTt8let0Sl
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search/modal_s
+│   earch.py
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search
+└── ✓ Created Function search.
+RUN /usr/local/bin/python -u -m student_search.run_search --dataset cifar10 --method nsga2 --candidates 50 --population 10 --generations 5 --epochs 25 --seed 1 --output-dir /checkpoints/cifar10/nsga2_pilot --data-root /data/cifar --teacher-root /teacher --train-limit 0 --val-limit 0 --max-minutes 90.0
+Device: cuda
+Valid configs: 128
+Capacity bounds: 1,834 – 289,382 params
+Data: train=45000 val=5000 test=10000
+Teacher logits: train=(50000, 10) test=(10000, 10)
+[nsga2 init 1/10] {"channels": [48], "depth": 1, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/25 loss=1.4571 val=0.3804 best=0.3804
+    epoch 02/25 loss=1.3534 val=0.4200 best=0.4200
+    epoch 03/25 loss=1.3101 val=0.4312 best=0.4312
+    epoch 04/25 loss=1.2860 val=0.4320 best=0.4320
+    epoch 05/25 loss=1.2671 val=0.4370 best=0.4370
+    epoch 06/25 loss=1.2549 val=0.4776 best=0.4776
+    epoch 07/25 loss=1.2439 val=0.4798 best=0.4798
+    epoch 08/25 loss=1.2344 val=0.4934 best=0.4934
+    epoch 09/25 loss=1.2276 val=0.4678 best=0.4934

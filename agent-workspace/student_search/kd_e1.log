@@ -1,0 +1,235 @@
+✓ Initialized. View run at 
+https://modal.com/apps/amitanshusahu/main/ap-smRK8PNGNJfSMQWQp7oeFn
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search/modal_s
+│   earch.py
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search
+├── ✓ Created Function search.
+├── ✓ Created Function finalize_run.
+└── ✓ Created Function kd_ablation_run.
+RUN /usr/local/bin/python -u -m student_search.run_kd_ablation --dataset cifar10 --variants ce,fixed,adaptive,reversed --epochs 50 --seeds 1,2 --output-dir /checkpoints/cifar10/kd_e1_default --data-root /data/cifar --teacher-root /teacher --workers 4 --evaluate-test
+config=StudentConfig(depth=3, channels=(32, 64, 128), kernel=3, op='regular', se=False) params=104,042 adaptive_alpha=0.413 variants=['ce', 'fixed', 'adaptive', 'reversed'] seeds=[1, 2]
+
+=== ce seed=1 alpha=1.000 ===
+    epoch 01/50 loss=1.6471 val=0.5210 best=0.5210
+    epoch 02/50 loss=1.3957 val=0.6056 best=0.6056
+    epoch 03/50 loss=1.2904 val=0.6492 best=0.6492
+    epoch 04/50 loss=1.2221 val=0.6298 best=0.6492
+    epoch 05/50 loss=1.1762 val=0.6844 best=0.6844
+    epoch 06/50 loss=1.1441 val=0.7302 best=0.7302
+    epoch 07/50 loss=1.1194 val=0.7002 best=0.7302
+    epoch 08/50 loss=1.1003 val=0.7114 best=0.7302
+    epoch 09/50 loss=1.0855 val=0.6932 best=0.7302
+    epoch 10/50 loss=1.0732 val=0.7006 best=0.7302
+    epoch 11/50 loss=1.0612 val=0.7432 best=0.7432
+    epoch 12/50 loss=1.0502 val=0.7674 best=0.7674
+    epoch 13/50 loss=1.0439 val=0.6812 best=0.7674
+    epoch 14/50 loss=1.0352 val=0.7296 best=0.7674
+    epoch 15/50 loss=1.0288 val=0.7654 best=0.7674
+    epoch 16/50 loss=1.0238 val=0.7716 best=0.7716
+    epoch 17/50 loss=1.0177 val=0.7592 best=0.7716
+    epoch 18/50 loss=1.0158 val=0.7876 best=0.7876
+    epoch 19/50 loss=1.0083 val=0.7352 best=0.7876
+    epoch 20/50 loss=1.0009 val=0.6990 best=0.7876
+    epoch 21/50 loss=0.9941 val=0.7728 best=0.7876
+    epoch 22/50 loss=0.9932 val=0.7760 best=0.7876
+    epoch 23/50 loss=0.9871 val=0.7706 best=0.7876
+    epoch 24/50 loss=0.9819 val=0.7490 best=0.7876
+    epoch 25/50 loss=0.9804 val=0.7662 best=0.7876
+    epoch 26/50 loss=0.9730 val=0.8040 best=0.8040
+    epoch 27/50 loss=0.9689 val=0.7854 best=0.8040
+    epoch 28/50 loss=0.9662 val=0.7868 best=0.8040
+    epoch 29/50 loss=0.9611 val=0.8124 best=0.8124
+    epoch 30/50 loss=0.9558 val=0.7906 best=0.8124
+    epoch 31/50 loss=0.9508 val=0.7936 best=0.8124
+    epoch 32/50 loss=0.9472 val=0.8118 best=0.8124
+    epoch 33/50 loss=0.9409 val=0.8136 best=0.8136
+    epoch 34/50 loss=0.9373 val=0.8234 best=0.8234
+    epoch 35/50 loss=0.9331 val=0.7946 best=0.8234
+    epoch 36/50 loss=0.9261 val=0.8156 best=0.8234
+    epoch 37/50 loss=0.9195 val=0.8294 best=0.8294
+    epoch 38/50 loss=0.9166 val=0.8234 best=0.8294
+    epoch 39/50 loss=0.9146 val=0.8346 best=0.8346
+    epoch 40/50 loss=0.9094 val=0.8334 best=0.8346
+    epoch 41/50 loss=0.9051 val=0.8370 best=0.8370
+    epoch 42/50 loss=0.8990 val=0.8410 best=0.8410
+    epoch 43/50 loss=0.8950 val=0.8464 best=0.8464
+    epoch 44/50 loss=0.8937 val=0.8452 best=0.8464
+    epoch 45/50 loss=0.8899 val=0.8444 best=0.8464
+    epoch 46/50 loss=0.8864 val=0.8434 best=0.8464
+    epoch 47/50 loss=0.8834 val=0.8456 best=0.8464
+    epoch 48/50 loss=0.8821 val=0.8448 best=0.8464
+    epoch 49/50 loss=0.8810 val=0.8476 best=0.8476
+    epoch 50/50 loss=0.8774 val=0.8476 best=0.8476
+ce seed 1: val=0.8476 test=0.8513
+
+=== ce seed=2 alpha=1.000 ===
+    epoch 01/50 loss=1.6408 val=0.5610 best=0.5610
+    epoch 02/50 loss=1.3937 val=0.5212 best=0.5610
+    epoch 03/50 loss=1.2975 val=0.5752 best=0.5752
+    epoch 04/50 loss=1.2279 val=0.5884 best=0.5884
+    epoch 05/50 loss=1.1840 val=0.6684 best=0.6684
+    epoch 06/50 loss=1.1480 val=0.6956 best=0.6956
+    epoch 07/50 loss=1.1245 val=0.6980 best=0.6980
+    epoch 08/50 loss=1.1053 val=0.7090 best=0.7090
+    epoch 09/50 loss=1.0848 val=0.7302 best=0.7302
+    epoch 10/50 loss=1.0771 val=0.7216 best=0.7302
+    epoch 11/50 loss=1.0611 val=0.7258 best=0.7302
+    epoch 12/50 loss=1.0549 val=0.7642 best=0.7642
+    epoch 13/50 loss=1.0423 val=0.7312 best=0.7642
+    epoch 14/50 loss=1.0359 val=0.7860 best=0.7860
+    epoch 15/50 loss=1.0309 val=0.7850 best=0.7860
+    epoch 16/50 loss=1.0252 val=0.7706 best=0.7860
+    epoch 17/50 loss=1.0176 val=0.7428 best=0.7860
+    epoch 18/50 loss=1.0105 val=0.7820 best=0.7860
+    epoch 19/50 loss=1.0060 val=0.7344 best=0.7860
+    epoch 20/50 loss=1.0000 val=0.7434 best=0.7860
+    epoch 21/50 loss=0.9980 val=0.7624 best=0.7860
+    epoch 22/50 loss=0.9895 val=0.7646 best=0.7860
+    epoch 23/50 loss=0.9854 val=0.7964 best=0.7964
+    epoch 24/50 loss=0.9823 val=0.7748 best=0.7964
+    epoch 25/50 loss=0.9804 val=0.7970 best=0.7970
+    epoch 26/50 loss=0.9723 val=0.8004 best=0.8004
+    epoch 27/50 loss=0.9662 val=0.7794 best=0.8004
+    epoch 28/50 loss=0.9628 val=0.7862 best=0.8004
+    epoch 29/50 loss=0.9583 val=0.8098 best=0.8098
+    epoch 30/50 loss=0.9556 val=0.8178 best=0.8178
+    epoch 31/50 loss=0.9508 val=0.7962 best=0.8178
+    epoch 32/50 loss=0.9470 val=0.7992 best=0.8178
+    epoch 33/50 loss=0.9415 val=0.8014 best=0.8178
+    epoch 34/50 loss=0.9371 val=0.8202 best=0.8202
+    epoch 35/50 loss=0.9333 val=0.8084 best=0.8202
+    epoch 36/50 loss=0.9249 val=0.8222 best=0.8222
+    epoch 37/50 loss=0.9228 val=0.8208 best=0.8222
+    epoch 38/50 loss=0.9169 val=0.8328 best=0.8328
+    epoch 39/50 loss=0.9129 val=0.8310 best=0.8328
+    epoch 40/50 loss=0.9074 val=0.8180 best=0.8328
+    epoch 41/50 loss=0.9034 val=0.8332 best=0.8332
+    epoch 42/50 loss=0.8998 val=0.8442 best=0.8442
+    epoch 43/50 loss=0.8955 val=0.8418 best=0.8442
+    epoch 44/50 loss=0.8920 val=0.8402 best=0.8442
+    epoch 45/50 loss=0.8892 val=0.8404 best=0.8442
+    epoch 46/50 loss=0.8868 val=0.8476 best=0.8476
+    epoch 47/50 loss=0.8835 val=0.8476 best=0.8476
+    epoch 48/50 loss=0.8818 val=0.8488 best=0.8488
+    epoch 49/50 loss=0.8793 val=0.8486 best=0.8488
+    epoch 50/50 loss=0.8818 val=0.8520 best=0.8520
+ce seed 2: val=0.8520 test=0.8486
+
+=== fixed seed=1 alpha=0.500 ===
+    epoch 01/50 loss=1.3969 val=0.4874 best=0.4874
+    epoch 02/50 loss=1.1844 val=0.6068 best=0.6068
+    epoch 03/50 loss=1.0888 val=0.6092 best=0.6092
+    epoch 04/50 loss=1.0241 val=0.6802 best=0.6802
+    epoch 05/50 loss=0.9747 val=0.6918 best=0.6918
+    epoch 06/50 loss=0.9467 val=0.6312 best=0.6918
+    epoch 07/50 loss=0.9229 val=0.7316 best=0.7316
+    epoch 08/50 loss=0.9042 val=0.7356 best=0.7356
+    epoch 09/50 loss=0.8905 val=0.7266 best=0.7356
+    epoch 10/50 loss=0.8819 val=0.6968 best=0.7356
+    epoch 11/50 loss=0.8689 val=0.7534 best=0.7534
+    epoch 12/50 loss=0.8620 val=0.7240 best=0.7534
+    epoch 13/50 loss=0.8553 val=0.7570 best=0.7570
+    epoch 14/50 loss=0.8477 val=0.7400 best=0.7570
+    epoch 15/50 loss=0.8398 val=0.6736 best=0.7570
+    epoch 16/50 loss=0.8385 val=0.7246 best=0.7570
+    epoch 17/50 loss=0.8288 val=0.7674 best=0.7674
+    epoch 18/50 loss=0.8273 val=0.7540 best=0.7674
+    epoch 19/50 loss=0.8211 val=0.7732 best=0.7732
+    epoch 20/50 loss=0.8175 val=0.7758 best=0.7758
+    epoch 21/50 loss=0.8118 val=0.7038 best=0.7758
+    epoch 22/50 loss=0.8042 val=0.7482 best=0.7758
+    epoch 23/50 loss=0.8029 val=0.7614 best=0.7758
+    epoch 24/50 loss=0.8002 val=0.7714 best=0.7758
+    epoch 25/50 loss=0.7951 val=0.7718 best=0.7758
+    epoch 26/50 loss=0.7882 val=0.7778 best=0.7778
+    epoch 27/50 loss=0.7894 val=0.7880 best=0.7880
+    epoch 28/50 loss=0.7820 val=0.8090 best=0.8090
+    epoch 29/50 loss=0.7774 val=0.7978 best=0.8090
+    epoch 30/50 loss=0.7731 val=0.7992 best=0.8090
+    epoch 31/50 loss=0.7692 val=0.8110 best=0.8110
+    epoch 32/50 loss=0.7651 val=0.7960 best=0.8110
+    epoch 33/50 loss=0.7617 val=0.8098 best=0.8110
+    epoch 34/50 loss=0.7571 val=0.7986 best=0.8110
+    epoch 35/50 loss=0.7546 val=0.8174 best=0.8174
+    epoch 36/50 loss=0.7474 val=0.8096 best=0.8174
+    epoch 37/50 loss=0.7445 val=0.8278 best=0.8278
+    epoch 38/50 loss=0.7390 val=0.8164 best=0.8278
+    epoch 39/50 loss=0.7350 val=0.8136 best=0.8278
+    epoch 40/50 loss=0.7321 val=0.8278 best=0.8278
+    epoch 41/50 loss=0.7285 val=0.8360 best=0.8360
+    epoch 42/50 loss=0.7228 val=0.8318 best=0.8360
+    epoch 43/50 loss=0.7203 val=0.8370 best=0.8370
+    epoch 44/50 loss=0.7158 val=0.8372 best=0.8372
+    epoch 45/50 loss=0.7148 val=0.8416 best=0.8416
+    epoch 46/50 loss=0.7115 val=0.8414 best=0.8416
+    epoch 47/50 loss=0.7098 val=0.8440 best=0.8440
+    epoch 48/50 loss=0.7072 val=0.8422 best=0.8440
+    epoch 49/50 loss=0.7048 val=0.8436 best=0.8440
+    epoch 50/50 loss=0.7036 val=0.8434 best=0.8440
+fixed seed 1: val=0.8440 test=0.8399
+
+=== fixed seed=2 alpha=0.500 ===
+    epoch 01/50 loss=1.4074 val=0.5300 best=0.5300
+    epoch 02/50 loss=1.2011 val=0.5424 best=0.5424
+    epoch 03/50 loss=1.1070 val=0.6710 best=0.6710
+    epoch 04/50 loss=1.0388 val=0.5496 best=0.6710
+    epoch 05/50 loss=0.9916 val=0.6458 best=0.6710
+    epoch 06/50 loss=0.9556 val=0.6822 best=0.6822
+    epoch 07/50 loss=0.9318 val=0.6858 best=0.6858
+    epoch 08/50 loss=0.9133 val=0.6858 best=0.6858
+    epoch 09/50 loss=0.8958 val=0.6266 best=0.6858
+    epoch 10/50 loss=0.8831 val=0.7394 best=0.7394
+    epoch 11/50 loss=0.8724 val=0.7156 best=0.7394
+    epoch 12/50 loss=0.8642 val=0.7226 best=0.7394
+    epoch 13/50 loss=0.8538 val=0.7514 best=0.7514
+    epoch 14/50 loss=0.8473 val=0.7124 best=0.7514
+    epoch 15/50 loss=0.8401 val=0.7358 best=0.7514
+    epoch 16/50 loss=0.8345 val=0.7316 best=0.7514
+    epoch 17/50 loss=0.8269 val=0.7270 best=0.7514
+    epoch 18/50 loss=0.8224 val=0.7604 best=0.7604
+    epoch 19/50 loss=0.8171 val=0.7456 best=0.7604
+    epoch 20/50 loss=0.8142 val=0.7688 best=0.7688
+    epoch 21/50 loss=0.8065 val=0.7858 best=0.7858
+    epoch 22/50 loss=0.8030 val=0.7730 best=0.7858
+    epoch 23/50 loss=0.7991 val=0.8014 best=0.8014
+    epoch 24/50 loss=0.7956 val=0.7738 best=0.8014
+    epoch 25/50 loss=0.7909 val=0.7814 best=0.8014
+    epoch 26/50 loss=0.7875 val=0.7870 best=0.8014
+    epoch 27/50 loss=0.7806 val=0.7828 best=0.8014
+    epoch 28/50 loss=0.7772 val=0.7512 best=0.8014
+    epoch 29/50 loss=0.7752 val=0.8086 best=0.8086
+    epoch 30/50 loss=0.7690 val=0.8110 best=0.8110
+    epoch 31/50 loss=0.7650 val=0.7844 best=0.8110
+    epoch 32/50 loss=0.7600 val=0.8058 best=0.8110
+    epoch 33/50 loss=0.7587 val=0.8032 best=0.8110
+    epoch 34/50 loss=0.7523 val=0.8222 best=0.8222
+    epoch 35/50 loss=0.7486 val=0.8140 best=0.8222
+    epoch 36/50 loss=0.7440 val=0.8028 best=0.8222
+    epoch 37/50 loss=0.7390 val=0.8008 best=0.8222
+    epoch 38/50 loss=0.7357 val=0.8196 best=0.8222
+    epoch 39/50 loss=0.7291 val=0.8304 best=0.8304
+    epoch 40/50 loss=0.7273 val=0.8256 best=0.8304
+    epoch 41/50 loss=0.7217 val=0.8322 best=0.8322
+    epoch 42/50 loss=0.7179 val=0.8390 best=0.8390
+    epoch 43/50 loss=0.7161 val=0.8396 best=0.8396
+    epoch 44/50 loss=0.7107 val=0.8406 best=0.8406
+    epoch 45/50 loss=0.7090 val=0.8402 best=0.8406
+    epoch 46/50 loss=0.7091 val=0.8420 best=0.8420
+    epoch 47/50 loss=0.7040 val=0.8472 best=0.8472
+    epoch 48/50 loss=0.7031 val=0.8466 best=0.8472
+    epoch 49/50 loss=0.7017 val=0.8470 best=0.8472
+    epoch 50/50 loss=0.7018 val=0.8480 best=0.8480
+fixed seed 2: val=0.8480 test=0.8446
+
+=== adaptive seed=1 alpha=0.413 ===
+    epoch 01/50 loss=1.3549 val=0.4470 best=0.4470
+    epoch 02/50 loss=1.1483 val=0.5252 best=0.5252
+    epoch 03/50 loss=1.0518 val=0.6216 best=0.6216
+    epoch 04/50 loss=0.9914 val=0.6378 best=0.6378
+    epoch 05/50 loss=0.9451 val=0.6830 best=0.6830
+    epoch 06/50 loss=0.9087 val=0.6764 best=0.6830
+    epoch 07/50 loss=0.8860 val=0.7008 best=0.7008
+    epoch 08/50 loss=0.8671 val=0.7140 best=0.7140

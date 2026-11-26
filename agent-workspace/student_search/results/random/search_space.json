@@ -1,0 +1,1959 @@
+{
+  "num_valid_configs": 128,
+  "configs": [
+    {
+      "depth": 1,
+      "channels": [
+        24
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 1834,
+      "macs": 1474800,
+      "flops": 2949600,
+      "size_bytes": 14170,
+      "key": "{\"channels\": [24], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        16,
+        32
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 2010,
+      "macs": 1020224,
+      "flops": 2040448,
+      "size_bytes": 18870,
+      "key": "{\"channels\": [16, 32], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        24
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 2152,
+      "macs": 1475088,
+      "flops": 2950176,
+      "size_bytes": 16590,
+      "key": "{\"channels\": [24], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        32
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 2698,
+      "macs": 2228544,
+      "flops": 4457088,
+      "size_bytes": 17818,
+      "key": "{\"channels\": [32], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        16,
+        32
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 2710,
+      "macs": 1020864,
+      "flops": 2041728,
+      "size_bytes": 24222,
+      "key": "{\"channels\": [16, 32], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        32
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 3250,
+      "macs": 2229056,
+      "flops": 4458112,
+      "size_bytes": 21262,
+      "key": "{\"channels\": [32], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        16,
+        32
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 3290,
+      "macs": 2134336,
+      "flops": 4268672,
+      "size_bytes": 23990,
+      "key": "{\"channels\": [16, 32], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        24
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 3370,
+      "macs": 3047664,
+      "flops": 6095328,
+      "size_bytes": 20314,
+      "key": "{\"channels\": [24], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        24,
+        48
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 3586,
+      "macs": 1825248,
+      "flops": 3650496,
+      "size_bytes": 25334,
+      "key": "{\"channels\": [24, 48], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        24
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 3688,
+      "macs": 3047952,
+      "flops": 6095904,
+      "size_bytes": 22734,
+      "key": "{\"channels\": [24], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        40
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 3690,
+      "macs": 3113360,
+      "flops": 6226720,
+      "size_bytes": 21978,
+      "key": "{\"channels\": [40], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        16,
+        32
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 3990,
+      "macs": 2134976,
+      "flops": 4269952,
+      "size_bytes": 29342,
+      "key": "{\"channels\": [16, 32], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        40
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 4540,
+      "macs": 3114160,
+      "flops": 6228320,
+      "size_bytes": 26510,
+      "key": "{\"channels\": [40], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        32
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 4746,
+      "macs": 4325696,
+      "flops": 8651392,
+      "size_bytes": 26010,
+      "key": "{\"channels\": [32], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        48
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 4810,
+      "macs": 4129248,
+      "flops": 8258496,
+      "size_bytes": 26650,
+      "key": "{\"channels\": [48], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        16,
+        32,
+        64
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 4858,
+      "macs": 1170048,
+      "flops": 2340096,
+      "size_bytes": 34770,
+      "key": "{\"channels\": [16, 32, 64], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        24,
+        48
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 5116,
+      "macs": 1826688,
+      "flops": 3653376,
+      "size_bytes": 33886,
+      "key": "{\"channels\": [24, 48], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        32
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 5298,
+      "macs": 4326208,
+      "flops": 8652416,
+      "size_bytes": 29454,
+      "key": "{\"channels\": [32], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        24,
+        48
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 5506,
+      "macs": 3496416,
+      "flops": 6992832,
+      "size_bytes": 33014,
+      "key": "{\"channels\": [24, 48], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 5546,
+      "macs": 2826880,
+      "flops": 5653760,
+      "size_bytes": 33782,
+      "key": "{\"channels\": [32, 64], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        48
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 6022,
+      "macs": 4130400,
+      "flops": 8260800,
+      "size_bytes": 32718,
+      "key": "{\"channels\": [48], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        24
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 6178,
+      "macs": 5972208,
+      "flops": 11944416,
+      "size_bytes": 29740,
+      "key": "{\"channels\": [24], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        40
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 6250,
+      "macs": 5734800,
+      "flops": 11469600,
+      "size_bytes": 32218,
+      "key": "{\"channels\": [40], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        24
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 6496,
+      "macs": 5972496,
+      "flops": 11944992,
+      "size_bytes": 32160,
+      "key": "{\"channels\": [24], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        16,
+        32,
+        64
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 6650,
+      "macs": 2316928,
+      "flops": 4633856,
+      "size_bytes": 41938,
+      "key": "{\"channels\": [16, 32, 64], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        24,
+        48
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 7036,
+      "macs": 3497856,
+      "flops": 6995712,
+      "size_bytes": 41566,
+      "key": "{\"channels\": [24, 48], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        40
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 7100,
+      "macs": 5735600,
+      "flops": 11471200,
+      "size_bytes": 36750,
+      "key": "{\"channels\": [40], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        64
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 7434,
+      "macs": 6554240,
+      "flops": 13108480,
+      "size_bytes": 37530,
+      "key": "{\"channels\": [64], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        16,
+        32,
+        64
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 7686,
+      "macs": 1172736,
+      "flops": 2345472,
+      "size_bytes": 50030,
+      "key": "{\"channels\": [16, 32, 64], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        16,
+        32
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 7802,
+      "macs": 3981632,
+      "flops": 7963264,
+      "size_bytes": 38042,
+      "key": "{\"channels\": [16, 32], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        48
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 7882,
+      "macs": 7274976,
+      "flops": 14549952,
+      "size_bytes": 38938,
+      "key": "{\"channels\": [48], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        40,
+        80
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 7890,
+      "macs": 4025120,
+      "flops": 8050240,
+      "size_bytes": 43318,
+      "key": "{\"channels\": [40, 80], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 8106,
+      "macs": 5055104,
+      "flops": 10110208,
+      "size_bytes": 44022,
+      "key": "{\"channels\": [32, 64], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 8226,
+      "macs": 2829440,
+      "flops": 5658880,
+      "size_bytes": 47070,
+      "key": "{\"channels\": [32, 64], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        16,
+        32
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 8502,
+      "macs": 3982272,
+      "flops": 7964544,
+      "size_bytes": 43266,
+      "key": "{\"channels\": [16, 32], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        48
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 9094,
+      "macs": 7276128,
+      "flops": 14552256,
+      "size_bytes": 45006,
+      "key": "{\"channels\": [48], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 9394,
+      "macs": 2148288,
+      "flops": 4296576,
+      "size_bytes": 53394,
+      "key": "{\"channels\": [24, 48, 96], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        16,
+        32,
+        64
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 9478,
+      "macs": 2319616,
+      "flops": 4639232,
+      "size_bytes": 57198,
+      "key": "{\"channels\": [16, 32, 64], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        64
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 9562,
+      "macs": 6556288,
+      "flops": 13112576,
+      "size_bytes": 47246,
+      "key": "{\"channels\": [64], \"depth\": 1, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        32
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 10538,
+      "macs": 10322240,
+      "flops": 20644480,
+      "size_bytes": 47212,
+      "key": "{\"channels\": [32], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        48,
+        96
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 10618,
+      "macs": 5419968,
+      "flops": 10839936,
+      "size_bytes": 54838,
+      "key": "{\"channels\": [48, 96], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 10786,
+      "macs": 5057664,
+      "flops": 10115328,
+      "size_bytes": 57310,
+      "key": "{\"channels\": [32, 64], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        32
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 11090,
+      "macs": 10322752,
+      "flops": 20645504,
+      "size_bytes": 50592,
+      "key": "{\"channels\": [32], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        40,
+        80
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 11090,
+      "macs": 6810400,
+      "flops": 13620800,
+      "size_bytes": 56118,
+      "key": "{\"channels\": [40, 80], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        64
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 11530,
+      "macs": 10748544,
+      "flops": 21497088,
+      "size_bytes": 53914,
+      "key": "{\"channels\": [64], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        40,
+        80
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 12040,
+      "macs": 4029120,
+      "flops": 8058240,
+      "size_bytes": 62366,
+      "key": "{\"channels\": [40, 80], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 12082,
+      "macs": 3868608,
+      "flops": 7737216,
+      "size_bytes": 64146,
+      "key": "{\"channels\": [24, 48, 96], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        64
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 13658,
+      "macs": 10750592,
+      "flops": 21501184,
+      "size_bytes": 63630,
+      "key": "{\"channels\": [64], \"depth\": 1, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        48,
+        96
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 14458,
+      "macs": 8762304,
+      "flops": 17524608,
+      "size_bytes": 70198,
+      "key": "{\"channels\": [48, 96], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 14650,
+      "macs": 1310976,
+      "flops": 2621952,
+      "size_bytes": 79214,
+      "key": "{\"channels\": [16, 32, 64, 128], \"depth\": 4, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        40,
+        80
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 15240,
+      "macs": 6814400,
+      "flops": 13628800,
+      "size_bytes": 75166,
+      "key": "{\"channels\": [40, 80], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        32,
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 15338,
+      "macs": 3388672,
+      "flops": 6777344,
+      "size_bytes": 78226,
+      "key": "{\"channels\": [32, 64, 128], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 15652,
+      "macs": 2154336,
+      "flops": 4308672,
+      "size_bytes": 82222,
+      "key": "{\"channels\": [24, 48, 96], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        40
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 16050,
+      "macs": 15851920,
+      "flops": 31703840,
+      "size_bytes": 69484,
+      "key": "{\"channels\": [40], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        24
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": false,
+      "params": 16546,
+      "macs": 16589040,
+      "flops": 33178080,
+      "size_bytes": 71212,
+      "key": "{\"channels\": [24], \"depth\": 1, \"kernel\": 5, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        48,
+        96
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 16558,
+      "macs": 5425728,
+      "flops": 10851456,
+      "size_bytes": 81118,
+      "key": "{\"channels\": [48, 96], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        24
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": true,
+      "params": 16864,
+      "macs": 16589328,
+      "flops": 33178656,
+      "size_bytes": 73632,
+      "key": "{\"channels\": [24], \"depth\": 1, \"kernel\": 5, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        24,
+        48
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 16882,
+      "macs": 8626656,
+      "flops": 17253312,
+      "size_bytes": 74714,
+      "key": "{\"channels\": [24, 48], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        40
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 16900,
+      "macs": 15852720,
+      "flops": 31705440,
+      "size_bytes": 74016,
+      "key": "{\"channels\": [40], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 17226,
+      "macs": 8799488,
+      "flops": 17598976,
+      "size_bytes": 82038,
+      "key": "{\"channels\": [64, 128], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 17466,
+      "macs": 2474240,
+      "flops": 4948480,
+      "size_bytes": 90478,
+      "key": "{\"channels\": [16, 32, 64, 128], \"depth\": 4, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 18340,
+      "macs": 3874656,
+      "flops": 7749312,
+      "size_bytes": 92974,
+      "key": "{\"channels\": [24, 48, 96], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        24,
+        48
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 18412,
+      "macs": 8628096,
+      "flops": 17256192,
+      "size_bytes": 83138,
+      "key": "{\"channels\": [24, 48], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        32,
+        64,
+        128
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 18922,
+      "macs": 5682432,
+      "flops": 11364864,
+      "size_bytes": 92562,
+      "key": "{\"channels\": [32, 64, 128], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        48,
+        96
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 20398,
+      "macs": 8768064,
+      "flops": 17536128,
+      "size_bytes": 96478,
+      "key": "{\"channels\": [48, 96], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        16,
+        32
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": false,
+      "params": 20858,
+      "macs": 11059520,
+      "flops": 22119040,
+      "size_bytes": 90266,
+      "key": "{\"channels\": [16, 32], \"depth\": 2, \"kernel\": 5, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        16,
+        32
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": true,
+      "params": 21558,
+      "macs": 11060160,
+      "flops": 22120320,
+      "size_bytes": 95490,
+      "key": "{\"channels\": [16, 32], \"depth\": 2, \"kernel\": 5, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        64,
+        128
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 22346,
+      "macs": 13255936,
+      "flops": 26511872,
+      "size_bytes": 102518,
+      "key": "{\"channels\": [64, 128], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        40,
+        80,
+        160
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 22690,
+      "macs": 4891200,
+      "flops": 9782400,
+      "size_bytes": 108114,
+      "key": "{\"channels\": [40, 80, 160], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        48
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 22714,
+      "macs": 22561248,
+      "flops": 45122496,
+      "size_bytes": 96172,
+      "key": "{\"channels\": [48], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        48
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 23926,
+      "macs": 22562400,
+      "flops": 45124800,
+      "size_bytes": 102176,
+      "key": "{\"channels\": [48], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 25830,
+      "macs": 1321856,
+      "flops": 2643712,
+      "size_bytes": 129278,
+      "key": "{\"channels\": [16, 32, 64, 128], \"depth\": 4, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        32,
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 26370,
+      "macs": 3399424,
+      "flops": 6798848,
+      "size_bytes": 126318,
+      "key": "{\"channels\": [32, 64, 128], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        16,
+        32,
+        64
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 26682,
+      "macs": 5161600,
+      "flops": 10323200,
+      "size_bytes": 115848,
+      "key": "{\"channels\": [16, 32, 64], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        40,
+        80,
+        160
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 27170,
+      "macs": 7758400,
+      "flops": 15516800,
+      "size_bytes": 126034,
+      "key": "{\"channels\": [40, 80, 160], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 27706,
+      "macs": 8809728,
+      "flops": 17619456,
+      "size_bytes": 126494,
+      "key": "{\"channels\": [64, 128], \"depth\": 2, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        32
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": false,
+      "params": 28458,
+      "macs": 28672320,
+      "flops": 57344640,
+      "size_bytes": 118892,
+      "key": "{\"channels\": [32], \"depth\": 1, \"kernel\": 5, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 28646,
+      "macs": 2485120,
+      "flops": 4970240,
+      "size_bytes": 140542,
+      "key": "{\"channels\": [16, 32, 64, 128], \"depth\": 4, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        32
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": true,
+      "params": 29010,
+      "macs": 28672832,
+      "flops": 57345664,
+      "size_bytes": 122272,
+      "key": "{\"channels\": [32], \"depth\": 1, \"kernel\": 5, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 29418,
+      "macs": 15041152,
+      "flops": 30082304,
+      "size_bytes": 125018,
+      "key": "{\"channels\": [32, 64], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        16,
+        32,
+        64
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 29510,
+      "macs": 5164288,
+      "flops": 10328576,
+      "size_bytes": 131108,
+      "key": "{\"channels\": [16, 32, 64], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        32,
+        64,
+        128
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 29954,
+      "macs": 5693184,
+      "flops": 11386368,
+      "size_bytes": 140654,
+      "key": "{\"channels\": [32, 64, 128], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        24,
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 30226,
+      "macs": 2457984,
+      "flops": 4915968,
+      "size_bytes": 142766,
+      "key": "{\"channels\": [24, 48, 96, 192], \"depth\": 4, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 31450,
+      "macs": 6655872,
+      "flops": 13311744,
+      "size_bytes": 144210,
+      "key": "{\"channels\": [48, 96, 192], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 32098,
+      "macs": 15043712,
+      "flops": 30087424,
+      "size_bytes": 138178,
+      "key": "{\"channels\": [32, 64], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        64,
+        128
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 32826,
+      "macs": 13266176,
+      "flops": 26532352,
+      "size_bytes": 146974,
+      "key": "{\"channels\": [64, 128], \"depth\": 2, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        24,
+        48,
+        96,
+        192
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 34450,
+      "macs": 4202880,
+      "flops": 8405760,
+      "size_bytes": 159662,
+      "key": "{\"channels\": [24, 48, 96, 192], \"depth\": 4, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 36826,
+      "macs": 10096512,
+      "flops": 20193024,
+      "size_bytes": 165714,
+      "key": "{\"channels\": [48, 96, 192], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        64
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 39498,
+      "macs": 39518848,
+      "flops": 79037696,
+      "size_bytes": 163564,
+      "key": "{\"channels\": [64], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        40,
+        80,
+        160
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 39840,
+      "macs": 4908000,
+      "flops": 9816000,
+      "size_bytes": 180526,
+      "key": "{\"channels\": [40, 80, 160], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        64
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 41626,
+      "macs": 39520896,
+      "flops": 79041792,
+      "size_bytes": 173280,
+      "key": "{\"channels\": [64], \"depth\": 1, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        40
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": false,
+      "params": 43570,
+      "macs": 44032400,
+      "flops": 88064800,
+      "size_bytes": 179564,
+      "key": "{\"channels\": [40], \"depth\": 1, \"kernel\": 5, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        40,
+        80,
+        160
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 44320,
+      "macs": 7775200,
+      "flops": 15550400,
+      "size_bytes": 198446,
+      "key": "{\"channels\": [40, 80, 160], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 1,
+      "channels": [
+        40
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": true,
+      "params": 44420,
+      "macs": 44033200,
+      "flops": 88066400,
+      "size_bytes": 184096,
+      "key": "{\"channels\": [40], \"depth\": 1, \"kernel\": 5, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        40,
+        80
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 45410,
+      "macs": 23225120,
+      "flops": 46450240,
+      "size_bytes": 189338,
+      "key": "{\"channels\": [40, 80], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        24,
+        48
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": false,
+      "params": 45682,
+      "macs": 23962080,
+      "flops": 47924160,
+      "size_bytes": 189914,
+      "key": "{\"channels\": [24, 48], \"depth\": 2, \"kernel\": 5, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        24,
+        48
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": true,
+      "params": 47212,
+      "macs": 23963520,
+      "flops": 47927040,
+      "size_bytes": 198338,
+      "key": "{\"channels\": [24, 48], \"depth\": 2, \"kernel\": 5, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        40,
+        80
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 49560,
+      "macs": 23229120,
+      "flops": 46458240,
+      "size_bytes": 208258,
+      "key": "{\"channels\": [40, 80], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false,
+      "params": 51306,
+      "macs": 3932672,
+      "flops": 7865344,
+      "size_bytes": 228974,
+      "key": "{\"channels\": [32, 64, 128, 256], \"depth\": 4, \"kernel\": 3, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        24,
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 55156,
+      "macs": 2482464,
+      "flops": 4964928,
+      "size_bytes": 247550,
+      "key": "{\"channels\": [24, 48, 96, 192], \"depth\": 4, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 56062,
+      "macs": 6680064,
+      "flops": 13360128,
+      "size_bytes": 246574,
+      "key": "{\"channels\": [48, 96, 192], \"depth\": 3, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": false,
+      "params": 56938,
+      "macs": 6259200,
+      "flops": 12518400,
+      "size_bytes": 251502,
+      "key": "{\"channels\": [32, 64, 128, 256], \"depth\": 4, \"kernel\": 5, \"op\": \"dw\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 59026,
+      "macs": 11281344,
+      "flops": 22562688,
+      "size_bytes": 245768,
+      "key": "{\"channels\": [24, 48, 96], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        24,
+        48,
+        96,
+        192
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 59380,
+      "macs": 4227360,
+      "flops": 8454720,
+      "size_bytes": 264446,
+      "key": "{\"channels\": [24, 48, 96, 192], \"depth\": 4, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 61438,
+      "macs": 10120704,
+      "flops": 20241408,
+      "size_bytes": 268078,
+      "key": "{\"channels\": [48, 96, 192], \"depth\": 3, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        48,
+        96
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 64858,
+      "macs": 33178560,
+      "flops": 66357120,
+      "size_bytes": 267290,
+      "key": "{\"channels\": [48, 96], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 65284,
+      "macs": 11287392,
+      "flops": 22574784,
+      "size_bytes": 274596,
+      "key": "{\"channels\": [24, 48, 96], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        48,
+        96
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 70798,
+      "macs": 33184320,
+      "flops": 66368640,
+      "size_bytes": 293442,
+      "key": "{\"channels\": [48, 96], \"depth\": 2, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        16,
+        32,
+        64
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": false,
+      "params": 72506,
+      "macs": 14336640,
+      "flops": 28673280,
+      "size_bytes": 299144,
+      "key": "{\"channels\": [16, 32, 64], \"depth\": 3, \"kernel\": 5, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        16,
+        32,
+        64
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": true,
+      "params": 75334,
+      "macs": 14339328,
+      "flops": 28678656,
+      "size_bytes": 314404,
+      "key": "{\"channels\": [16, 32, 64], \"depth\": 3, \"kernel\": 5, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": false,
+      "params": 80106,
+      "macs": 41779840,
+      "flops": 83559680,
+      "size_bytes": 327770,
+      "key": "{\"channels\": [32, 64], \"depth\": 2, \"kernel\": 5, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 2,
+      "channels": [
+        32,
+        64
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": true,
+      "params": 82786,
+      "macs": 41782400,
+      "flops": 83564800,
+      "size_bytes": 340930,
+      "key": "{\"channels\": [32, 64], \"depth\": 2, \"kernel\": 5, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": true,
+      "params": 95426,
+      "macs": 3976192,
+      "flops": 7952384,
+      "size_bytes": 410814,
+      "key": "{\"channels\": [32, 64, 128, 256], \"depth\": 4, \"kernel\": 3, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "kernel": 5,
+      "op": "dw",
+      "se": true,
+      "params": 101058,
+      "macs": 6302720,
+      "flops": 12605440,
+      "size_bytes": 433342,
+      "key": "{\"channels\": [32, 64, 128, 256], \"depth\": 4, \"kernel\": 5, \"op\": \"dw\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 101306,
+      "macs": 6341888,
+      "flops": 12683776,
+      "size_bytes": 417462,
+      "key": "{\"channels\": [16, 32, 64, 128], \"depth\": 4, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        32,
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 104042,
+      "macs": 19760384,
+      "flops": 39520768,
+      "size_bytes": 426312,
+      "key": "{\"channels\": [32, 64, 128], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 112486,
+      "macs": 6352768,
+      "flops": 12705536,
+      "size_bytes": 467334,
+      "key": "{\"channels\": [16, 32, 64, 128], \"depth\": 4, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        32,
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 115074,
+      "macs": 19771136,
+      "flops": 39542272,
+      "size_bytes": 474404,
+      "key": "{\"channels\": [32, 64, 128], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": false,
+      "params": 161554,
+      "macs": 31335360,
+      "flops": 62670720,
+      "size_bytes": 655880,
+      "key": "{\"channels\": [24, 48, 96], \"depth\": 3, \"kernel\": 5, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        40,
+        80,
+        160
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 161730,
+      "macs": 30598720,
+      "flops": 61197440,
+      "size_bytes": 657608,
+      "key": "{\"channels\": [40, 80, 160], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": true,
+      "params": 167812,
+      "macs": 31341408,
+      "flops": 62682816,
+      "size_bytes": 684708,
+      "key": "{\"channels\": [24, 48, 96], \"depth\": 3, \"kernel\": 5, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        40,
+        80,
+        160
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 178880,
+      "macs": 30615520,
+      "flops": 61231040,
+      "size_bytes": 730020,
+      "key": "{\"channels\": [40, 80, 160], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        24,
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 226258,
+      "macs": 13936512,
+      "flops": 27873024,
+      "size_bytes": 918262,
+      "key": "{\"channels\": [24, 48, 96, 192], \"depth\": 4, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false,
+      "params": 232090,
+      "macs": 43796352,
+      "flops": 87592704,
+      "size_bytes": 939528,
+      "key": "{\"channels\": [48, 96, 192], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        24,
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 251188,
+      "macs": 13960992,
+      "flops": 27921984,
+      "size_bytes": 1022982,
+      "key": "{\"channels\": [24, 48, 96, 192], \"depth\": 4, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 3,
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true,
+      "params": 256702,
+      "macs": 43820544,
+      "flops": 87641088,
+      "size_bytes": 1041892,
+      "key": "{\"channels\": [48, 96, 192], \"depth\": 3, \"kernel\": 3, \"op\": \"regular\", \"se\": true}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": false,
+      "params": 278202,
+      "macs": 17614080,
+      "flops": 35228160,
+      "size_bytes": 1125046,
+      "key": "{\"channels\": [16, 32, 64, 128], \"depth\": 4, \"kernel\": 5, \"op\": \"regular\", \"se\": false}"
+    },
+    {
+      "depth": 4,
+      "channels": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "kernel": 5,
+      "op": "regular",
+      "se": true,
+      "params": 289382,
+      "macs": 17624960,
+      "flops": 35249920,
+      "size_bytes": 1174918,
+      "key": "{\"channels\": [16, 32, 64, 128], \"depth\": 4, \"kernel\": 5, \"op\": \"regular\", \"se\": true}"
+    }
+  ]
+}

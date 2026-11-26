@@ -1,0 +1,137 @@
+✓ Initialized. View run at 
+https://modal.com/apps/amitanshusahu/main/ap-ckygIij2DvTPOfZlQdiRto
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search/modal_s
+│   earch.py
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search
+├── ✓ Created Function search.
+├── ✓ Created Function finalize_run.
+├── ✓ Created Function kd_ablation_run.
+└── ✓ Created Function kd_probe_run.
+RUN /usr/local/bin/python -u -m student_search.run_kd_probe --dataset cifar10 --variants base --epochs 100 --seed 1 --output-dir /checkpoints/cifar10/kd_probe100_not2 --data-root /data/cifar --teacher-root /teacher --workers 4 --no-t2
+config=StudentConfig(depth=3, channels=(32, 64, 128), kernel=3, op='regular', se=False) params=104,042 adaptive_alpha=0.739
+
+=== base alpha=0.800 T=10.0 ===
+    epoch 01/100 loss=1.3268 val=0.5074 best=0.5074
+    epoch 02/100 loss=1.1243 val=0.6162 best=0.6162
+    epoch 03/100 loss=1.0375 val=0.6528 best=0.6528
+    epoch 04/100 loss=0.9869 val=0.6362 best=0.6528
+    epoch 05/100 loss=0.9512 val=0.6514 best=0.6528
+    epoch 06/100 loss=0.9238 val=0.6990 best=0.6990
+    epoch 07/100 loss=0.9050 val=0.7084 best=0.7084
+    epoch 08/100 loss=0.8884 val=0.7116 best=0.7116
+    epoch 09/100 loss=0.8781 val=0.6986 best=0.7116
+    epoch 10/100 loss=0.8680 val=0.7232 best=0.7232
+    epoch 11/100 loss=0.8602 val=0.7570 best=0.7570
+    epoch 12/100 loss=0.8515 val=0.7542 best=0.7570
+    epoch 13/100 loss=0.8479 val=0.7284 best=0.7570
+    epoch 14/100 loss=0.8413 val=0.7218 best=0.7570
+    epoch 15/100 loss=0.8364 val=0.7476 best=0.7570
+    epoch 16/100 loss=0.8328 val=0.7288 best=0.7570
+    epoch 17/100 loss=0.8303 val=0.7460 best=0.7570
+    epoch 18/100 loss=0.8279 val=0.7266 best=0.7570
+    epoch 19/100 loss=0.8238 val=0.7470 best=0.7570
+    epoch 20/100 loss=0.8186 val=0.7598 best=0.7598
+    epoch 21/100 loss=0.8148 val=0.7386 best=0.7598
+    epoch 22/100 loss=0.8124 val=0.7848 best=0.7848
+    epoch 23/100 loss=0.8104 val=0.7574 best=0.7848
+    epoch 24/100 loss=0.8080 val=0.7786 best=0.7848
+    epoch 25/100 loss=0.8082 val=0.7800 best=0.7848
+    epoch 26/100 loss=0.8053 val=0.7518 best=0.7848
+    epoch 27/100 loss=0.8025 val=0.7472 best=0.7848
+    epoch 28/100 loss=0.8018 val=0.7806 best=0.7848
+    epoch 29/100 loss=0.7979 val=0.7838 best=0.7848
+    epoch 30/100 loss=0.7987 val=0.7544 best=0.7848
+    epoch 31/100 loss=0.7968 val=0.7680 best=0.7848
+    epoch 32/100 loss=0.7944 val=0.7682 best=0.7848
+    epoch 33/100 loss=0.7936 val=0.7590 best=0.7848
+    epoch 34/100 loss=0.7911 val=0.7570 best=0.7848
+    epoch 35/100 loss=0.7913 val=0.7506 best=0.7848
+    epoch 36/100 loss=0.7873 val=0.7712 best=0.7848
+    epoch 37/100 loss=0.7864 val=0.7650 best=0.7848
+    epoch 38/100 loss=0.7849 val=0.8186 best=0.8186
+    epoch 39/100 loss=0.7861 val=0.8006 best=0.8186
+    epoch 40/100 loss=0.7815 val=0.7884 best=0.8186
+    epoch 41/100 loss=0.7816 val=0.7962 best=0.8186
+    epoch 42/100 loss=0.7764 val=0.7984 best=0.8186
+    epoch 43/100 loss=0.7761 val=0.7760 best=0.8186
+    epoch 44/100 loss=0.7760 val=0.8076 best=0.8186
+    epoch 45/100 loss=0.7765 val=0.7812 best=0.8186
+    epoch 46/100 loss=0.7713 val=0.7856 best=0.8186
+    epoch 47/100 loss=0.7695 val=0.7828 best=0.8186
+    epoch 48/100 loss=0.7697 val=0.7890 best=0.8186
+    epoch 49/100 loss=0.7682 val=0.7744 best=0.8186
+    epoch 50/100 loss=0.7637 val=0.7882 best=0.8186
+    epoch 51/100 loss=0.7606 val=0.7840 best=0.8186
+    epoch 52/100 loss=0.7632 val=0.8058 best=0.8186
+    epoch 53/100 loss=0.7622 val=0.7650 best=0.8186
+    epoch 54/100 loss=0.7608 val=0.8136 best=0.8186
+    epoch 55/100 loss=0.7570 val=0.8038 best=0.8186
+    epoch 56/100 loss=0.7568 val=0.7770 best=0.8186
+    epoch 57/100 loss=0.7528 val=0.8220 best=0.8220
+    epoch 58/100 loss=0.7513 val=0.7894 best=0.8220
+    epoch 59/100 loss=0.7521 val=0.8148 best=0.8220
+    epoch 60/100 loss=0.7514 val=0.8092 best=0.8220
+    epoch 61/100 loss=0.7465 val=0.7602 best=0.8220
+    epoch 62/100 loss=0.7450 val=0.7936 best=0.8220
+    epoch 63/100 loss=0.7412 val=0.8300 best=0.8300
+    epoch 64/100 loss=0.7404 val=0.7934 best=0.8300
+    epoch 65/100 loss=0.7402 val=0.8048 best=0.8300
+    epoch 66/100 loss=0.7377 val=0.8032 best=0.8300
+    epoch 67/100 loss=0.7351 val=0.8122 best=0.8300
+    epoch 68/100 loss=0.7328 val=0.8220 best=0.8300
+    epoch 69/100 loss=0.7303 val=0.8348 best=0.8348
+    epoch 70/100 loss=0.7284 val=0.8244 best=0.8348
+    epoch 71/100 loss=0.7269 val=0.8276 best=0.8348
+    epoch 72/100 loss=0.7278 val=0.8152 best=0.8348
+    epoch 73/100 loss=0.7250 val=0.8222 best=0.8348
+    epoch 74/100 loss=0.7222 val=0.8346 best=0.8348
+    epoch 75/100 loss=0.7193 val=0.8210 best=0.8348
+    epoch 76/100 loss=0.7175 val=0.8236 best=0.8348
+    epoch 77/100 loss=0.7159 val=0.8438 best=0.8438
+    epoch 78/100 loss=0.7148 val=0.8450 best=0.8450
+    epoch 79/100 loss=0.7121 val=0.8376 best=0.8450
+    epoch 80/100 loss=0.7100 val=0.8470 best=0.8470
+    epoch 81/100 loss=0.7087 val=0.8442 best=0.8470
+    epoch 82/100 loss=0.7053 val=0.8542 best=0.8542
+    epoch 83/100 loss=0.7044 val=0.8414 best=0.8542
+    epoch 84/100 loss=0.7017 val=0.8538 best=0.8542
+    epoch 85/100 loss=0.7006 val=0.8444 best=0.8542
+    epoch 86/100 loss=0.6997 val=0.8498 best=0.8542
+    epoch 87/100 loss=0.6967 val=0.8556 best=0.8556
+    epoch 88/100 loss=0.6946 val=0.8542 best=0.8556
+    epoch 89/100 loss=0.6932 val=0.8564 best=0.8564
+    epoch 90/100 loss=0.6917 val=0.8540 best=0.8564
+    epoch 91/100 loss=0.6922 val=0.8606 best=0.8606
+    epoch 92/100 loss=0.6905 val=0.8592 best=0.8606
+    epoch 93/100 loss=0.6896 val=0.8606 best=0.8606
+    epoch 94/100 loss=0.6881 val=0.8602 best=0.8606
+    epoch 95/100 loss=0.6866 val=0.8586 best=0.8606
+    epoch 96/100 loss=0.6853 val=0.8646 best=0.8646
+    epoch 97/100 loss=0.6857 val=0.8616 best=0.8646
+    epoch 98/100 loss=0.6853 val=0.8632 best=0.8646
+    epoch 99/100 loss=0.6839 val=0.8612 best=0.8646
+    epoch 100/100 loss=0.6851 val=0.8620 best=0.8646
+base: val=0.8646 test=0.8573 f1=0.8569
+KD_PROBE_SUMMARY [{"variant": "base", "alpha": 0.8, "temperature": 10.0, "t2_scale": false, "epochs": 100, "seed": 1, "params": 104042, "flops": 39520768, "val_accuracy": 0.8646, "test_accuracy": 0.8573, "test_macro_f1": 0.8568778987287151, "train_seconds": 356.70155173}]
+RESULT [
+  {
+    "variant": "base",
+    "alpha": 0.8,
+    "temperature": 10.0,
+    "t2_scale": false,
+    "epochs": 100,
+    "seed": 1,
+    "params": 104042,
+    "flops": 39520768,
+    "val_accuracy": 0.8646,
+    "test_accuracy": 0.8573,
+    "test_macro_f1": 0.8568778987287151,
+    "train_seconds": 356.70155173
+  }
+]
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/amitanshusahu/main/ap-ckygIij2DvTPOfZlQdiRto

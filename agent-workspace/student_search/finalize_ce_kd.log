@@ -1,0 +1,43 @@
+✓ Initialized. View run at 
+https://modal.com/apps/amitanshusahu/main/ap-2sgQB9ClGqs5AtDHin1Gjk
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search/modal_s
+│   earch.py
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search
+├── ✓ Created Function search.
+├── ✓ Created Function finalize_run.
+├── ✓ Created Function kd_ablation_run.
+└── ✓ Created Function kd_probe_run.
+RUN /usr/local/bin/python -u -m student_search.finalize --dataset cifar10 --records /checkpoints/cifar10/nsga2_pilot_ce/candidates.json --selection-rule paper --top-k 3 --epochs 300 --seeds 1 --output-dir /checkpoints/cifar10/final_ce_kd --data-root /data/cifar --teacher-root /teacher --alpha-mode fixed --no-t2 --strong-aug --export-onnx
+Selected 2 configs
+
+=== d4_24-48-96-192_3_regular_se0 ===
+  seed 1: alpha=0.800
+    epoch 01/300 loss=1.4088 val=0.4432 best=0.4432
+    epoch 02/300 loss=1.1777 val=0.6588 best=0.6588
+    epoch 03/300 loss=1.0929 val=0.7102 best=0.7102
+    epoch 04/300 loss=1.0485 val=0.7194 best=0.7194
+    epoch 05/300 loss=1.0115 val=0.6892 best=0.7194
+    epoch 06/300 loss=0.9925 val=0.7110 best=0.7194
+    epoch 07/300 loss=0.9701 val=0.7260 best=0.7260
+    epoch 08/300 loss=0.9568 val=0.7196 best=0.7260
+    epoch 09/300 loss=0.9476 val=0.7540 best=0.7540
+    epoch 10/300 loss=0.9368 val=0.7750 best=0.7750
+    epoch 11/300 loss=0.9300 val=0.7992 best=0.7992
+    epoch 12/300 loss=0.9225 val=0.7820 best=0.7992
+    epoch 13/300 loss=0.9142 val=0.7696 best=0.7992
+    epoch 14/300 loss=0.9132 val=0.7786 best=0.7992
+    epoch 15/300 loss=0.9065 val=0.7866 best=0.7992
+    epoch 16/300 loss=0.9037 val=0.7880 best=0.7992
+    epoch 17/300 loss=0.8949 val=0.7218 best=0.7992
+    epoch 18/300 loss=0.8954 val=0.7524 best=0.7992
+    epoch 19/300 loss=0.8916 val=0.7426 best=0.7992
+    epoch 20/300 loss=0.8913 val=0.7780 best=0.7992
+    epoch 21/300 loss=0.8886 val=0.7968 best=0.7992
+    epoch 22/300 loss=0.8829 val=0.8174 best=0.8174
+    epoch 23/300 loss=0.8844 val=0.8056 best=0.8174
+    epoch 24/300 loss=0.8809 val=0.8088 best=0.8174
+    epoch 25/300 loss=0.8795 val=0.8044 best=0.8174
+    epoch 26/300 loss=0.8754 val=0.7666 best=0.8174

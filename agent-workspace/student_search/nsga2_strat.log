@@ -1,0 +1,255 @@
+✓ Initialized. View run at 
+https://modal.com/apps/amitanshusahu/main/ap-PYVr5QzGGtamQgeJd3xTH9
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search/modal_s
+│   earch.py
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search
+├── ✓ Created Function search.
+├── ✓ Created Function finalize_run.
+└── ✓ Created Function kd_ablation_run.
+RUN /usr/local/bin/python -u -m student_search.run_search --dataset cifar10 --method nsga2 --candidates 50 --population 10 --generations 5 --epochs 10 --seed 1 --output-dir /checkpoints/cifar10/nsga2_pilot10_strat --data-root /data/cifar --teacher-root /teacher --workers 4 --train-limit 0 --val-limit 0 --max-minutes 120.0
+Device: cuda
+Valid configs: 128
+Capacity bounds: 1,834 – 289,382 params
+Data: train=45000 val=5000 test=10000
+Teacher logits: train=(50000, 10) test=(10000, 10)
+[nsga2 init 1/10] {"channels": [24], "depth": 1, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/10 loss=1.4811 val=0.3230 best=0.3230
+    epoch 02/10 loss=1.3850 val=0.3720 best=0.3720
+    epoch 03/10 loss=1.3467 val=0.4116 best=0.4116
+    epoch 04/10 loss=1.3248 val=0.4234 best=0.4234
+    epoch 05/10 loss=1.3132 val=0.4324 best=0.4324
+    epoch 06/10 loss=1.3036 val=0.4376 best=0.4376
+    epoch 07/10 loss=1.2941 val=0.4538 best=0.4538
+    epoch 08/10 loss=1.2898 val=0.4588 best=0.4588
+    epoch 09/10 loss=1.2814 val=0.4648 best=0.4648
+    epoch 10/10 loss=1.2809 val=0.4646 best=0.4648
+[nsga2 init 2/10] {"channels": [48], "depth": 1, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/10 loss=1.4598 val=0.3214 best=0.3214
+    epoch 02/10 loss=1.3497 val=0.4102 best=0.4102
+    epoch 03/10 loss=1.3086 val=0.4026 best=0.4102
+    epoch 04/10 loss=1.2813 val=0.4484 best=0.4484
+    epoch 05/10 loss=1.2647 val=0.4658 best=0.4658
+    epoch 06/10 loss=1.2474 val=0.4454 best=0.4658
+    epoch 07/10 loss=1.2374 val=0.4884 best=0.4884
+    epoch 08/10 loss=1.2289 val=0.4926 best=0.4926
+    epoch 09/10 loss=1.2215 val=0.5078 best=0.5078
+    epoch 10/10 loss=1.2145 val=0.5090 best=0.5090
+[nsga2 init 3/10] {"channels": [16, 32, 64], "depth": 3, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.4044 val=0.3914 best=0.3914
+    epoch 02/10 loss=1.2148 val=0.4136 best=0.4136
+    epoch 03/10 loss=1.1224 val=0.5366 best=0.5366
+    epoch 04/10 loss=1.0692 val=0.4994 best=0.5366
+    epoch 05/10 loss=1.0306 val=0.5674 best=0.5674
+    epoch 06/10 loss=1.0044 val=0.5978 best=0.5978
+    epoch 07/10 loss=0.9804 val=0.6132 best=0.6132
+    epoch 08/10 loss=0.9656 val=0.6088 best=0.6132
+    epoch 09/10 loss=0.9500 val=0.6284 best=0.6284
+    epoch 10/10 loss=0.9410 val=0.6374 best=0.6374
+[nsga2 init 4/10] {"channels": [32], "depth": 1, "kernel": 3, "op": "regular", "se": true}
+    epoch 01/10 loss=1.5042 val=0.3440 best=0.3440
+    epoch 02/10 loss=1.3946 val=0.3588 best=0.3588
+    epoch 03/10 loss=1.3523 val=0.3888 best=0.3888
+    epoch 04/10 loss=1.3231 val=0.4070 best=0.4070
+    epoch 05/10 loss=1.2928 val=0.3946 best=0.4070
+    epoch 06/10 loss=1.2721 val=0.4354 best=0.4354
+    epoch 07/10 loss=1.2505 val=0.4828 best=0.4828
+    epoch 08/10 loss=1.2354 val=0.4570 best=0.4828
+    epoch 09/10 loss=1.2227 val=0.4864 best=0.4864
+    epoch 10/10 loss=1.2154 val=0.4906 best=0.4906
+[nsga2 init 5/10] {"channels": [24], "depth": 1, "kernel": 5, "op": "regular", "se": true}
+    epoch 01/10 loss=1.5076 val=0.3090 best=0.3090
+    epoch 02/10 loss=1.3981 val=0.3796 best=0.3796
+    epoch 03/10 loss=1.3411 val=0.4046 best=0.4046
+    epoch 04/10 loss=1.3015 val=0.4554 best=0.4554
+    epoch 05/10 loss=1.2750 val=0.4398 best=0.4554
+    epoch 06/10 loss=1.2550 val=0.4618 best=0.4618
+    epoch 07/10 loss=1.2385 val=0.4726 best=0.4726
+    epoch 08/10 loss=1.2252 val=0.4868 best=0.4868
+    epoch 09/10 loss=1.2137 val=0.5060 best=0.5060
+    epoch 10/10 loss=1.2039 val=0.5060 best=0.5060
+[nsga2 init 6/10] {"channels": [16, 32, 64, 128], "depth": 4, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.3376 val=0.5162 best=0.5162
+    epoch 02/10 loss=1.0954 val=0.5358 best=0.5358
+    epoch 03/10 loss=1.0066 val=0.5754 best=0.5754
+    epoch 04/10 loss=0.9509 val=0.6292 best=0.6292
+    epoch 05/10 loss=0.9174 val=0.6416 best=0.6416
+    epoch 06/10 loss=0.8901 val=0.6422 best=0.6422
+    epoch 07/10 loss=0.8626 val=0.6790 best=0.6790
+    epoch 08/10 loss=0.8470 val=0.6792 best=0.6792
+    epoch 09/10 loss=0.8290 val=0.6970 best=0.6970
+    epoch 10/10 loss=0.8245 val=0.7004 best=0.7004
+[nsga2 init 7/10] {"channels": [64, 128], "depth": 2, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.3826 val=0.4810 best=0.4810
+    epoch 02/10 loss=1.1727 val=0.5368 best=0.5368
+    epoch 03/10 loss=1.0801 val=0.5724 best=0.5724
+    epoch 04/10 loss=1.0192 val=0.6006 best=0.6006
+    epoch 05/10 loss=0.9704 val=0.6236 best=0.6236
+    epoch 06/10 loss=0.9323 val=0.6392 best=0.6392
+    epoch 07/10 loss=0.9001 val=0.6530 best=0.6530
+    epoch 08/10 loss=0.8731 val=0.6622 best=0.6622
+    epoch 09/10 loss=0.8520 val=0.6904 best=0.6904
+    epoch 10/10 loss=0.8396 val=0.6984 best=0.6984
+[nsga2 init 8/10] {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.3310 val=0.5220 best=0.5220
+    epoch 02/10 loss=1.0744 val=0.5580 best=0.5580
+    epoch 03/10 loss=0.9768 val=0.5990 best=0.5990
+    epoch 04/10 loss=0.9155 val=0.6432 best=0.6432
+    epoch 05/10 loss=0.8742 val=0.6858 best=0.6858
+    epoch 06/10 loss=0.8372 val=0.6732 best=0.6858
+    epoch 07/10 loss=0.8090 val=0.7090 best=0.7090
+    epoch 08/10 loss=0.7850 val=0.7244 best=0.7244
+    epoch 09/10 loss=0.7682 val=0.7432 best=0.7432
+    epoch 10/10 loss=0.7549 val=0.7484 best=0.7484
+[nsga2 init 9/10] {"channels": [32, 64, 128, 256], "depth": 4, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.3720 val=0.5534 best=0.5534
+    epoch 02/10 loss=1.0712 val=0.6150 best=0.6150
+    epoch 03/10 loss=0.9493 val=0.6850 best=0.6850
+    epoch 04/10 loss=0.8762 val=0.7052 best=0.7052
+    epoch 05/10 loss=0.8305 val=0.7026 best=0.7052
+    epoch 06/10 loss=0.7972 val=0.7128 best=0.7128
+    epoch 07/10 loss=0.7697 val=0.7512 best=0.7512
+    epoch 08/10 loss=0.7449 val=0.7548 best=0.7548
+    epoch 09/10 loss=0.7246 val=0.7650 best=0.7650
+    epoch 10/10 loss=0.7132 val=0.7734 best=0.7734
+[nsga2 init 10/10] {"channels": [16, 32, 64, 128], "depth": 4, "kernel": 5, "op": "regular", "se": true}
+    epoch 01/10 loss=1.4960 val=0.5680 best=0.5680
+    epoch 02/10 loss=1.1890 val=0.6682 best=0.6682
+    epoch 03/10 loss=1.0876 val=0.6664 best=0.6682
+    epoch 04/10 loss=1.0241 val=0.6488 best=0.6682
+    epoch 05/10 loss=0.9780 val=0.6956 best=0.6956
+    epoch 06/10 loss=0.9415 val=0.7464 best=0.7464
+    epoch 07/10 loss=0.9101 val=0.7722 best=0.7722
+    epoch 08/10 loss=0.8822 val=0.8068 best=0.8068
+    epoch 09/10 loss=0.8590 val=0.8092 best=0.8092
+    epoch 10/10 loss=0.8481 val=0.8172 best=0.8172
+[nsga2 gen 2 child 1/10] {"channels": [16, 32, 64], "depth": 3, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/10 loss=1.3642 val=0.4506 best=0.4506
+    epoch 02/10 loss=1.1933 val=0.5146 best=0.5146
+    epoch 03/10 loss=1.1194 val=0.5754 best=0.5754
+    epoch 04/10 loss=1.0745 val=0.5764 best=0.5764
+    epoch 05/10 loss=1.0480 val=0.5720 best=0.5764
+    epoch 06/10 loss=1.0299 val=0.5950 best=0.5950
+    epoch 07/10 loss=1.0113 val=0.6112 best=0.6112
+    epoch 08/10 loss=0.9987 val=0.6260 best=0.6260
+    epoch 09/10 loss=0.9881 val=0.6288 best=0.6288
+    epoch 10/10 loss=0.9815 val=0.6292 best=0.6292
+[nsga2 gen 2 child 2/10] {"channels": [32, 64, 128, 256], "depth": 4, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/10 loss=1.3283 val=0.5012 best=0.5012
+    epoch 02/10 loss=1.0485 val=0.5982 best=0.5982
+    epoch 03/10 loss=0.9497 val=0.6590 best=0.6590
+    epoch 04/10 loss=0.8867 val=0.6792 best=0.6792
+    epoch 05/10 loss=0.8439 val=0.6882 best=0.6882
+    epoch 06/10 loss=0.8051 val=0.7130 best=0.7130
+    epoch 07/10 loss=0.7739 val=0.7054 best=0.7130
+    epoch 08/10 loss=0.7521 val=0.7438 best=0.7438
+    epoch 09/10 loss=0.7354 val=0.7620 best=0.7620
+    epoch 10/10 loss=0.7197 val=0.7650 best=0.7650
+[nsga2 gen 2 child 3/10] {"channels": [32], "depth": 1, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.4762 val=0.3200 best=0.3200
+    epoch 02/10 loss=1.3922 val=0.3680 best=0.3680
+    epoch 03/10 loss=1.3506 val=0.3888 best=0.3888
+    epoch 04/10 loss=1.3247 val=0.4318 best=0.4318
+    epoch 05/10 loss=1.3045 val=0.4288 best=0.4318
+    epoch 06/10 loss=1.2903 val=0.4510 best=0.4510
+    epoch 07/10 loss=1.2764 val=0.4794 best=0.4794
+    epoch 08/10 loss=1.2642 val=0.4886 best=0.4886
+    epoch 09/10 loss=1.2542 val=0.4902 best=0.4902
+    epoch 10/10 loss=1.2493 val=0.4984 best=0.4984
+[nsga2 gen 2 child 4/10] {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 3, "op": "regular", "se": true}
+    epoch 01/10 loss=1.4087 val=0.5344 best=0.5344
+    epoch 02/10 loss=1.1228 val=0.6896 best=0.6896
+    epoch 03/10 loss=1.0249 val=0.7074 best=0.7074
+    epoch 04/10 loss=0.9668 val=0.7538 best=0.7538
+    epoch 05/10 loss=0.9227 val=0.7464 best=0.7538
+    epoch 06/10 loss=0.8834 val=0.7840 best=0.7840
+    epoch 07/10 loss=0.8522 val=0.7988 best=0.7988
+    epoch 08/10 loss=0.8249 val=0.8202 best=0.8202
+    epoch 09/10 loss=0.8049 val=0.8368 best=0.8368
+    epoch 10/10 loss=0.7927 val=0.8384 best=0.8384
+[nsga2 gen 2 child 5/10] {"channels": [16, 32, 64], "depth": 3, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.3511 val=0.4146 best=0.4146
+    epoch 02/10 loss=1.1521 val=0.5248 best=0.5248
+    epoch 03/10 loss=1.0678 val=0.4810 best=0.5248
+    epoch 04/10 loss=1.0250 val=0.5720 best=0.5720
+    epoch 05/10 loss=0.9963 val=0.5846 best=0.5846
+    epoch 06/10 loss=0.9772 val=0.5632 best=0.5846
+    epoch 07/10 loss=0.9588 val=0.6270 best=0.6270
+    epoch 08/10 loss=0.9439 val=0.6290 best=0.6290
+    epoch 09/10 loss=0.9350 val=0.6474 best=0.6474
+    epoch 10/10 loss=0.9271 val=0.6484 best=0.6484
+[nsga2 gen 2 child 6/10] {"channels": [32, 64, 128, 256], "depth": 4, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.3522 val=0.5478 best=0.5478
+    epoch 02/10 loss=1.0591 val=0.6388 best=0.6388
+    epoch 03/10 loss=0.9396 val=0.6360 best=0.6388
+    epoch 04/10 loss=0.8698 val=0.7076 best=0.7076
+    epoch 05/10 loss=0.8181 val=0.6664 best=0.7076
+    epoch 06/10 loss=0.7788 val=0.7468 best=0.7468
+    epoch 07/10 loss=0.7515 val=0.7486 best=0.7486
+    epoch 08/10 loss=0.7225 val=0.7606 best=0.7606
+    epoch 09/10 loss=0.7043 val=0.7666 best=0.7666
+    epoch 10/10 loss=0.6940 val=0.7712 best=0.7712
+[nsga2 gen 2 child 7/10] {"channels": [24], "depth": 1, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.4913 val=0.3180 best=0.3180
+    epoch 02/10 loss=1.3710 val=0.3668 best=0.3668
+    epoch 03/10 loss=1.3213 val=0.4248 best=0.4248
+    epoch 04/10 loss=1.2923 val=0.4388 best=0.4388
+    epoch 05/10 loss=1.2703 val=0.4402 best=0.4402
+    epoch 06/10 loss=1.2504 val=0.4674 best=0.4674
+    epoch 07/10 loss=1.2352 val=0.4814 best=0.4814
+    epoch 08/10 loss=1.2250 val=0.4906 best=0.4906
+    epoch 09/10 loss=1.2149 val=0.4854 best=0.4906
+    epoch 10/10 loss=1.2096 val=0.4988 best=0.4988
+[nsga2 gen 2 child 8/10] {"channels": [48], "depth": 1, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.4396 val=0.3382 best=0.3382
+    epoch 02/10 loss=1.3241 val=0.4148 best=0.4148
+    epoch 03/10 loss=1.2759 val=0.4680 best=0.4680
+    epoch 04/10 loss=1.2515 val=0.4670 best=0.4680
+    epoch 05/10 loss=1.2279 val=0.4882 best=0.4882
+    epoch 06/10 loss=1.2117 val=0.5098 best=0.5098
+    epoch 07/10 loss=1.1979 val=0.5372 best=0.5372
+    epoch 08/10 loss=1.1875 val=0.5304 best=0.5372
+    epoch 09/10 loss=1.1802 val=0.5406 best=0.5406
+    epoch 10/10 loss=1.1719 val=0.5444 best=0.5444
+[nsga2 gen 2 child 9/10] {"channels": [24], "depth": 1, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.4637 val=0.3322 best=0.3322
+    epoch 02/10 loss=1.3541 val=0.3972 best=0.3972
+    epoch 03/10 loss=1.3178 val=0.4224 best=0.4224
+    epoch 04/10 loss=1.2962 val=0.4490 best=0.4490
+    epoch 05/10 loss=1.2786 val=0.4720 best=0.4720
+    epoch 06/10 loss=1.2684 val=0.4684 best=0.4720
+    epoch 07/10 loss=1.2582 val=0.4844 best=0.4844
+    epoch 08/10 loss=1.2502 val=0.4950 best=0.4950
+    epoch 09/10 loss=1.2403 val=0.4892 best=0.4950
+    epoch 10/10 loss=1.2398 val=0.4970 best=0.4970
+[nsga2 gen 2 child 10/10] {"channels": [24], "depth": 1, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.4930 val=0.3028 best=0.3028
+    epoch 02/10 loss=1.4038 val=0.3516 best=0.3516
+    epoch 03/10 loss=1.3644 val=0.3732 best=0.3732
+    epoch 04/10 loss=1.3394 val=0.4222 best=0.4222
+    epoch 05/10 loss=1.3200 val=0.4190 best=0.4222
+    epoch 06/10 loss=1.3067 val=0.4370 best=0.4370
+    epoch 07/10 loss=1.2962 val=0.4534 best=0.4534
+    epoch 08/10 loss=1.2854 val=0.4544 best=0.4544
+    epoch 09/10 loss=1.2783 val=0.4688 best=0.4688
+    epoch 10/10 loss=1.2748 val=0.4778 best=0.4778
+[nsga2] generation 2/5 done; population best val=0.8384; total evals=20
+[nsga2 gen 3 child 1/10] {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.4052 val=0.5824 best=0.5824
+    epoch 02/10 loss=1.1130 val=0.6230 best=0.6230
+    epoch 03/10 loss=1.0115 val=0.7056 best=0.7056
+    epoch 04/10 loss=0.9564 val=0.7158 best=0.7158
+    epoch 05/10 loss=0.9073 val=0.7630 best=0.7630
+    epoch 06/10 loss=0.8728 val=0.8072 best=0.8072
+    epoch 07/10 loss=0.8423 val=0.7956 best=0.8072
+    epoch 08/10 loss=0.8172 val=0.8226 best=0.8226
+    epoch 09/10 loss=0.7975 val=0.8338 best=0.8338
+    epoch 10/10 loss=0.7838 val=0.8336 best=0.8338
+[nsga2 gen 3 child 2/10] {"channels": [32], "depth": 1, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.4533 val=0.3598 best=0.3598
+    epoch 02/10 loss=1.3532 val=0.3840 best=0.3840
+    epoch 03/10 loss=1.3096 val=0.4444 best=0.4444
+    epoch 04/10 loss=1.2800 val=0.4468 best=0.4468
+    epoch 05/10 loss=1.2636 val=0.4456 best=0.4468

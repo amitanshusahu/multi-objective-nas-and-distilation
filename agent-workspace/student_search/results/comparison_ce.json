@@ -1,0 +1,823 @@
+{
+  "latency_cap_ms": 1.1494889999994484,
+  "size_cap_bytes": 92974,
+  "nsga2": {
+    "num_records": 50,
+    "pareto_size": 24,
+    "best_val_accuracy": 0.8378,
+    "best_val_config": {
+      "depth": 4,
+      "channels": [
+        24,
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": false
+    },
+    "best_val_latency_ms": 1.2798699999621022,
+    "best_val_size_bytes": 918262,
+    "feasible_count": 18,
+    "best_feasible_val_accuracy": 0.688,
+    "best_feasible_config": {
+      "depth": 3,
+      "channels": [
+        24,
+        48,
+        96
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false
+    },
+    "best_feasible_latency_ms": 1.1432090000198514,
+    "best_feasible_size_bytes": 53394,
+    "front": [
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            24,
+            48,
+            96,
+            192
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": false
+        },
+        "val_accuracy": 0.8378,
+        "latency_ms": 1.2798699999621022,
+        "size_bytes": 918262,
+        "params": 226258,
+        "flops": 27873024
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": false
+        },
+        "val_accuracy": 0.8142,
+        "latency_ms": 0.8108609999908367,
+        "size_bytes": 417462,
+        "params": 101306,
+        "flops": 12683776
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            32,
+            64,
+            128,
+            256
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.7832,
+        "latency_ms": 1.725202000045556,
+        "size_bytes": 228974,
+        "params": 51306,
+        "flops": 7865344
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            24,
+            48,
+            96
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": false
+        },
+        "val_accuracy": 0.7656,
+        "latency_ms": 1.0828739998487436,
+        "size_bytes": 245768,
+        "params": 59026,
+        "flops": 22562688
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            24,
+            48,
+            96,
+            192
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.7648,
+        "latency_ms": 1.6341350000175225,
+        "size_bytes": 159662,
+        "params": 34450,
+        "flops": 8405760
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            24,
+            48,
+            96,
+            192
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.7564,
+        "latency_ms": 1.475617000096463,
+        "size_bytes": 142766,
+        "params": 30226,
+        "flops": 4915968
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": true
+        },
+        "val_accuracy": 0.7294,
+        "latency_ms": 1.7596889999822452,
+        "size_bytes": 140542,
+        "params": 28646,
+        "flops": 4970240
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": true
+        },
+        "val_accuracy": 0.7282,
+        "latency_ms": 2.0442750000029264,
+        "size_bytes": 129278,
+        "params": 25830,
+        "flops": 2643712
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.7222,
+        "latency_ms": 1.3422560000435624,
+        "size_bytes": 90478,
+        "params": 17466,
+        "flops": 4948480
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            16,
+            32,
+            64,
+            128
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.7122,
+        "latency_ms": 1.1847470000247995,
+        "size_bytes": 79214,
+        "params": 14650,
+        "flops": 2621952
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            24,
+            48,
+            96
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.688,
+        "latency_ms": 1.1432090000198514,
+        "size_bytes": 53394,
+        "params": 9394,
+        "flops": 4296576
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            16,
+            32,
+            64
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.6754,
+        "latency_ms": 1.1494889999994484,
+        "size_bytes": 41938,
+        "params": 6650,
+        "flops": 4633856
+      },
+      {
+        "config": {
+          "depth": 2,
+          "channels": [
+            32,
+            64
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": false
+        },
+        "val_accuracy": 0.6722,
+        "latency_ms": 0.9186299998873437,
+        "size_bytes": 125018,
+        "params": 29418,
+        "flops": 30082304
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            16,
+            32,
+            64
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.6554,
+        "latency_ms": 1.1363860000415116,
+        "size_bytes": 34770,
+        "params": 4858,
+        "flops": 2340096
+      },
+      {
+        "config": {
+          "depth": 2,
+          "channels": [
+            24,
+            48
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": false
+        },
+        "val_accuracy": 0.635,
+        "latency_ms": 0.9039720000600937,
+        "size_bytes": 74714,
+        "params": 16882,
+        "flops": 17253312
+      },
+      {
+        "config": {
+          "depth": 2,
+          "channels": [
+            24,
+            48
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": true
+        },
+        "val_accuracy": 0.6064,
+        "latency_ms": 1.2477780001063365,
+        "size_bytes": 33886,
+        "params": 5116,
+        "flops": 3653376
+      },
+      {
+        "config": {
+          "depth": 2,
+          "channels": [
+            24,
+            48
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.6048,
+        "latency_ms": 0.8971000002020446,
+        "size_bytes": 25334,
+        "params": 3586,
+        "flops": 3650496
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            48
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.5324,
+        "latency_ms": 0.8391730000028019,
+        "size_bytes": 26650,
+        "params": 4810,
+        "flops": 8258496
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            24
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.5208,
+        "latency_ms": 0.7279210000206149,
+        "size_bytes": 20314,
+        "params": 3370,
+        "flops": 6095328
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            24
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.5154,
+        "latency_ms": 0.7196710000698658,
+        "size_bytes": 20314,
+        "params": 3370,
+        "flops": 6095328
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            24
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": false
+        },
+        "val_accuracy": 0.5012,
+        "latency_ms": 0.6768370000145296,
+        "size_bytes": 29740,
+        "params": 6178,
+        "flops": 11944416
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            24
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": true
+        },
+        "val_accuracy": 0.4952,
+        "latency_ms": 0.8016060000954894,
+        "size_bytes": 16590,
+        "params": 2152,
+        "flops": 2950176
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            24
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": true
+        },
+        "val_accuracy": 0.4924,
+        "latency_ms": 0.774856000134605,
+        "size_bytes": 16590,
+        "params": 2152,
+        "flops": 2950176
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            24
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.49,
+        "latency_ms": 0.5643140000017866,
+        "size_bytes": 14170,
+        "params": 1834,
+        "flops": 2949600
+      }
+    ]
+  },
+  "random": {
+    "num_records": 50,
+    "pareto_size": 18,
+    "best_val_accuracy": 0.838,
+    "best_val_config": {
+      "depth": 4,
+      "channels": [
+        24,
+        48,
+        96,
+        192
+      ],
+      "kernel": 3,
+      "op": "regular",
+      "se": true
+    },
+    "best_val_latency_ms": 1.3741010000103415,
+    "best_val_size_bytes": 1022982,
+    "feasible_count": 23,
+    "best_feasible_val_accuracy": 0.732,
+    "best_feasible_config": {
+      "depth": 3,
+      "channels": [
+        32,
+        64,
+        128
+      ],
+      "kernel": 3,
+      "op": "dw",
+      "se": false
+    },
+    "best_feasible_latency_ms": 1.0818960000165134,
+    "best_feasible_size_bytes": 78226,
+    "front": [
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            24,
+            48,
+            96,
+            192
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": true
+        },
+        "val_accuracy": 0.838,
+        "latency_ms": 1.3741010000103415,
+        "size_bytes": 1022982,
+        "params": 251188,
+        "flops": 27921984
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            24,
+            48,
+            96,
+            192
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": false
+        },
+        "val_accuracy": 0.8376,
+        "latency_ms": 1.0573560000466387,
+        "size_bytes": 918262,
+        "params": 226258,
+        "flops": 27873024
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            32,
+            64,
+            128,
+            256
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.8028,
+        "latency_ms": 1.3518119999389455,
+        "size_bytes": 251502,
+        "params": 56938,
+        "flops": 12518400
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            48,
+            96,
+            192
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.7812,
+        "latency_ms": 1.4706130000377016,
+        "size_bytes": 165714,
+        "params": 36826,
+        "flops": 20193024
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            24,
+            48,
+            96,
+            192
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": true
+        },
+        "val_accuracy": 0.7682,
+        "latency_ms": 1.442131999965568,
+        "size_bytes": 247550,
+        "params": 55156,
+        "flops": 4964928
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            40,
+            80,
+            160
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.768,
+        "latency_ms": 1.3283000000683387,
+        "size_bytes": 126034,
+        "params": 27170,
+        "flops": 15516800
+      },
+      {
+        "config": {
+          "depth": 4,
+          "channels": [
+            24,
+            48,
+            96,
+            192
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.7648,
+        "latency_ms": 1.2004489999526413,
+        "size_bytes": 159662,
+        "params": 34450,
+        "flops": 8405760
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            32,
+            64,
+            128
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.732,
+        "latency_ms": 1.0818960000165134,
+        "size_bytes": 78226,
+        "params": 15338,
+        "flops": 6777344
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            16,
+            32,
+            64
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": true
+        },
+        "val_accuracy": 0.7194,
+        "latency_ms": 0.8510130001013749,
+        "size_bytes": 131108,
+        "params": 29510,
+        "flops": 10328576
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            24,
+            48,
+            96
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.7038,
+        "latency_ms": 0.981604999992669,
+        "size_bytes": 64146,
+        "params": 12082,
+        "flops": 7737216
+      },
+      {
+        "config": {
+          "depth": 3,
+          "channels": [
+            24,
+            48,
+            96
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.6918,
+        "latency_ms": 0.90734300002282,
+        "size_bytes": 53394,
+        "params": 9394,
+        "flops": 4296576
+      },
+      {
+        "config": {
+          "depth": 2,
+          "channels": [
+            32,
+            64
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": false
+        },
+        "val_accuracy": 0.6658,
+        "latency_ms": 0.8794929999567103,
+        "size_bytes": 125018,
+        "params": 29418,
+        "flops": 30082304
+      },
+      {
+        "config": {
+          "depth": 2,
+          "channels": [
+            32,
+            64
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": true
+        },
+        "val_accuracy": 0.6368,
+        "latency_ms": 1.0010149999288842,
+        "size_bytes": 47070,
+        "params": 8226,
+        "flops": 5658880
+      },
+      {
+        "config": {
+          "depth": 2,
+          "channels": [
+            16,
+            32
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": true
+        },
+        "val_accuracy": 0.601,
+        "latency_ms": 0.8273829998870497,
+        "size_bytes": 29342,
+        "params": 3990,
+        "flops": 4269952
+      },
+      {
+        "config": {
+          "depth": 2,
+          "channels": [
+            16,
+            32
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.598,
+        "latency_ms": 0.6622900000365917,
+        "size_bytes": 23990,
+        "params": 3290,
+        "flops": 4268672
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            40
+          ],
+          "kernel": 3,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.5334,
+        "latency_ms": 0.6303699999534729,
+        "size_bytes": 21978,
+        "params": 3690,
+        "flops": 6226720
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            24
+          ],
+          "kernel": 5,
+          "op": "dw",
+          "se": false
+        },
+        "val_accuracy": 0.5188,
+        "latency_ms": 0.535528999989765,
+        "size_bytes": 20314,
+        "params": 3370,
+        "flops": 6095328
+      },
+      {
+        "config": {
+          "depth": 1,
+          "channels": [
+            24
+          ],
+          "kernel": 3,
+          "op": "regular",
+          "se": false
+        },
+        "val_accuracy": 0.4962,
+        "latency_ms": 0.4834769999888522,
+        "size_bytes": 29740,
+        "params": 6178,
+        "flops": 11944416
+      }
+    ]
+  },
+  "best_accuracy_delta": -0.00019999999999997797,
+  "best_feasible_delta": -0.04400000000000004,
+  "pareto_size_delta": 6,
+  "pareto_overlap": 6,
+  "estimated_search_cost_usd": 2.634395902244444
+}

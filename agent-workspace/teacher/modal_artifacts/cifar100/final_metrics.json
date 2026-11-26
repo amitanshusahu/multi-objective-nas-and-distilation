@@ -1,0 +1,9 @@
+{
+  "dataset": "cifar100",
+  "best_ema_accuracy_during_training": 0.8429,
+  "standard_accuracy": 0.8429,
+  "tta_accuracy": 0.8472,
+  "total_minutes": 79.15996529221667,
+  "checkpoint_path": "/checkpoints/cifar100/cifar100_a100/best.pt",
+  "checkpoint_bytes": 95123814
+}

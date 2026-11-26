@@ -1,0 +1,618 @@
+✓ Initialized. View run at 
+https://modal.com/apps/amitanshusahu/main/ap-G8LjqblS5ifluFLv5DDy8Z
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search/modal_s
+│   earch.py
+├── ✓ Uploaded 
+│   /home/amitanshu/Desktop/collage-stuff/src/experiments/student_search
+├── ✓ Created Function search.
+├── ✓ Created Function finalize_run.
+├── ✓ Created Function kd_ablation_run.
+└── ✓ Created Function kd_probe_run.
+RUN /usr/local/bin/python -u -m student_search.run_search --dataset cifar10 --method random --candidates 50 --population 10 --generations 5 --epochs 10 --seed 1 --output-dir /checkpoints/cifar10/random_pilot_ce --data-root /data/cifar --teacher-root /teacher --workers 4 --train-limit 0 --val-limit 0 --max-minutes 120.0 --alpha-override 1.0
+Device: cuda
+Valid configs: 128
+Capacity bounds: 1,834 – 289,382 params
+Data: train=45000 val=5000 test=10000
+Teacher logits: train=(50000, 10) test=(10000, 10)
+[random 1/50] {"channels": [48], "depth": 1, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/10 loss=1.9269 val=0.3508 best=0.3508
+    epoch 02/10 loss=1.7684 val=0.4514 best=0.4514
+    epoch 03/10 loss=1.7058 val=0.4612 best=0.4612
+    epoch 04/10 loss=1.6709 val=0.4374 best=0.4612
+    epoch 05/10 loss=1.6496 val=0.4808 best=0.4808
+    epoch 06/10 loss=1.6368 val=0.4814 best=0.4814
+    epoch 07/10 loss=1.6192 val=0.5120 best=0.5120
+    epoch 08/10 loss=1.6031 val=0.5248 best=0.5248
+    epoch 09/10 loss=1.5951 val=0.5276 best=0.5276
+    epoch 10/10 loss=1.5898 val=0.5334 best=0.5334
+[random 2/50] {"channels": [24, 48, 96], "depth": 3, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.7227 val=0.5180 best=0.5180
+    epoch 02/10 loss=1.4458 val=0.5832 best=0.5832
+    epoch 03/10 loss=1.3586 val=0.5510 best=0.5832
+    epoch 04/10 loss=1.3128 val=0.5676 best=0.5832
+    epoch 05/10 loss=1.2782 val=0.6598 best=0.6598
+    epoch 06/10 loss=1.2542 val=0.6766 best=0.6766
+    epoch 07/10 loss=1.2293 val=0.6188 best=0.6766
+    epoch 08/10 loss=1.2076 val=0.6832 best=0.6832
+    epoch 09/10 loss=1.1945 val=0.7026 best=0.7026
+    epoch 10/10 loss=1.1873 val=0.7038 best=0.7038
+[random 3/50] {"channels": [16, 32, 64, 128], "depth": 4, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.7229 val=0.4950 best=0.4950
+    epoch 02/10 loss=1.4439 val=0.5194 best=0.5194
+    epoch 03/10 loss=1.3664 val=0.6306 best=0.6306
+    epoch 04/10 loss=1.3183 val=0.6110 best=0.6306
+    epoch 05/10 loss=1.2915 val=0.5920 best=0.6306
+    epoch 06/10 loss=1.2593 val=0.6694 best=0.6694
+    epoch 07/10 loss=1.2379 val=0.6778 best=0.6778
+    epoch 08/10 loss=1.2210 val=0.6984 best=0.6984
+    epoch 09/10 loss=1.2015 val=0.7084 best=0.7084
+    epoch 10/10 loss=1.1923 val=0.7120 best=0.7120
+[random 4/50] {"channels": [24, 48, 96], "depth": 3, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/10 loss=1.7342 val=0.4988 best=0.4988
+    epoch 02/10 loss=1.4823 val=0.5802 best=0.5802
+    epoch 03/10 loss=1.3995 val=0.5874 best=0.5874
+    epoch 04/10 loss=1.3538 val=0.5842 best=0.5874
+    epoch 05/10 loss=1.3194 val=0.6252 best=0.6252
+    epoch 06/10 loss=1.2937 val=0.6384 best=0.6384
+    epoch 07/10 loss=1.2698 val=0.6758 best=0.6758
+    epoch 08/10 loss=1.2529 val=0.6580 best=0.6758
+    epoch 09/10 loss=1.2407 val=0.6896 best=0.6896
+    epoch 10/10 loss=1.2305 val=0.6918 best=0.6918
+[random 5/50] {"channels": [24, 48], "depth": 2, "kernel": 5, "op": "regular", "se": false}
+    epoch 01/10 loss=1.7953 val=0.4218 best=0.4218
+    epoch 02/10 loss=1.5895 val=0.4936 best=0.4936
+    epoch 03/10 loss=1.4979 val=0.5428 best=0.5428
+    epoch 04/10 loss=1.4434 val=0.5426 best=0.5428
+    epoch 05/10 loss=1.4033 val=0.5802 best=0.5802
+    epoch 06/10 loss=1.3671 val=0.5924 best=0.5924
+    epoch 07/10 loss=1.3412 val=0.6104 best=0.6104
+    epoch 08/10 loss=1.3197 val=0.6130 best=0.6130
+    epoch 09/10 loss=1.2991 val=0.6654 best=0.6654
+    epoch 10/10 loss=1.2849 val=0.6764 best=0.6764
+[random 6/50] {"channels": [32, 64, 128, 256], "depth": 4, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.6917 val=0.5630 best=0.5630
+    epoch 02/10 loss=1.3803 val=0.6176 best=0.6176
+    epoch 03/10 loss=1.2493 val=0.6630 best=0.6630
+    epoch 04/10 loss=1.1740 val=0.6714 best=0.6714
+    epoch 05/10 loss=1.1258 val=0.7134 best=0.7134
+    epoch 06/10 loss=1.0910 val=0.7342 best=0.7342
+    epoch 07/10 loss=1.0533 val=0.7436 best=0.7436
+    epoch 08/10 loss=1.0262 val=0.7716 best=0.7716
+    epoch 09/10 loss=1.0079 val=0.7800 best=0.7800
+    epoch 10/10 loss=0.9971 val=0.7918 best=0.7918
+[random 7/50] {"channels": [32, 64], "depth": 2, "kernel": 3, "op": "regular", "se": true}
+    epoch 01/10 loss=1.8164 val=0.4112 best=0.4112
+    epoch 02/10 loss=1.6087 val=0.5252 best=0.5252
+    epoch 03/10 loss=1.5226 val=0.4990 best=0.5252
+    epoch 04/10 loss=1.4652 val=0.4974 best=0.5252
+    epoch 05/10 loss=1.4252 val=0.5966 best=0.5966
+    epoch 06/10 loss=1.3912 val=0.6112 best=0.6112
+    epoch 07/10 loss=1.3628 val=0.6042 best=0.6112
+    epoch 08/10 loss=1.3402 val=0.6062 best=0.6112
+    epoch 09/10 loss=1.3217 val=0.6462 best=0.6462
+    epoch 10/10 loss=1.3070 val=0.6590 best=0.6590
+[random 8/50] {"channels": [32], "depth": 1, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.9776 val=0.3316 best=0.3316
+    epoch 02/10 loss=1.7936 val=0.3814 best=0.3814
+    epoch 03/10 loss=1.7298 val=0.4448 best=0.4448
+    epoch 04/10 loss=1.6802 val=0.4200 best=0.4448
+    epoch 05/10 loss=1.6506 val=0.4754 best=0.4754
+    epoch 06/10 loss=1.6310 val=0.4862 best=0.4862
+    epoch 07/10 loss=1.6103 val=0.4904 best=0.4904
+    epoch 08/10 loss=1.5921 val=0.5162 best=0.5162
+    epoch 09/10 loss=1.5764 val=0.5238 best=0.5238
+    epoch 10/10 loss=1.5682 val=0.5198 best=0.5238
+[random 9/50] {"channels": [16, 32], "depth": 2, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.9360 val=0.2596 best=0.2596
+    epoch 02/10 loss=1.7359 val=0.4312 best=0.4312
+    epoch 03/10 loss=1.6653 val=0.4910 best=0.4910
+    epoch 04/10 loss=1.6174 val=0.4826 best=0.4910
+    epoch 05/10 loss=1.5831 val=0.4544 best=0.4910
+    epoch 06/10 loss=1.5650 val=0.5342 best=0.5342
+    epoch 07/10 loss=1.5465 val=0.4574 best=0.5342
+    epoch 08/10 loss=1.5305 val=0.5356 best=0.5356
+    epoch 09/10 loss=1.5181 val=0.5458 best=0.5458
+    epoch 10/10 loss=1.5094 val=0.5690 best=0.5690
+[random 10/50] {"channels": [32, 64, 128], "depth": 3, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/10 loss=1.7245 val=0.5300 best=0.5300
+    epoch 02/10 loss=1.4718 val=0.5864 best=0.5864
+    epoch 03/10 loss=1.3718 val=0.6038 best=0.6038
+    epoch 04/10 loss=1.3121 val=0.5990 best=0.6038
+    epoch 05/10 loss=1.2731 val=0.6602 best=0.6602
+    epoch 06/10 loss=1.2447 val=0.6490 best=0.6602
+    epoch 07/10 loss=1.2138 val=0.6996 best=0.6996
+    epoch 08/10 loss=1.1925 val=0.7102 best=0.7102
+    epoch 09/10 loss=1.1806 val=0.7240 best=0.7240
+    epoch 10/10 loss=1.1666 val=0.7320 best=0.7320
+[random 11/50] {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.6782 val=0.5334 best=0.5334
+    epoch 02/10 loss=1.3839 val=0.5406 best=0.5406
+    epoch 03/10 loss=1.2906 val=0.6550 best=0.6550
+    epoch 04/10 loss=1.2280 val=0.6340 best=0.6550
+    epoch 05/10 loss=1.1846 val=0.7036 best=0.7036
+    epoch 06/10 loss=1.1499 val=0.7178 best=0.7178
+    epoch 07/10 loss=1.1206 val=0.7452 best=0.7452
+    epoch 08/10 loss=1.0984 val=0.7540 best=0.7540
+    epoch 09/10 loss=1.0806 val=0.7616 best=0.7616
+    epoch 10/10 loss=1.0714 val=0.7682 best=0.7682
+[random 12/50] {"channels": [32], "depth": 1, "kernel": 5, "op": "regular", "se": false}
+    epoch 01/10 loss=1.9253 val=0.3294 best=0.3294
+    epoch 02/10 loss=1.7768 val=0.3954 best=0.3954
+    epoch 03/10 loss=1.7114 val=0.4502 best=0.4502
+    epoch 04/10 loss=1.6766 val=0.4848 best=0.4848
+    epoch 05/10 loss=1.6465 val=0.4972 best=0.4972
+    epoch 06/10 loss=1.6241 val=0.4890 best=0.4972
+    epoch 07/10 loss=1.6023 val=0.5164 best=0.5164
+    epoch 08/10 loss=1.5850 val=0.5428 best=0.5428
+    epoch 09/10 loss=1.5700 val=0.5478 best=0.5478
+    epoch 10/10 loss=1.5581 val=0.5576 best=0.5576
+[random 13/50] {"channels": [40, 80], "depth": 2, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.7730 val=0.4074 best=0.4074
+    epoch 02/10 loss=1.5757 val=0.5110 best=0.5110
+    epoch 03/10 loss=1.4970 val=0.5464 best=0.5464
+    epoch 04/10 loss=1.4380 val=0.5088 best=0.5464
+    epoch 05/10 loss=1.3995 val=0.5782 best=0.5782
+    epoch 06/10 loss=1.3704 val=0.5606 best=0.5782
+    epoch 07/10 loss=1.3400 val=0.6146 best=0.6146
+    epoch 08/10 loss=1.3164 val=0.6328 best=0.6328
+    epoch 09/10 loss=1.2953 val=0.6742 best=0.6742
+    epoch 10/10 loss=1.2848 val=0.6816 best=0.6816
+[random 14/50] {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.5683 val=0.5928 best=0.5928
+    epoch 02/10 loss=1.2542 val=0.6310 best=0.6310
+    epoch 03/10 loss=1.1469 val=0.6816 best=0.6816
+    epoch 04/10 loss=1.0909 val=0.7392 best=0.7392
+    epoch 05/10 loss=1.0464 val=0.7598 best=0.7598
+    epoch 06/10 loss=1.0086 val=0.7948 best=0.7948
+    epoch 07/10 loss=0.9809 val=0.8012 best=0.8012
+    epoch 08/10 loss=0.9521 val=0.8236 best=0.8236
+    epoch 09/10 loss=0.9316 val=0.8288 best=0.8288
+    epoch 10/10 loss=0.9191 val=0.8376 best=0.8376
+[random 15/50] {"channels": [48, 96, 192], "depth": 3, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.6654 val=0.5764 best=0.5764
+    epoch 02/10 loss=1.3697 val=0.6094 best=0.6094
+    epoch 03/10 loss=1.2644 val=0.6904 best=0.6904
+    epoch 04/10 loss=1.1978 val=0.6816 best=0.6904
+    epoch 05/10 loss=1.1494 val=0.6910 best=0.6910
+    epoch 06/10 loss=1.1139 val=0.7132 best=0.7132
+    epoch 07/10 loss=1.0825 val=0.7416 best=0.7416
+    epoch 08/10 loss=1.0572 val=0.7632 best=0.7632
+    epoch 09/10 loss=1.0360 val=0.7730 best=0.7730
+    epoch 10/10 loss=1.0284 val=0.7812 best=0.7812
+[random 16/50] {"channels": [16, 32, 64], "depth": 3, "kernel": 3, "op": "regular", "se": true}
+    epoch 01/10 loss=1.7316 val=0.5308 best=0.5308
+    epoch 02/10 loss=1.4836 val=0.5252 best=0.5308
+    epoch 03/10 loss=1.3928 val=0.4784 best=0.5308
+    epoch 04/10 loss=1.3405 val=0.6304 best=0.6304
+    epoch 05/10 loss=1.3006 val=0.5608 best=0.6304
+    epoch 06/10 loss=1.2672 val=0.6756 best=0.6756
+    epoch 07/10 loss=1.2373 val=0.6820 best=0.6820
+    epoch 08/10 loss=1.2174 val=0.7000 best=0.7000
+    epoch 09/10 loss=1.1980 val=0.7046 best=0.7046
+    epoch 10/10 loss=1.1872 val=0.7194 best=0.7194
+[random 17/50] {"channels": [64], "depth": 1, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.9599 val=0.3384 best=0.3384
+    epoch 02/10 loss=1.7809 val=0.3754 best=0.3754
+    epoch 03/10 loss=1.6988 val=0.4556 best=0.4556
+    epoch 04/10 loss=1.6477 val=0.4814 best=0.4814
+    epoch 05/10 loss=1.6140 val=0.4886 best=0.4886
+    epoch 06/10 loss=1.5846 val=0.5268 best=0.5268
+    epoch 07/10 loss=1.5617 val=0.5216 best=0.5268
+    epoch 08/10 loss=1.5456 val=0.5376 best=0.5376
+    epoch 09/10 loss=1.5258 val=0.5540 best=0.5540
+    epoch 10/10 loss=1.5158 val=0.5580 best=0.5580
+[random 18/50] {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 3, "op": "regular", "se": true}
+    epoch 01/10 loss=1.5431 val=0.5802 best=0.5802
+    epoch 02/10 loss=1.2418 val=0.6816 best=0.6816
+    epoch 03/10 loss=1.1436 val=0.6350 best=0.6816
+    epoch 04/10 loss=1.0870 val=0.7184 best=0.7184
+    epoch 05/10 loss=1.0414 val=0.7700 best=0.7700
+    epoch 06/10 loss=1.0072 val=0.7938 best=0.7938
+    epoch 07/10 loss=0.9765 val=0.8154 best=0.8154
+    epoch 08/10 loss=0.9518 val=0.8200 best=0.8200
+    epoch 09/10 loss=0.9296 val=0.8340 best=0.8340
+    epoch 10/10 loss=0.9155 val=0.8380 best=0.8380
+[random 19/50] {"channels": [24], "depth": 1, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.9442 val=0.3690 best=0.3690
+    epoch 02/10 loss=1.7863 val=0.4166 best=0.4166
+    epoch 03/10 loss=1.7357 val=0.4384 best=0.4384
+    epoch 04/10 loss=1.7060 val=0.4616 best=0.4616
+    epoch 05/10 loss=1.6852 val=0.4906 best=0.4906
+    epoch 06/10 loss=1.6743 val=0.4786 best=0.4906
+    epoch 07/10 loss=1.6629 val=0.4912 best=0.4912
+    epoch 08/10 loss=1.6509 val=0.5054 best=0.5054
+    epoch 09/10 loss=1.6417 val=0.5136 best=0.5136
+    epoch 10/10 loss=1.6366 val=0.5188 best=0.5188
+[random 20/50] {"channels": [24, 48], "depth": 2, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.8969 val=0.3578 best=0.3578
+    epoch 02/10 loss=1.6741 val=0.4468 best=0.4468
+    epoch 03/10 loss=1.5903 val=0.5074 best=0.5074
+    epoch 04/10 loss=1.5394 val=0.5112 best=0.5112
+    epoch 05/10 loss=1.5021 val=0.5006 best=0.5112
+    epoch 06/10 loss=1.4769 val=0.5172 best=0.5172
+    epoch 07/10 loss=1.4520 val=0.5680 best=0.5680
+    epoch 08/10 loss=1.4359 val=0.5812 best=0.5812
+    epoch 09/10 loss=1.4201 val=0.5858 best=0.5858
+    epoch 10/10 loss=1.4077 val=0.6010 best=0.6010
+[random 21/50] {"channels": [24], "depth": 1, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.9853 val=0.3236 best=0.3236
+    epoch 02/10 loss=1.8492 val=0.3554 best=0.3554
+    epoch 03/10 loss=1.7976 val=0.3814 best=0.3814
+    epoch 04/10 loss=1.7619 val=0.4052 best=0.4052
+    epoch 05/10 loss=1.7371 val=0.4606 best=0.4606
+    epoch 06/10 loss=1.7155 val=0.4594 best=0.4606
+    epoch 07/10 loss=1.7048 val=0.4762 best=0.4762
+    epoch 08/10 loss=1.6878 val=0.4784 best=0.4784
+    epoch 09/10 loss=1.6781 val=0.4912 best=0.4912
+    epoch 10/10 loss=1.6714 val=0.4962 best=0.4962
+[random 22/50] {"channels": [32, 64], "depth": 2, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.8378 val=0.4232 best=0.4232
+    epoch 02/10 loss=1.5913 val=0.4210 best=0.4232
+    epoch 03/10 loss=1.5027 val=0.4982 best=0.4982
+    epoch 04/10 loss=1.4470 val=0.5376 best=0.5376
+    epoch 05/10 loss=1.4117 val=0.5376 best=0.5376
+    epoch 06/10 loss=1.3832 val=0.5712 best=0.5712
+    epoch 07/10 loss=1.3591 val=0.5878 best=0.5878
+    epoch 08/10 loss=1.3405 val=0.6380 best=0.6380
+    epoch 09/10 loss=1.3226 val=0.6524 best=0.6524
+    epoch 10/10 loss=1.3124 val=0.6572 best=0.6572
+[random 23/50] {"channels": [48], "depth": 1, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.9826 val=0.3266 best=0.3266
+    epoch 02/10 loss=1.7954 val=0.3732 best=0.3732
+    epoch 03/10 loss=1.7228 val=0.4560 best=0.4560
+    epoch 04/10 loss=1.6747 val=0.4702 best=0.4702
+    epoch 05/10 loss=1.6429 val=0.4656 best=0.4702
+    epoch 06/10 loss=1.6159 val=0.4688 best=0.4702
+    epoch 07/10 loss=1.5948 val=0.4796 best=0.4796
+    epoch 08/10 loss=1.5750 val=0.5110 best=0.5110
+    epoch 09/10 loss=1.5597 val=0.5344 best=0.5344
+    epoch 10/10 loss=1.5486 val=0.5304 best=0.5344
+[random 24/50] {"channels": [32, 64], "depth": 2, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.7884 val=0.4724 best=0.4724
+    epoch 02/10 loss=1.5925 val=0.4382 best=0.4724
+    epoch 03/10 loss=1.5117 val=0.4790 best=0.4790
+    epoch 04/10 loss=1.4574 val=0.4940 best=0.4940
+    epoch 05/10 loss=1.4182 val=0.5078 best=0.5078
+    epoch 06/10 loss=1.3900 val=0.6096 best=0.6096
+    epoch 07/10 loss=1.3664 val=0.6144 best=0.6144
+    epoch 08/10 loss=1.3423 val=0.6322 best=0.6322
+    epoch 09/10 loss=1.3237 val=0.6502 best=0.6502
+    epoch 10/10 loss=1.3098 val=0.6658 best=0.6658
+[random 25/50] {"channels": [48, 96], "depth": 2, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.7566 val=0.4822 best=0.4822
+    epoch 02/10 loss=1.5515 val=0.5250 best=0.5250
+    epoch 03/10 loss=1.4702 val=0.5524 best=0.5524
+    epoch 04/10 loss=1.4147 val=0.6084 best=0.6084
+    epoch 05/10 loss=1.3720 val=0.5788 best=0.6084
+    epoch 06/10 loss=1.3375 val=0.5876 best=0.6084
+    epoch 07/10 loss=1.3097 val=0.6322 best=0.6322
+    epoch 08/10 loss=1.2864 val=0.6540 best=0.6540
+    epoch 09/10 loss=1.2647 val=0.6770 best=0.6770
+    epoch 10/10 loss=1.2465 val=0.6926 best=0.6926
+[random 26/50] {"channels": [24, 48, 96], "depth": 3, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.7963 val=0.4708 best=0.4708
+    epoch 02/10 loss=1.5059 val=0.5196 best=0.5196
+    epoch 03/10 loss=1.4035 val=0.6080 best=0.6080
+    epoch 04/10 loss=1.3493 val=0.5882 best=0.6080
+    epoch 05/10 loss=1.3099 val=0.6572 best=0.6572
+    epoch 06/10 loss=1.2721 val=0.6356 best=0.6572
+    epoch 07/10 loss=1.2494 val=0.6698 best=0.6698
+    epoch 08/10 loss=1.2257 val=0.6888 best=0.6888
+    epoch 09/10 loss=1.2075 val=0.7026 best=0.7026
+    epoch 10/10 loss=1.1970 val=0.7004 best=0.7026
+[random 27/50] {"channels": [32, 64], "depth": 2, "kernel": 5, "op": "regular", "se": false}
+    epoch 01/10 loss=1.7836 val=0.4672 best=0.4672
+    epoch 02/10 loss=1.5590 val=0.4996 best=0.4996
+    epoch 03/10 loss=1.4670 val=0.5822 best=0.5822
+    epoch 04/10 loss=1.4063 val=0.5548 best=0.5822
+    epoch 05/10 loss=1.3619 val=0.6258 best=0.6258
+    epoch 06/10 loss=1.3244 val=0.6430 best=0.6430
+    epoch 07/10 loss=1.2935 val=0.6646 best=0.6646
+    epoch 08/10 loss=1.2676 val=0.6864 best=0.6864
+    epoch 09/10 loss=1.2458 val=0.6922 best=0.6922
+    epoch 10/10 loss=1.2277 val=0.6998 best=0.6998
+[random 28/50] {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.7616 val=0.4862 best=0.4862
+    epoch 02/10 loss=1.4552 val=0.5862 best=0.5862
+    epoch 03/10 loss=1.3210 val=0.6532 best=0.6532
+    epoch 04/10 loss=1.2412 val=0.6906 best=0.6906
+    epoch 05/10 loss=1.1890 val=0.6696 best=0.6906
+    epoch 06/10 loss=1.1534 val=0.7004 best=0.7004
+    epoch 07/10 loss=1.1217 val=0.7156 best=0.7156
+    epoch 08/10 loss=1.0928 val=0.7492 best=0.7492
+    epoch 09/10 loss=1.0758 val=0.7600 best=0.7600
+    epoch 10/10 loss=1.0614 val=0.7648 best=0.7648
+[random 29/50] {"channels": [40], "depth": 1, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.9319 val=0.3662 best=0.3662
+    epoch 02/10 loss=1.7470 val=0.4556 best=0.4556
+    epoch 03/10 loss=1.6865 val=0.4940 best=0.4940
+    epoch 04/10 loss=1.6444 val=0.4412 best=0.4940
+    epoch 05/10 loss=1.6179 val=0.5106 best=0.5106
+    epoch 06/10 loss=1.5981 val=0.5470 best=0.5470
+    epoch 07/10 loss=1.5805 val=0.5428 best=0.5470
+    epoch 08/10 loss=1.5654 val=0.5552 best=0.5552
+    epoch 09/10 loss=1.5524 val=0.5616 best=0.5616
+    epoch 10/10 loss=1.5452 val=0.5654 best=0.5654
+[random 30/50] {"channels": [24], "depth": 1, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.9855 val=0.3258 best=0.3258
+    epoch 02/10 loss=1.7961 val=0.4170 best=0.4170
+    epoch 03/10 loss=1.7355 val=0.4260 best=0.4260
+    epoch 04/10 loss=1.7044 val=0.4658 best=0.4658
+    epoch 05/10 loss=1.6838 val=0.4586 best=0.4658
+    epoch 06/10 loss=1.6649 val=0.4868 best=0.4868
+    epoch 07/10 loss=1.6499 val=0.4866 best=0.4868
+    epoch 08/10 loss=1.6384 val=0.4974 best=0.4974
+    epoch 09/10 loss=1.6292 val=0.4944 best=0.4974
+    epoch 10/10 loss=1.6231 val=0.5034 best=0.5034
+[random 31/50] {"channels": [32], "depth": 1, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.9546 val=0.3284 best=0.3284
+    epoch 02/10 loss=1.8256 val=0.4132 best=0.4132
+    epoch 03/10 loss=1.7656 val=0.4082 best=0.4132
+    epoch 04/10 loss=1.7277 val=0.4360 best=0.4360
+    epoch 05/10 loss=1.7006 val=0.4448 best=0.4448
+    epoch 06/10 loss=1.6805 val=0.4708 best=0.4708
+    epoch 07/10 loss=1.6630 val=0.4990 best=0.4990
+    epoch 08/10 loss=1.6471 val=0.5054 best=0.5054
+    epoch 09/10 loss=1.6314 val=0.5128 best=0.5128
+    epoch 10/10 loss=1.6223 val=0.5152 best=0.5152
+[random 32/50] {"channels": [24, 48, 96], "depth": 3, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.7458 val=0.4066 best=0.4066
+    epoch 02/10 loss=1.4855 val=0.5192 best=0.5192
+    epoch 03/10 loss=1.3975 val=0.5880 best=0.5880
+    epoch 04/10 loss=1.3502 val=0.5710 best=0.5880
+    epoch 05/10 loss=1.3131 val=0.6178 best=0.6178
+    epoch 06/10 loss=1.2852 val=0.5822 best=0.6178
+    epoch 07/10 loss=1.2608 val=0.6520 best=0.6520
+    epoch 08/10 loss=1.2433 val=0.6742 best=0.6742
+    epoch 09/10 loss=1.2256 val=0.6872 best=0.6872
+    epoch 10/10 loss=1.2178 val=0.6884 best=0.6884
+[random 33/50] {"channels": [64], "depth": 1, "kernel": 3, "op": "regular", "se": false}
+    epoch 01/10 loss=1.9119 val=0.4152 best=0.4152
+    epoch 02/10 loss=1.7704 val=0.4104 best=0.4152
+    epoch 03/10 loss=1.7128 val=0.4580 best=0.4580
+    epoch 04/10 loss=1.6709 val=0.4898 best=0.4898
+    epoch 05/10 loss=1.6373 val=0.4850 best=0.4898
+    epoch 06/10 loss=1.6136 val=0.5118 best=0.5118
+    epoch 07/10 loss=1.5887 val=0.5272 best=0.5272
+    epoch 08/10 loss=1.5683 val=0.5484 best=0.5484
+    epoch 09/10 loss=1.5474 val=0.5490 best=0.5490
+    epoch 10/10 loss=1.5352 val=0.5556 best=0.5556
+[random 34/50] {"channels": [40, 80, 160], "depth": 3, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.6574 val=0.5780 best=0.5780
+    epoch 02/10 loss=1.3723 val=0.6218 best=0.6218
+    epoch 03/10 loss=1.2714 val=0.6386 best=0.6386
+    epoch 04/10 loss=1.2150 val=0.6340 best=0.6386
+    epoch 05/10 loss=1.1694 val=0.7044 best=0.7044
+    epoch 06/10 loss=1.1349 val=0.7132 best=0.7132
+    epoch 07/10 loss=1.1073 val=0.7412 best=0.7412
+    epoch 08/10 loss=1.0838 val=0.7536 best=0.7536
+    epoch 09/10 loss=1.0644 val=0.7644 best=0.7644
+    epoch 10/10 loss=1.0540 val=0.7680 best=0.7680
+[random 35/50] {"channels": [40, 80], "depth": 2, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.8144 val=0.4390 best=0.4390
+    epoch 02/10 loss=1.5685 val=0.4896 best=0.4896
+    epoch 03/10 loss=1.4788 val=0.5664 best=0.5664
+    epoch 04/10 loss=1.4198 val=0.5958 best=0.5958
+    epoch 05/10 loss=1.3780 val=0.6142 best=0.6142
+    epoch 06/10 loss=1.3442 val=0.6352 best=0.6352
+    epoch 07/10 loss=1.3167 val=0.6490 best=0.6490
+    epoch 08/10 loss=1.2946 val=0.6528 best=0.6528
+    epoch 09/10 loss=1.2779 val=0.6630 best=0.6630
+    epoch 10/10 loss=1.2636 val=0.6760 best=0.6760
+[random 36/50] {"channels": [48, 96], "depth": 2, "kernel": 3, "op": "regular", "se": true}
+    epoch 01/10 loss=1.7904 val=0.4184 best=0.4184
+    epoch 02/10 loss=1.5829 val=0.5062 best=0.5062
+    epoch 03/10 loss=1.4868 val=0.5382 best=0.5382
+    epoch 04/10 loss=1.4250 val=0.5534 best=0.5534
+    epoch 05/10 loss=1.3811 val=0.6098 best=0.6098
+    epoch 06/10 loss=1.3461 val=0.6320 best=0.6320
+    epoch 07/10 loss=1.3170 val=0.6470 best=0.6470
+    epoch 08/10 loss=1.2907 val=0.6562 best=0.6562
+    epoch 09/10 loss=1.2658 val=0.6762 best=0.6762
+    epoch 10/10 loss=1.2505 val=0.6780 best=0.6780
+[random 37/50] {"channels": [32, 64], "depth": 2, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.8594 val=0.4180 best=0.4180
+    epoch 02/10 loss=1.6331 val=0.4888 best=0.4888
+    epoch 03/10 loss=1.5476 val=0.5272 best=0.5272
+    epoch 04/10 loss=1.4955 val=0.5108 best=0.5272
+    epoch 05/10 loss=1.4560 val=0.5830 best=0.5830
+    epoch 06/10 loss=1.4265 val=0.5930 best=0.5930
+    epoch 07/10 loss=1.4005 val=0.5822 best=0.5930
+    epoch 08/10 loss=1.3787 val=0.6198 best=0.6198
+    epoch 09/10 loss=1.3623 val=0.6354 best=0.6354
+    epoch 10/10 loss=1.3496 val=0.6368 best=0.6368
+[random 38/50] {"channels": [40], "depth": 1, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/10 loss=1.9403 val=0.3802 best=0.3802
+    epoch 02/10 loss=1.7931 val=0.4046 best=0.4046
+    epoch 03/10 loss=1.7291 val=0.4388 best=0.4388
+    epoch 04/10 loss=1.6947 val=0.4784 best=0.4784
+    epoch 05/10 loss=1.6737 val=0.4770 best=0.4784
+    epoch 06/10 loss=1.6574 val=0.4980 best=0.4980
+    epoch 07/10 loss=1.6373 val=0.5116 best=0.5116
+    epoch 08/10 loss=1.6284 val=0.5124 best=0.5124
+    epoch 09/10 loss=1.6145 val=0.5270 best=0.5270
+    epoch 10/10 loss=1.6137 val=0.5334 best=0.5334
+[random 39/50] {"channels": [16, 32], "depth": 2, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.8712 val=0.4006 best=0.4006
+    epoch 02/10 loss=1.6722 val=0.4904 best=0.4904
+    epoch 03/10 loss=1.6000 val=0.4974 best=0.4974
+    epoch 04/10 loss=1.5552 val=0.5068 best=0.5068
+    epoch 05/10 loss=1.5334 val=0.5606 best=0.5606
+    epoch 06/10 loss=1.5109 val=0.5548 best=0.5606
+    epoch 07/10 loss=1.4971 val=0.5640 best=0.5640
+    epoch 08/10 loss=1.4802 val=0.5882 best=0.5882
+    epoch 09/10 loss=1.4670 val=0.5882 best=0.5882
+    epoch 10/10 loss=1.4579 val=0.5980 best=0.5980
+[random 40/50] {"channels": [64, 128], "depth": 2, "kernel": 3, "op": "dw", "se": false}
+    epoch 01/10 loss=1.7543 val=0.4502 best=0.4502
+    epoch 02/10 loss=1.5268 val=0.5606 best=0.5606
+    epoch 03/10 loss=1.4386 val=0.6050 best=0.6050
+    epoch 04/10 loss=1.3830 val=0.6102 best=0.6102
+    epoch 05/10 loss=1.3445 val=0.6220 best=0.6220
+    epoch 06/10 loss=1.3133 val=0.6120 best=0.6220
+    epoch 07/10 loss=1.2899 val=0.6548 best=0.6548
+    epoch 08/10 loss=1.2664 val=0.6746 best=0.6746
+    epoch 09/10 loss=1.2458 val=0.6926 best=0.6926
+    epoch 10/10 loss=1.2352 val=0.6970 best=0.6970
+[random 41/50] {"channels": [24, 48], "depth": 2, "kernel": 5, "op": "regular", "se": true}
+    epoch 01/10 loss=1.8067 val=0.4614 best=0.4614
+    epoch 02/10 loss=1.5867 val=0.5142 best=0.5142
+    epoch 03/10 loss=1.5062 val=0.5328 best=0.5328
+    epoch 04/10 loss=1.4475 val=0.5538 best=0.5538
+    epoch 05/10 loss=1.4097 val=0.5816 best=0.5816
+    epoch 06/10 loss=1.3768 val=0.5910 best=0.5910
+    epoch 07/10 loss=1.3489 val=0.6248 best=0.6248
+    epoch 08/10 loss=1.3216 val=0.6538 best=0.6538
+    epoch 09/10 loss=1.3032 val=0.6604 best=0.6604
+    epoch 10/10 loss=1.2908 val=0.6786 best=0.6786
+[random 42/50] {"channels": [32], "depth": 1, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=2.0045 val=0.3310 best=0.3310
+    epoch 02/10 loss=1.8065 val=0.3972 best=0.3972
+    epoch 03/10 loss=1.7433 val=0.3912 best=0.3972
+    epoch 04/10 loss=1.7091 val=0.4280 best=0.4280
+    epoch 05/10 loss=1.6798 val=0.4700 best=0.4700
+    epoch 06/10 loss=1.6582 val=0.4752 best=0.4752
+    epoch 07/10 loss=1.6395 val=0.4784 best=0.4784
+    epoch 08/10 loss=1.6218 val=0.4960 best=0.4960
+    epoch 09/10 loss=1.6121 val=0.4916 best=0.4960
+    epoch 10/10 loss=1.6019 val=0.5024 best=0.5024
+[random 43/50] {"channels": [40, 80], "depth": 2, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.8330 val=0.4110 best=0.4110
+    epoch 02/10 loss=1.6121 val=0.5190 best=0.5190
+    epoch 03/10 loss=1.5234 val=0.5196 best=0.5196
+    epoch 04/10 loss=1.4657 val=0.5800 best=0.5800
+    epoch 05/10 loss=1.4262 val=0.4678 best=0.5800
+    epoch 06/10 loss=1.3907 val=0.5810 best=0.5810
+    epoch 07/10 loss=1.3628 val=0.6180 best=0.6180
+    epoch 08/10 loss=1.3387 val=0.6306 best=0.6306
+    epoch 09/10 loss=1.3199 val=0.6518 best=0.6518
+    epoch 10/10 loss=1.3120 val=0.6494 best=0.6518
+[random 44/50] {"channels": [40, 80], "depth": 2, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.7804 val=0.5044 best=0.5044
+    epoch 02/10 loss=1.5441 val=0.5596 best=0.5596
+    epoch 03/10 loss=1.4514 val=0.5690 best=0.5690
+    epoch 04/10 loss=1.3997 val=0.5170 best=0.5690
+    epoch 05/10 loss=1.3663 val=0.6094 best=0.6094
+    epoch 06/10 loss=1.3336 val=0.6340 best=0.6340
+    epoch 07/10 loss=1.3122 val=0.6558 best=0.6558
+    epoch 08/10 loss=1.2906 val=0.6576 best=0.6576
+    epoch 09/10 loss=1.2779 val=0.6696 best=0.6696
+    epoch 10/10 loss=1.2658 val=0.6750 best=0.6750
+[random 45/50] {"channels": [48], "depth": 1, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.9465 val=0.3886 best=0.3886
+    epoch 02/10 loss=1.7327 val=0.4290 best=0.4290
+    epoch 03/10 loss=1.6704 val=0.4472 best=0.4472
+    epoch 04/10 loss=1.6319 val=0.4618 best=0.4618
+    epoch 05/10 loss=1.6029 val=0.4520 best=0.4618
+    epoch 06/10 loss=1.5832 val=0.5044 best=0.5044
+    epoch 07/10 loss=1.5591 val=0.5202 best=0.5202
+    epoch 08/10 loss=1.5440 val=0.5396 best=0.5396
+    epoch 09/10 loss=1.5315 val=0.5480 best=0.5480
+    epoch 10/10 loss=1.5267 val=0.5514 best=0.5514
+[random 46/50] {"channels": [32, 64, 128, 256], "depth": 4, "kernel": 5, "op": "dw", "se": false}
+    epoch 01/10 loss=1.6998 val=0.5410 best=0.5410
+    epoch 02/10 loss=1.3634 val=0.6602 best=0.6602
+    epoch 03/10 loss=1.2373 val=0.6870 best=0.6870
+    epoch 04/10 loss=1.1736 val=0.6984 best=0.6984
+    epoch 05/10 loss=1.1172 val=0.7324 best=0.7324
+    epoch 06/10 loss=1.0808 val=0.7644 best=0.7644
+    epoch 07/10 loss=1.0549 val=0.7754 best=0.7754
+    epoch 08/10 loss=1.0241 val=0.7838 best=0.7838
+    epoch 09/10 loss=1.0062 val=0.7930 best=0.7930
+    epoch 10/10 loss=0.9947 val=0.8028 best=0.8028
+[random 47/50] {"channels": [16, 32], "depth": 2, "kernel": 5, "op": "dw", "se": true}
+    epoch 01/10 loss=1.9053 val=0.4138 best=0.4138
+    epoch 02/10 loss=1.6966 val=0.4470 best=0.4470
+    epoch 03/10 loss=1.6268 val=0.4628 best=0.4628
+    epoch 04/10 loss=1.5728 val=0.5286 best=0.5286
+    epoch 05/10 loss=1.5342 val=0.5184 best=0.5286
+    epoch 06/10 loss=1.5047 val=0.5590 best=0.5590
+    epoch 07/10 loss=1.4800 val=0.5904 best=0.5904
+    epoch 08/10 loss=1.4635 val=0.5926 best=0.5926
+    epoch 09/10 loss=1.4488 val=0.5938 best=0.5938
+    epoch 10/10 loss=1.4423 val=0.6010 best=0.6010
+[random 48/50] {"channels": [16, 32], "depth": 2, "kernel": 5, "op": "regular", "se": true}
+    epoch 01/10 loss=1.8397 val=0.4318 best=0.4318
+    epoch 02/10 loss=1.6413 val=0.4098 best=0.4318
+    epoch 03/10 loss=1.5609 val=0.5078 best=0.5078
+    epoch 04/10 loss=1.5091 val=0.5016 best=0.5078
+    epoch 05/10 loss=1.4740 val=0.4788 best=0.5078
+    epoch 06/10 loss=1.4451 val=0.5754 best=0.5754
+    epoch 07/10 loss=1.4187 val=0.5712 best=0.5754
+    epoch 08/10 loss=1.4023 val=0.6144 best=0.6144
+    epoch 09/10 loss=1.3804 val=0.6212 best=0.6212
+    epoch 10/10 loss=1.3678 val=0.6356 best=0.6356
+[random 49/50] {"channels": [32, 64, 128, 256], "depth": 4, "kernel": 3, "op": "dw", "se": true}
+    epoch 01/10 loss=1.6454 val=0.5312 best=0.5312
+    epoch 02/10 loss=1.3367 val=0.6390 best=0.6390
+    epoch 03/10 loss=1.2261 val=0.7010 best=0.7010
+    epoch 04/10 loss=1.1653 val=0.7186 best=0.7186
+    epoch 05/10 loss=1.1226 val=0.7248 best=0.7248
+    epoch 06/10 loss=1.0874 val=0.7376 best=0.7376
+    epoch 07/10 loss=1.0581 val=0.7612 best=0.7612
+    epoch 08/10 loss=1.0359 val=0.7746 best=0.7746
+    epoch 09/10 loss=1.0192 val=0.7848 best=0.7848
+    epoch 10/10 loss=1.0086 val=0.7846 best=0.7848
+[random 50/50] {"channels": [48, 96, 192], "depth": 3, "kernel": 3, "op": "regular", "se": true}
+    epoch 01/10 loss=1.6246 val=0.5518 best=0.5518
+    epoch 02/10 loss=1.3718 val=0.6210 best=0.6210
+    epoch 03/10 loss=1.2731 val=0.6556 best=0.6556
+    epoch 04/10 loss=1.1979 val=0.6798 best=0.6798
+    epoch 05/10 loss=1.1461 val=0.7258 best=0.7258
+    epoch 06/10 loss=1.1004 val=0.7280 best=0.7280
+    epoch 07/10 loss=1.0677 val=0.7416 best=0.7416
+    epoch 08/10 loss=1.0367 val=0.7788 best=0.7788
+    epoch 09/10 loss=1.0121 val=0.8028 best=0.8028
+    epoch 10/10 loss=0.9921 val=0.8078 best=0.8078
+SEARCH_SUMMARY {"method": "random", "dataset": "cifar10", "num_records": 50, "num_failed": 0, "num_valid": 50, "pareto_size": 18, "best_val_accuracy": 0.838, "best_feasible_val_accuracy": 0.7038, "latency_cap_ms": 1.0607559999868954, "size_cap_bytes": 82222, "min_latency_ms": 0.4834769999888522, "median_latency_ms": 1.0607559999868954, "max_latency_ms": 2.1859640000911895, "min_size_bytes": 20314, "median_size_bytes": 82222, "max_size_bytes": 1041892, "epochs": 10, "population": null, "generations": null, "candidate_budget": 50, "temperature": 10.0, "alpha_override": 1.0, "search_seconds": 1791.92646299, "search_minutes": 29.865441049833333}
+PARETO_FRONT
+  acc=0.8380 lat=1.37ms size=999.0KB params=251,188 flops=27.9M {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 3, "op": "regular", "se": true}
+  acc=0.8376 lat=1.06ms size=896.7KB params=226,258 flops=27.9M {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 3, "op": "regular", "se": false}
+  acc=0.8028 lat=1.35ms size=245.6KB params=56,938 flops=12.5M {"channels": [32, 64, 128, 256], "depth": 4, "kernel": 5, "op": "dw", "se": false}
+  acc=0.7812 lat=1.47ms size=161.8KB params=36,826 flops=20.2M {"channels": [48, 96, 192], "depth": 3, "kernel": 5, "op": "dw", "se": false}
+  acc=0.7682 lat=1.44ms size=241.7KB params=55,156 flops=5.0M {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 3, "op": "dw", "se": true}
+  acc=0.7680 lat=1.33ms size=123.1KB params=27,170 flops=15.5M {"channels": [40, 80, 160], "depth": 3, "kernel": 5, "op": "dw", "se": false}
+  acc=0.7648 lat=1.20ms size=155.9KB params=34,450 flops=8.4M {"channels": [24, 48, 96, 192], "depth": 4, "kernel": 5, "op": "dw", "se": false}
+  acc=0.7320 lat=1.08ms size=76.4KB params=15,338 flops=6.8M {"channels": [32, 64, 128], "depth": 3, "kernel": 3, "op": "dw", "se": false}
+  acc=0.7194 lat=0.85ms size=128.0KB params=29,510 flops=10.3M {"channels": [16, 32, 64], "depth": 3, "kernel": 3, "op": "regular", "se": true}
+  acc=0.7038 lat=0.98ms size=62.6KB params=12,082 flops=7.7M {"channels": [24, 48, 96], "depth": 3, "kernel": 5, "op": "dw", "se": false}
+  acc=0.6918 lat=0.91ms size=52.1KB params=9,394 flops=4.3M {"channels": [24, 48, 96], "depth": 3, "kernel": 3, "op": "dw", "se": false}
+  acc=0.6658 lat=0.88ms size=122.1KB params=29,418 flops=30.1M {"channels": [32, 64], "depth": 2, "kernel": 3, "op": "regular", "se": false}
+  acc=0.6368 lat=1.00ms size=46.0KB params=8,226 flops=5.7M {"channels": [32, 64], "depth": 2, "kernel": 3, "op": "dw", "se": true}
+  acc=0.6010 lat=0.83ms size=28.7KB params=3,990 flops=4.3M {"channels": [16, 32], "depth": 2, "kernel": 5, "op": "dw", "se": true}
+  acc=0.5980 lat=0.66ms size=23.4KB params=3,290 flops=4.3M {"channels": [16, 32], "depth": 2, "kernel": 5, "op": "dw", "se": false}
+  acc=0.5334 lat=0.63ms size=21.5KB params=3,690 flops=6.2M {"channels": [40], "depth": 1, "kernel": 3, "op": "dw", "se": false}
+  acc=0.5188 lat=0.54ms size=19.8KB params=3,370 flops=6.1M {"channels": [24], "depth": 1, "kernel": 5, "op": "dw", "se": false}
+  acc=0.4962 lat=0.48ms size=29.0KB params=6,178 flops=11.9M {"channels": [24], "depth": 1, "kernel": 3, "op": "regular", "se": false}
+RESULT {
+  "method": "random",
+  "dataset": "cifar10",
+  "num_records": 50,
+  "num_failed": 0,
+  "num_valid": 50,
+  "pareto_size": 18,
+  "best_val_accuracy": 0.838,
+  "best_feasible_val_accuracy": 0.7038,
+  "latency_cap_ms": 1.0607559999868954,
+  "size_cap_bytes": 82222,
+  "min_latency_ms": 0.4834769999888522,
+  "median_latency_ms": 1.0607559999868954,
+  "max_latency_ms": 2.1859640000911895,
+  "min_size_bytes": 20314,
+  "median_size_bytes": 82222,
+  "max_size_bytes": 1041892,
+  "epochs": 10,
+  "population": null,
+  "generations": null,
+  "candidate_budget": 50,
+  "temperature": 10.0,
+  "alpha_override": 1.0,
+  "search_seconds": 1791.92646299,
+  "search_minutes": 29.865441049833333
+}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/amitanshusahu/main/ap-G8LjqblS5ifluFLv5DDy8Z

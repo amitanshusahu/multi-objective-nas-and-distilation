@@ -15,6 +15,9 @@ No project files were modified. Only this `agent-workspace/analysis/` folder was
 | [`02-ml-book-readiness.md`](02-ml-book-readiness.md) | Whether `docs/ml-book/` is enough for a beginner who knows "train and use a model" but not CNNs/KD/NAS. Includes concept coverage, gaps, code bugs, and a 7-day study path. |
 | [`03-architecture-review.md`](03-architecture-review.md) | Whether `Architecture or Project Loop.md` fits the problem statement and improves on the base paper. Includes a revised architecture, objective design, NSGA-II requirements, adaptive-KD design, experiment matrix, and risks. |
 | [`04-project-state-and-feasibility.md`](04-project-state-and-feasibility.md) | What is real vs mock vs missing in the repo, the environment audit, compute estimates, hardware/energy feasibility, and go/no-go gates. |
+| [`05-next-architecture.md`](05-next-architecture.md) | The post-teacher architecture: student search, adaptive KD, full NSGA-II, edge validation, experiment matrix, budgets, and the phase-by-phase action plan. |
+| [`06-budget-phone-plan.md`](06-budget-phone-plan.md) | Budget-scoped plan: no energy, phone browser/WASM as the edge device, 50-candidate pilot search, and a $11–21 experiment budget. |
+| [`07-student-search-results.md`](07-student-search-results.md) | Measured 50-candidate NSGA-II/random results, KD ablation, and the honest claim boundary. |
 
 ---
 
