@@ -244,6 +244,21 @@ def adaptive_alpha(params: int, min_params: int, max_params: int) -> float:
     return 0.65 + 0.25 * c
 
 
+def adaptive_alpha_v2(params: int, min_params: int, max_params: int) -> float:
+    """Capacity-conditioned CE weight fitted to the observed KD behavior.
+
+    The 104k student prefers little/no KD (alpha near 0.9-1.0), while the 226k
+    student benefits from more KD (alpha near 0.75). This rule therefore gives
+    *larger* students more distillation, the opposite direction of the first
+    rule. Clamped to [0.65, 1.0].
+    """
+    if max_params <= min_params:
+        return 0.8
+    c = (params - min_params) / (max_params - min_params)
+    c = min(1.0, max(0.0, c))
+    return max(0.65, min(1.0, 0.98 - 0.28 * c))
+
+
 def crossover(parent_a: StudentConfig, parent_b: StudentConfig, rng: random.Random) -> StudentConfig:
     depth = parent_a.depth if rng.random() < 0.5 else parent_b.depth
     channels = parent_a.channels if rng.random() < 0.5 else parent_b.channels

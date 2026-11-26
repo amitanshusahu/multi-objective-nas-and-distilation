@@ -1,118 +1,234 @@
-# Student Search — Results So Far
+# Student Search — Updated Status (through 600-epoch experiment)
 
-**Status:** preliminary; final 300-epoch finalists are still training. All numbers
-below are measured validation/test accuracy, not mock values. Search used the
-official 45k/5k train/val split; the 10k test set was not touched until the final
-stage.
+**Last updated:** 2026-11-27
+**Status:** search pipeline complete; 200-epoch and 600-epoch experiments complete;
+adaptive KD is a negative result. No experiments are currently running.
 
-## 1. Search space
+This is the master status file. The detailed, standalone write-ups are:
 
-128 valid configurations after capacity filtering:
+- [`results/trail-1-200-epoch/README.md`](../../results/trail-1-200-epoch/README.md)
+- [`results/trail-2-600-epoch/README.md`](../../results/trail-2-600-epoch/README.md)
 
-- depth 1–4,
-- channel patterns from `[24]` to `[32,64,128,256]`,
-- kernel 3/5,
-- regular or depthwise-separable convolution,
-- optional SE.
+---
 
-Parameter range: **1,834–289,382**; CIFAR-10 cap 300k params / 100M FLOPs.
-This covers the base paper’s 0.14–0.25 M regime.
+## 1. What is complete
 
-## 2. Teacher
+| Component | Status |
+|---|---|
+| Teacher artifacts | Done: CIFAR-10 ResNet-50 96.95%, CIFAR-100 84.29% |
+| Cached teacher logits | Done; teacher never runs during student training |
+| Student search space | Done: 128 valid configs, 1,834–289,382 params, capacity-audited |
+| Student model factory + profiling | Done: params, FLOPs, size, CPU latency |
+| KD loss | Done: CE + KD, optional T², base-paper no-T² mode |
+| NSGA-II | Done: init, tournament, crossover, mutation, non-dominated sort, crowding, elitist replacement |
+| Random baseline | Done: equal 50-candidate budget |
+| 200-epoch experiments | Done |
+| 600-epoch experiments | Done for seed 1; seed 2 CE/fixed done, adaptive stopped |
+| Final ONNX/phone benchmark | **Not done**; no checkpoint was saved by the 600-epoch probe |
 
-| Dataset | Standard | TTA | Params |
-|---|---:|---:|---:|
-| CIFAR-10 | 96.95% | 97.08% | 23.52 M |
-| CIFAR-100 | 84.29% | 84.72% | 23.71 M |
+---
 
-Teacher logits are cached; the teacher never runs during student training.
+## 2. Search results — 50 candidates per method, CE, 10 epochs
 
-## 3. CE-only search, 50 candidates per method
-
-10 epochs per candidate, 10 population × 5 generations for NSGA-II; uniform
-random sampling for the baseline.
-
-| Method | Best val | Pareto points | Best feasible (own median caps) | Search time |
+| Method | Best val | Pareto points | Best feasible* | Time |
 |---|---:|---:|---:|---:|
-| NSGA-II | 83.78% | **24** | 71.22% | 33.5 min |
+| NSGA-II | 83.78% | **24** | **71.22%** | 33.5 min |
 | Random | **83.80%** | 18 | 70.38% | 29.9 min |
 
-**Honest reading:** best accuracy is a tie. NSGA-II produces a denser Pareto
-front, but the feasible-point comparison depends on the cap. At a common cap
-(latency 1.149 ms, size 92.4 KB), random’s best feasible is 73.2% and NSGA-II’s is
-68.8%. Do **not** claim NSGA-II beats random on best accuracy at this budget.
+\*Each method’s own median latency/size caps. At a common cap the feasible-point
+comparison flips toward random; the result is cap-dependent.
 
-Best architecture: `d4 [24,48,96,192] k3 regular` — 226,258 params, 27.9 M FLOPs,
-896.7 KB. A 251k SE variant is 0.02 points better at 999 KB.
+**Reading:** best accuracy is a tie. NSGA-II gives a denser Pareto front, not a
+higher maximum. Do not claim “NSGA-II beats random.”
 
-## 4. KD ablation
+Best architecture: `d4 [24,48,96,192] k3 regular` — **226,258 params**,
+**27.87 M FLOPs**, 896.7 KB.
 
-### Small model (104k params), 50 epochs, 2 seeds
+---
+
+## 3. KD ablation — 104K model
+
+### 50 epochs, 2 seeds
 
 | Variant | Test accuracy |
 |---|---:|
-| CE only | **84.99%** |
-| Fixed KD, α=0.8, T=10, T² scaling | 84.88% |
-| Adaptive KD, α=0.739, T=10 | 84.45% |
-| Reversed KD, α=0.861, T=10 | 84.63% |
+| CE only | **84.995%** |
+| Fixed KD α=0.8, T=10, with T² | 84.880% |
+| Adaptive KD α=0.739, T=10 | 84.445% |
+| Reversed KD α=0.861, T=10 | 84.625% |
 
-### Small model, 100 epochs, 1 seed
+### 100 epochs, 1 seed
 
 | Variant | Test accuracy |
 |---|---:|
 | CE | **86.19%** |
-| α=0.90, T=4, T² scaling | 85.95% |
-| Base-paper KD, α=0.8, T=10, no T² | 85.73% |
+| α=0.90, T=4, with T² | 85.95% |
+| Base-paper KD α=0.8, T=10, no T² | 85.73% |
 
-### Large model (226k params), 200 epochs, 1 seed
+### 30-epoch α/T probe
 
 | Variant | Test accuracy |
 |---|---:|
-| CE | 89.52% |
-| Base-paper KD, α=0.8, T=10, no T² | **89.95%** |
-| Adaptive KD, α=0.845, T=10, no T² | stopped: clearly worse than fixed at matched epoch |
+| CE | 83.80% |
+| α=0.90, T=4 | 83.85% |
+| α=0.95, T=4 | 83.77% |
+| α=0.90, T=10 | 83.57% |
+| α=0.95, T=10 | 83.76% |
 
-**Reading:** KD is neutral-to-negative for the 104k model at 50–100 epochs. It
-becomes a small positive (+0.43) for the 226k model at 200 epochs. The
-capacity-conditioned adaptive rule did not beat fixed α=0.8; the earlier
-0.2–0.8 α range was far too aggressive. **Adaptive KD is not supported by these
-experiments yet.** Fixed base-paper KD is the only KD setting with a positive
-result.
+**Reading:** KD is neutral-to-negative for the 104K model at 50–100 epochs.
+More KD (adaptive or fixed) does not help a capacity-limited student.
 
-## 5. Finalists
+---
 
-Selection: best accuracy, best ≤250k, and knee from the NSGA-II Pareto front.
-Two unique configs were selected. Training: 300 epochs, strong augmentation
-(RandAugment 2/9 + random erasing), base-paper KD (α=0.8, T=10, no T²), one seed,
-ONNX export. Results will replace this section when the run completes.
+## 4. 226K model — 200 epochs
 
-## 6. Budget
+| Variant | Val | Test |
+|---|---:|---:|
+| CE | 90.34% | 89.52% |
+| Base-paper KD α=0.8, T=10, no T² | **90.44%** | **89.95%** |
+| Adaptive KD α=0.845, T=10, no T² | stopped — worse at matched epoch | — |
 
-Measured/estimated student-search spend so far: **~$12–14** of the remaining
-$24 (teacher training already cost $6). The 300-epoch finalists add ~$2. The
-plan remains under $20 for the student phase.
+**Reading:** the only positive KD result, **+0.43** over CE, at 226K/200 epochs.
+It is one seed and did not replicate at 600 epochs.
 
-## 7. What this means for the paper
+---
 
-Supported so far:
+## 5. 226K model — 600 epochs
 
-- A reproducible, capacity-audited student space with explicit parameter/FLOP/size
-  accounting.
-- A complete NSGA-II implementation and an equal-budget random baseline.
-- A measured Pareto front; NSGA-II gives more front points but not a higher best
-  accuracy at 50 evaluations.
-- A KD ablation that shows the fixed base-paper setting is near the useful
-  boundary; aggressive KD hurts.
+| Variant | Seed 1 val | Seed 1 test | Seed 2 test |
+|---|---:|---:|---:|
+| CE | 89.74% | 89.52% | 89.58% |
+| Fixed KD α=0.8, T=10, no T² | **90.38%** | **89.75%** | 89.39% |
+| Adaptive KD α=0.761, T=10, no T² | 90.14% | 89.47% | stopped |
 
-Not supported yet:
+**Two-seed means:** CE **89.55%**, fixed KD **89.57%** — a tie.
+
+**Reading:**
+- Fixed KD’s seed-1 +0.23 did not replicate (seed 2 was −0.19); the mean gain is
+  **+0.02**.
+- Adaptive KD is **−0.28** vs fixed on seed 1 and below CE.
+- 600 epochs did not improve CE over 200 epochs (89.52% both).
+- Adaptive seed 2 was stopped after epoch ~257/600.
+
+**Conclusion: adaptive KD is not supported. Fixed KD is neutral at 600 epochs.**
+
+---
+
+## 6. Comparison with the base paper
+
+| Item | Base paper | Trail 1 (200) | Trail 2 (600) |
+|---|---:|---:|---:|
+| Teacher | ResNet-50, 95.54% | ResNet-50, **96.95%** | ResNet-50, **96.95%** |
+| Student params | 0.18 M | 0.226 M | 0.226 M |
+| Student FLOPs | 34.88 M | **27.87 M** | **27.87 M** |
+| Student accuracy | **94.55%** | 89.95% | 89.75% (seed 1) |
+| Gap | — | **−4.60** | **−4.80** |
+
+Our teacher is **1.41 points stronger** than the base paper’s teacher, yet the
+student is ~4.7 points lower. Teacher quality is not the bottleneck. The gap is
+the **student architecture and training recipe**:
+
+- plain 4-block CNN, no residual/dilated/depthwise cell;
+- crop/flip only, no RandAugment/CutMix/EMA;
+- 45k train images vs 50k (5k validation);
+- base uses 600 epochs and a searched cell.
+
+At matched parameters/FLOPs, our 226K model has **more parameters** than the base
+0.18 M (226K vs 180K) but **fewer FLOPs** (27.87 M vs 34.88 M). A matched-FLOPs
+comparison at ~35 M is still required.
+
+---
+
+## 7. What works
+
+- Cached teacher logits and a teacher-free student loop.
+- Capacity-audited 128-config space; 226K regular CNN is the strongest family.
+- Complete NSGA-II and equal-budget random baseline.
+- CE search produces a usable Pareto front in ~30 minutes.
+- Fixed KD is safe (neutral at 600; small one-seed gain at 200).
+- 600-epoch training is stable and cheap (~$1.20/run).
+
+## 8. What does not work
+
+- Adaptive KD: both the original 0.2–0.8 range and the corrected 0.65–0.90 /
+  0.761 rules.
+- KD on the 104K student at 50–100 epochs.
+- NSGA-II beating random on best accuracy at 50 evaluations.
+- Longer training alone; 600 epochs did not improve CE over 200.
+- Reaching the base paper’s 94.55% with this simple student/recipe.
+
+---
+
+## 9. Budget
+
+Approximate student-phase spend: **~$14–16** including search, ablations, and the
+600-epoch runs. Teacher training was **$6**. The 600-epoch experiment used five
+complete runs at ~$1.20 each (~$6). Remaining credit is roughly **$3–4**; check
+Modal billing for the exact figure.
+
+No Modal apps are running.
+
+---
+
+## 10. Claim boundary
+
+Supported:
+
+- Reproducible 128-config student space and complete NSGA-II.
+- NSGA-II gives more Pareto points than random at equal budget.
+- 226K regular CNN reaches 89.5–89.95% test with fixed KD.
+- Fixed KD is neutral at 600 epochs across two seeds.
+- Adaptive KD is worse than fixed KD in every completed comparison.
+
+Not supported:
 
 - “Adaptive KD improves over fixed KD.”
-- “NSGA-II beats random search.”
-- Beating the base paper’s 94.55% at 0.18 M parameters (our 226k/200-epoch model
-  is 89.95%; the remaining gap is likely training length/augmentation, not the
-  search).
+- “NSGA-II beats random on best accuracy.”
+- “600 epochs closes the gap to the base paper.”
+- “The current student reaches 94.55% at 0.18 M / 34.88 M.”
 
-The paper should either (a) obtain a positive adaptive-KD result at a larger
-student/longer schedule, or (b) reframe the contribution around reproducible
-multi-objective selection + phone-measured latency and report the KD result as a
-negative ablation. Do not combine the two claims without evidence.
+---
+
+## 11. Direction to beat the base paper
+
+The next experiment must change the student, not the KD weight.
+
+### Architecture
+
+1. Add residual connections to each block.
+2. Add dilated convolution and depthwise-separable operations; the base paper’s
+   cell uses both.
+3. Add a small SE block only where it pays for itself.
+4. Keep 0.18–0.25 M params and 30–35 M FLOPs.
+
+### Training
+
+1. RandAugment 2/9, CutMix, random erasing 0.25, EMA 0.999.
+2. 600 epochs, warmup + cosine, label smoothing 0.1.
+3. Keep the 45k/5k split; test set untouched.
+
+### KD
+
+1. Fixed α=0.8, T=10, no T²; drop adaptive KD.
+2. Evaluate KD only after CE reaches ~92–93%; otherwise the effect is below seed
+   noise.
+
+### Search
+
+1. Use CE as the cheap proxy; retrain finalists with fixed KD.
+2. Expand the space with residual/dilated cells; re-run the capacity audit.
+3. Report NSGA-II vs random as a tie on best accuracy and a Pareto-density win.
+
+### Evaluation
+
+1. ≥2 seeds for finalists; report mean ± std.
+2. Matched params/FLOPs vs the base paper.
+3. Phone latency via ONNX Runtime Web/WASM, batch 1, median/p95; label the runtime.
+
+**Minimum bar to beat the base paper:** ≥94.55% CIFAR-10 at ≤0.18 M params and
+≤34.88 M FLOPs, or the same accuracy at lower latency/size. The current student
+is **4.6–4.8 points short**; more KD or more epochs will not close that.
+
+If the architecture/recipe change fails, the paper should be framed as a
+reproducible multi-objective benchmark with honest negative KD results, not as an
+adaptive-KD improvement.
