@@ -1,0 +1,16 @@
+{
+  "train_seconds_total": 3224.342027074,
+  "eval_seconds_total": 615.6159809900003,
+  "checkpoint_seconds_total": 32.29038322700311,
+  "final_eval_seconds": 4.203780770999856,
+  "logits_export_seconds": 10.14292449200002,
+  "dataset": "cifar10",
+  "epochs_requested": 200,
+  "epochs_completed": 200,
+  "best_accuracy": 0.9695,
+  "training_minutes": 64.55396464896667,
+  "wall_seconds": 3888.49397614,
+  "checkpoint_dir": "/checkpoints/cifar10/cifar10_a100",
+  "output_dir": "/checkpoints/cifar10/cifar10_a100",
+  "best_checkpoint_bytes": 94384614
+}

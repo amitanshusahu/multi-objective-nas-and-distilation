@@ -1,0 +1,24 @@
+{
+  "dataset": "cifar100",
+  "run_name": "cifar100_a100",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "parameters": 23705252,
+  "parameters_trainable": 23705252,
+  "parameters_millions": 23.705,
+  "forward_flops": 2596028416,
+  "forward_gflops": 2.596,
+  "forward_gmacs": 1.298,
+  "input_shape": [
+    1,
+    3,
+    32,
+    32
+  ],
+  "fp16_checkpoint_standard_accuracy": 0.843,
+  "fp32_standard_accuracy": 0.8429,
+  "fp32_bytes": 95123814,
+  "fp32_mb": 90.72,
+  "fp16_bytes": 47620154,
+  "fp16_mb": 45.41,
+  "weights_only_fp16_mb": 45.32
+}

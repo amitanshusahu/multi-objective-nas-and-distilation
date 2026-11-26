@@ -1,0 +1,14 @@
+{
+  "train": {
+    "path": "/checkpoints/cifar10/cifar10_a100/teacher_train_logits.pt",
+    "bytes": 1401830,
+    "images": 50000,
+    "accuracy_on_this_split": 0.9987000226974487
+  },
+  "test": {
+    "path": "/checkpoints/cifar10/cifar10_a100/teacher_test_logits.pt",
+    "bytes": 281824,
+    "images": 10000,
+    "accuracy_on_this_split": 0.9695000052452087
+  }
+}
