@@ -7,6 +7,6 @@
 | Trail 3 | 0.18 M SE-inverted residual, cached KD, stopped early | [`trail-3-se-inverted-residual/README.md`](trail-3-se-inverted-residual/README.md) |
 
 The older `trail-1-student-search-evals/07-student-search-results.md` is kept as
-the working log. The two trail reports are the standalone, self-contained
+the working log. The three trail reports are the standalone, self-contained
 summaries: setup, results, failures, base-paper comparison, and the direction
 needed to beat the base paper.

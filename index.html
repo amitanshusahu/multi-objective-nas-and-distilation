@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trails 1–3 · CIFAR-10 Student Search</title>
+<style>
+  :root{
+    --ink:#10233b;
+    --muted:#5c6b7e;
+    --faint:#8b98a9;
+    --line:#dfe6ef;
+    --bg:#f3f6fa;
+    --card:#ffffff;
+    --navy:#0a2748;
+    --teal:#0f766e;
+    --teal-2:#14b8a6;
+    --teal-soft:#e7f5f2;
+    --orange:#c2410c;
+    --orange-soft:#fff1e8;
+    --amber:#b45309;
+    --red:#b42318;
+    --red-soft:#fef3f2;
+    --blue:#1d4ed8;
+    --violet:#6d28d9;
+    --shadow:0 12px 28px rgba(16,35,59,.07);
+    --shadow-sm:0 4px 12px rgba(16,35,59,.05);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+  .hero{
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+    background:
+      radial-gradient(900px 420px at 88% 10%,rgba(20,184,166,.22),transparent 60%),
+      radial-gradient(700px 380px at 15% 100%,rgba(59,130,246,.16),transparent 65%),
+      linear-gradient(135deg,#071a2e 0%,#0a2d48 55%,#0b3e4a 100%);
+    padding:66px 0 44px;
+  }
+  .hero:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:36px 36px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.65),transparent 85%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1}
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    color:#8fe3d6;
+    font-size:.74rem;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .eyebrow:before{content:"";width:26px;height:1px;background:#8fe3d6;display:inline-block}
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:500;
+    font-size:clamp(2.45rem,5.2vw,4.35rem);
+    line-height:1.04;
+    letter-spacing:-.035em;
+    margin:0 0 18px;
+    max-width:900px;
+  }
+  h1 em{font-style:italic;color:#8fe3d6}
+  .lede{
+    max-width:830px;
+    color:#c8d8e7;
+    font-size:1.06rem;
+    line-height:1.7;
+    margin:0;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-top:38px;
+  }
+  .hero-stat{
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.055);
+    border-radius:14px;
+    padding:16px 16px 14px;
+    backdrop-filter:blur(6px);
+  }
+  .hero-stat .num{font-size:1.65rem;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .hero-stat .lbl{display:block;color:#a9bfd3;font-size:.72rem;line-height:1.35;margin-top:3px}
+  .hero-stat.good .num{color:#8fe3d6}
+  .hero-stat.bad .num{color:#fca5a5}
+
+  nav.toc{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(243,246,250,.92);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(12px);
+  }
+  nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:9px;padding-bottom:9px}
+  nav.toc a{
+    flex:0 0 auto;
+    color:var(--muted);
+    font-size:.73rem;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:7px 10px;
+    border-radius:8px;
+    white-space:nowrap;
+  }
+  nav.toc a:hover,nav.toc a.active{background:#e4ecef;color:var(--navy);text-decoration:none}
+
+  main{padding:42px 0 76px}
+  section{margin:0 0 62px;scroll-margin-top:76px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .section-head h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.65rem,2.6vw,2.15rem);line-height:1.15;letter-spacing:-.02em;margin:0}
+  .section-head .kicker{display:block;color:var(--teal);font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  .badge.good{background:var(--teal-soft);color:#0b5f58}
+  .badge.warn{background:var(--orange-soft);color:#9a3412}
+  .badge.bad{background:var(--red-soft);color:#991b1b}
+  .badge.neutral{background:#eef2f7;color:#475569}
+  .badge.blue{background:#eaf0ff;color:#1e3a8a}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:22px}
+  .card.tight{padding:16px 18px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .stack{display:flex;flex-direction:column;gap:16px}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+  .tiny{font-size:.75rem}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;overflow-wrap:anywhere;word-break:break-word}
+  .grid-2>*,.grid-3>*,.grid-4>*{min-width:0}
+  .card{min-width:0}
+
+  .metric{padding:18px}
+  .metric .value{font-size:1.85rem;font-weight:750;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .metric .label{color:var(--muted);font-size:.78rem;margin-top:5px}
+  .metric .delta{font-size:.78rem;font-weight:750;margin-top:8px}
+  .metric .delta.neg{color:var(--red)}
+  .metric .delta.pos{color:var(--teal)}
+  .metric.accent{border-top:3px solid var(--teal)}
+  .metric.orange{border-top:3px solid var(--orange)}
+  .metric.red{border-top:3px solid var(--red)}
+  .metric.navy{border-top:3px solid var(--navy)}
+
+  .callout{border-left:4px solid var(--teal);background:#f7fbfa;border-radius:0 12px 12px 0;padding:16px 18px;margin:16px 0}
+  .callout.warn{border-left-color:var(--orange);background:#fff8f3}
+  .callout.bad{border-left-color:var(--red);background:#fff6f5}
+  .callout.neutral{border-left-color:#64748b;background:#f8fafc}
+  .callout strong{color:var(--ink)}
+  .callout p{margin:5px 0 0}
+  .callout .callout-title{font-size:.73rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .callout.warn .callout-title{color:var(--orange)}
+  .callout.bad .callout-title{color:var(--red)}
+  .callout.neutral .callout-title{color:#475569}
+
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm)}
+  .step .step-num{font-size:.72rem;font-weight:850;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
+  .step h3{font-size:1.02rem;margin:8px 0 5px;line-height:1.25}
+  .step p{margin:0;color:var(--muted);font-size:.85rem}
+  .step .step-result{display:inline-block;margin-top:12px;font-weight:750;font-size:.84rem;padding:5px 9px;border-radius:7px;background:#f1f5f9;color:#334155}
+  .step.failed .step-result{background:var(--red-soft);color:#991b1b}
+
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:.84rem;line-height:1.4}
+  th,td{padding:10px 12px;border-bottom:1px solid #edf1f6;text-align:left;vertical-align:top}
+  th{background:#f7f9fc;color:#405168;font-size:.69rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fbfcfe}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.good{color:#0b5f58;font-weight:750}
+  td.bad{color:#991b1b;font-weight:750}
+  td.dim{color:var(--faint)}
+  .table-caption{font-size:.76rem;color:var(--muted);margin:8px 2px 0}
+  .table-stack{display:flex;flex-direction:column;gap:18px}
+
+  .chart-card{padding:18px 18px 12px}
+  .chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .chart-title{font-size:.92rem;font-weight:800;letter-spacing:-.01em}
+  .chart-sub{font-size:.76rem;color:var(--muted);margin-top:2px}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 2px;font-size:.76rem;color:var(--muted)}
+  .legend-item{display:inline-flex;align-items:center;gap:6px}
+  .swatch{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .chart svg{width:100%;height:auto;display:block;overflow:hidden}
+  .chart text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .chart-note{font-size:.73rem;color:var(--muted);border-top:1px dashed #e5eaf1;margin-top:6px;padding-top:9px}
+
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:.85rem}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+  .divider{height:1px;background:var(--line);margin:18px 0}
+  .pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .pill{font-size:.7rem;font-weight:800;letter-spacing:.04em;background:#f1f5f9;color:#475569;border-radius:999px;padding:4px 8px}
+  .pill.teal{background:var(--teal-soft);color:#0b5f58}
+  .pill.red{background:var(--red-soft);color:#991b1b}
+  .pill.orange{background:var(--orange-soft);color:#9a3412}
+
+  ul.clean{margin:8px 0 0;padding-left:19px}
+  ul.clean li{margin:6px 0}
+  ul.clean li::marker{color:var(--teal)}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .no-margin{margin:0}
+  .mt-12{margin-top:12px}
+  .mt-18{margin-top:18px}
+  .lead{font-size:1.02rem;color:#334155}
+  .quote{border-left:3px solid #cbd5e1;padding-left:14px;color:#475569;font-family:Georgia,serif;font-style:italic}
+  .footer{border-top:1px solid var(--line);padding:28px 0 50px;color:var(--muted);font-size:.8rem}
+  .footer strong{color:var(--ink)}
+  .footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+  .footer-links a{font-size:.78rem}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:repeat(2,1fr)}
+    .grid-3,.grid-4,.timeline{grid-template-columns:1fr 1fr}
+    .two-col{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .wrap{width:min(100% - 24px,1180px)}
+    .hero{padding-top:44px}
+    .eyebrow{font-size:.66rem;letter-spacing:.1em}
+    .hero-grid,.grid-2,.grid-3,.grid-4,.timeline{grid-template-columns:1fr}
+    .section-head{display:block}
+    .section-head .badge{margin-top:9px}
+    .card{padding:17px}
+    table{font-size:.78rem}
+    th,td{padding:8px 9px}
+    .chart{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+    .chart svg{min-width:680px}
+  }
+  @media print{
+    body{background:#fff}
+    nav.toc{display:none}
+    .hero{padding:30px 0;background:#0a2748 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card,.step{box-shadow:none;break-inside:avoid}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Research log · CIFAR-10 · KD-guided NAS</div>
+    <h1>Three trails, one question.<br><em>How close can a compact student get?</em></h1>
+    <p class="lede">
+      A measured record of three attempts to turn a 96.95% ResNet-50 teacher into an
+      edge student under 0.23 M parameters. Every number below comes from a saved run.
+      Trail 3 is partial by design and is labelled that way.
+    </p>
+    <div class="hero-grid">
+      <div class="hero-stat"><span class="num">94.55%</span><span class="lbl">base-paper target<br>0.18 M · 34.88 M MACs</span></div>
+      <div class="hero-stat good"><span class="num">89.95%</span><span class="lbl">best measured test<br>Trail 1, 226K, fixed KD</span></div>
+      <div class="hero-stat bad"><span class="num">−4.60</span><span class="lbl">points from the<br>base paper</span></div>
+      <div class="hero-stat"><span class="num">3</span><span class="lbl">trails · 1 partial<br>no test-set leakage</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <div class="wrap">
+    <a href="#summary">Summary</a>
+    <a href="#trail-1">Trail 1 · 200 ep</a>
+    <a href="#trail-2">Trail 2 · 600 ep</a>
+    <a href="#trail-3">Trail 3 · SE block</a>
+    <a href="#comparison">Comparison</a>
+    <a href="#verdict">Verdict</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="summary">
+    <div class="section-head">
+      <div><span class="kicker">Executive summary</span><h2>What the three trails actually established</h2></div>
+      <span class="badge neutral">Measured · 27 Nov 2026</span>
+    </div>
+
+    <div class="grid-4">
+      <div class="card metric accent"><div class="value">89.95%</div><div class="label">Best test accuracy<br>Trail 1 · 226K · 200 epochs · fixed KD</div><div class="delta neg">−4.60 vs base</div></div>
+      <div class="card metric navy"><div class="value">89.57%</div><div class="label">Trail 2 · 600 epochs · fixed KD<br>mean of two seeds</div><div class="delta">+0.02 vs CE mean</div></div>
+      <div class="card metric orange"><div class="value">80.34%</div><div class="label">Trail 3 · best EMA validation<br>0.181M SE · 140/600 epochs</div><div class="delta neg">stopped early</div></div>
+      <div class="card metric"><div class="value">24 vs 18</div><div class="label">Pareto points, NSGA-II vs random<br>best validation 83.78 vs 83.80</div><div class="delta">a tie on best accuracy</div></div>
+    </div>
+
+    <div class="grid-2 mt-18">
+      <div class="card">
+        <div class="callout no-margin">
+          <div class="callout-title">The short version</div>
+          <p><strong>Search works; the student recipe does not yet.</strong> The search found a usable
+          Pareto front, but NSGA-II tied random on best accuracy. KD was capacity-dependent:
+          neutral-to-negative at 104K, +0.43 at 226K/200 epochs (one seed), and a tie at
+          226K/600 epochs. A 0.18 M SE-inverted-residual block trained stably but plateaued
+          around 80% validation with cached clean logits and weak augmentation.</p>
+        </div>
+        <ul class="clean small">
+          <li><strong>Capacity matters more than the KD weight.</strong> The 104K model did not benefit from KD; the 226K model did at 200 epochs.</li>
+          <li><strong>Longer training alone is not the fix.</strong> CE at 600 epochs was 89.52%, identical to CE at 200 epochs.</li>
+          <li><strong>Adaptive KD is a negative result.</strong> α=0.761 was 0.28 points below fixed α=0.8 at 600 epochs.</li>
+          <li><strong>Trail 3 is a recipe mismatch, not a capacity failure.</strong> The block profiles at 0.181 M / 18.86 M MACs, but the cached/weak-aug path did not regularize it.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="callout warn no-margin">
+          <div class="callout-title">The honest headline</div>
+          <p>The project has <strong>not</strong> beaten the base paper. The best measured test result is
+          <strong>89.95%</strong> at 226K parameters and 27.87 M FLOPs. The base paper reports
+          <strong>94.55%</strong> at 0.18 M parameters and 34.88 M MACs (69.76 M FLOPs).</p>
+        </div>
+        <div class="divider"></div>
+        <dl class="kv">
+          <dt>Teacher</dt><dd>ResNet-50 · 96.95% standard / 97.08% TTA</dd>
+          <dt>Data split</dt><dd>45k train / 5k val / 10k test held out</dd>
+          <dt>Test usage</dt><dd>Only after training; never for selection</dd>
+          <dt>Trail 3 test</dt><dd>None — stopped before final evaluation</dd>
+        </dl>
+        <div class="pill-row">
+          <span class="pill teal">fixed KD is neutral</span>
+          <span class="pill red">adaptive KD negative</span>
+          <span class="pill orange">Trail 3 partial</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="step-num">Trail 1 · 200 epochs</div>
+        <h3>Build the search, find the capacity effect</h3>
+        <p>128-config space, 50 NSGA-II + 50 random candidates, KD ablations, and the first 226K student.</p>
+        <div class="step-result">Best test · 89.95%</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Trail 2 · 600 epochs</div>
+        <h3>Give adaptive KD the full schedule</h3>
+        <p>Same 226K architecture, 600 epochs, CE / fixed / adaptive variants, two seeds for the main pair.</p>
+        <div class="step-result">Best test · 89.75%</div>
+      </div>
+      <div class="step failed">
+        <div class="step-num">Trail 3 · 0.18 M SE</div>
+        <h3>Change the architecture, then stop</h3>
+        <p>SE-inverted residual, cached clean logits, crop/flip only. Plateaued at 80.34% EMA validation.</p>
+        <div class="step-result">Stopped · 140/600</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trail-1">
+    <div class="section-head">
+      <div><span class="kicker">Trail 1</span><h2>200 epochs: search, capacity, and the first positive KD</h2></div>
+      <span class="badge good">Complete · measured</span>
+    </div>
+    <p class="lead">
+      Trail 1 built the full inner loop: a capacity-audited 128-config space, a real NSGA-II
+      implementation, an equal-budget random baseline, teacher-logit caching, and KD ablations.
+      It answered a narrow question: <strong>does a compact student selected by search benefit
+      from teacher guidance?</strong>
+    </p>
+
+    <div class="grid-2 mt-18">
+      <div class="card">
+        <h3 class="no-margin" style="font-size:1.05rem">Setup</h3>
+        <dl class="kv mt-12">
+          <dt>Search space</dt><dd>128 valid configs · 1,834–289,382 params</dd>
+          <dt>Search</dt><dd>NSGA-II 10×5 = 50; random 50; 10 epochs</dd>
+          <dt>Objectives</dt><dd>validation accuracy ↑, CPU latency proxy ↓, size ↓</dd>
+          <dt>Training</dt><dd>SGD 0.05 · momentum 0.9 · cosine · batch 128</dd>
+          <dt>Augmentation</dt><dd>crop + hflip only (no RandAugment/CutMix)</dd>
+          <dt>Hardware</dt><dd>Modal A100-40GB</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="callout no-margin">
+          <div class="callout-title">The result that mattered</div>
+          <p><strong>KD is capacity-dependent.</strong> At 104K params, every KD variant was
+          neutral or negative. At 226K/200 epochs, fixed KD α=0.8/T=10 gave
+          <strong>89.95% test</strong> vs <strong>89.52%</strong> CE — a +0.43 gain, but only one seed.</p>
+        </div>
+        <div class="divider"></div>
+        <div class="pill-row">
+          <span class="pill teal">226K regular CNN</span>
+          <span class="pill">27.87 M FLOPs</span>
+          <span class="pill">13.94 M MACs</span>
+          <span class="pill">896.7 KB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chart-card mt-18">
+      <div class="chart-head">
+        <div><div class="chart-title">Search: best validation accuracy and front density</div><div class="chart-sub">50 candidates per method · 10 epochs · CIFAR-10 validation (5k)</div></div>
+        <span class="badge neutral">10-epoch proxy</span>
+      </div>
+      <div id="chart-search" class="chart"></div>
+      <div class="chart-note">Aggressive adaptive KD used T=4 and α=0.2+0.6c. The CE-only run used α=1.0. At equal budget, NSGA-II produced a denser front (24 vs 18 points) but did not beat random on best accuracy. <strong>Bar axis starts at 75%</strong> to make the 10-epoch differences visible.</div>
+    </div>
+
+    <div class="grid-2 mt-18">
+      <div class="card chart-card">
+        <div class="chart-head"><div><div class="chart-title">Pareto front at 10 epochs</div><div class="chart-sub">Validation accuracy vs CPU latency proxy · marker size ∝ params</div></div></div>
+        <div id="chart-pareto" class="chart"></div>
+        <div class="chart-note">The common feasibility cap used for comparison was 1.149 ms and 92,974 bytes. The best-accuracy point is a 226K regular CNN; cheap depthwise points cluster lower.</div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-head"><div><div class="chart-title">226K at 200 epochs</div><div class="chart-sub">Validation accuracy per epoch · CE vs fixed KD</div></div></div>
+        <div id="chart-t1-200" class="chart"></div>
+        <div class="chart-note">Fixed KD α=0.8, T=10, no T². Final test: CE 89.52%, fixed KD 89.95%. The +0.43 gain is one seed and did not replicate at 600 epochs.</div>
+      </div>
+    </div>
+
+    <div class="card chart-card mt-18">
+      <div class="chart-head"><div><div class="chart-title">KD ablation at 104K params</div><div class="chart-sub">50 epochs · seed 1 · validation accuracy per epoch</div></div></div>
+      <div id="chart-t1-kd50" class="chart"></div>
+      <div class="chart-note">KD did not help the 104K model. The 50-epoch final test values were CE 84.995%, fixed 84.880%, adaptive 84.445%, reversed 84.625%. <strong>Y-axis starts at 44%</strong>; the first-epoch adaptive point sits at 44.66%.</div>
+    </div>
+
+    <div class="table-stack mt-18">
+      <div>
+        <h3 style="font-size:1.05rem;margin:0 0 8px">Search experiments</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Experiment</th><th>Method</th><th class="num">Best val</th><th class="num">Pareto</th><th class="num">Best feasible</th><th class="num">Time</th></tr></thead>
+            <tbody>
+              <tr><td>A · aggressive adaptive KD</td><td>Random</td><td class="num good">83.94%</td><td class="num">22</td><td class="num">69.10%</td><td class="num">29.7 min</td></tr>
+              <tr><td>A · aggressive adaptive KD</td><td>NSGA-II</td><td class="num">78.46%</td><td class="num">18</td><td class="num">70.26%</td><td class="num">32.5 min</td></tr>
+              <tr><td>B · clean CE</td><td>NSGA-II</td><td class="num">83.78%</td><td class="num good">24</td><td class="num good">71.22%</td><td class="num">33.5 min</td></tr>
+              <tr><td>B · clean CE</td><td>Random</td><td class="num good">83.80%</td><td class="num">18</td><td class="num">70.38%</td><td class="num">29.9 min</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-caption">Best feasible is relative to each method’s own median latency/size caps. At a common cap, the feasible comparison can flip toward random.</div>
+      </div>
+
+      <div>
+        <h3 style="font-size:1.05rem;margin:0 0 8px">Every Trail 1 evaluation</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Run</th><th>Setup</th><th class="num">Val</th><th class="num">Test</th><th>Status / note</th></tr></thead>
+            <tbody>
+              <tr><td>Search A · random</td><td>10 ep · aggressive adaptive KD</td><td class="num">83.94%</td><td class="num dim">—</td><td>Best val; 22 Pareto points</td></tr>
+              <tr><td>Search A · NSGA-II</td><td>10 ep · aggressive adaptive KD</td><td class="num">78.46%</td><td class="num dim">—</td><td>18 Pareto points; coverage collapse</td></tr>
+              <tr><td>Search B · NSGA-II</td><td>10 ep · CE only</td><td class="num">83.78%</td><td class="num dim">—</td><td>24 Pareto points; denser front</td></tr>
+              <tr><td>Search B · random</td><td>10 ep · CE only</td><td class="num">83.80%</td><td class="num dim">—</td><td>18 Pareto points; best-accuracy tie</td></tr>
+              <tr><td>104K · CE</td><td>50 ep · 2 seeds</td><td class="num dim">—</td><td class="num good">84.995%</td><td>Baseline for KD ablation</td></tr>
+              <tr><td>104K · fixed KD</td><td>50 ep · α=0.8 · T=10 · T²</td><td class="num dim">—</td><td class="num">84.880%</td><td>−0.115 vs CE</td></tr>
+              <tr><td>104K · adaptive KD</td><td>50 ep · α=0.739 · T=10 · T²</td><td class="num dim">—</td><td class="num bad">84.445%</td><td>−0.550 vs CE</td></tr>
+              <tr><td>104K · reversed KD</td><td>50 ep · α=0.861 · T=10 · T²</td><td class="num dim">—</td><td class="num">84.625%</td><td>−0.370 vs CE</td></tr>
+              <tr><td>104K · CE</td><td>100 ep · 1 seed</td><td class="num dim">—</td><td class="num good">86.19%</td><td>Longer schedule helped capacity</td></tr>
+              <tr><td>104K · α=0.90 · T=4</td><td>100 ep · T²</td><td class="num dim">—</td><td class="num">85.95%</td><td>Still below CE</td></tr>
+              <tr><td>104K · base KD</td><td>100 ep · α=0.8 · T=10 · no T²</td><td class="num dim">—</td><td class="num">85.73%</td><td>−0.46 vs CE</td></tr>
+              <tr><td>104K · 30 ep probe</td><td>CE</td><td class="num dim">—</td><td class="num">83.80%</td><td>α/T probe baseline</td></tr>
+              <tr><td>104K · 30 ep probe</td><td>α=0.90 · T=4</td><td class="num dim">—</td><td class="num">83.85%</td><td>+0.05; noise</td></tr>
+              <tr><td>104K · 30 ep probe</td><td>α=0.95 · T=4</td><td class="num dim">—</td><td class="num">83.77%</td><td>−0.03; noise</td></tr>
+              <tr><td>104K · 30 ep probe</td><td>α=0.90 · T=10</td><td class="num dim">—</td><td class="num">83.57%</td><td>−0.23; noise</td></tr>
+              <tr><td>104K · 30 ep probe</td><td>α=0.95 · T=10</td><td class="num dim">—</td><td class="num">83.76%</td><td>−0.04; noise</td></tr>
+              <tr><td>226K · CE</td><td>200 ep · 1 seed</td><td class="num">90.34%</td><td class="num">89.52%</td><td>Plain CNN; crop/flip</td></tr>
+              <tr><td>226K · fixed KD</td><td>200 ep · α=0.8 · T=10 · no T²</td><td class="num good">90.44%</td><td class="num good">89.95%</td><td>+0.43 vs CE; one seed</td></tr>
+              <tr><td>226K · adaptive KD</td><td>200 ep · α=0.845 · no T²</td><td class="num dim">—</td><td class="num dim">—</td><td>Stopped: clearly worse at matched epoch</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-caption">Test is the official 10k CIFAR-10 test set, measured once after training. Search values are 10-epoch validation proxies and are not comparable to final test numbers.</div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-18">
+      <div class="card">
+        <h3 style="font-size:1rem;margin:0 0 8px">What worked</h3>
+        <ul class="clean small">
+          <li>Cached teacher logits made KD training cheap and deterministic.</li>
+          <li>The 128-config capacity audit produced a usable 226K regular CNN family.</li>
+          <li>CE-only search is a sensible cheap proxy; 50 candidates gave a real Pareto front.</li>
+          <li>Stratified capacity initialization fixed the coverage bias that made NSGA-II miss large regular models.</li>
+          <li>Fixed KD at 226K/200 epochs produced the project’s best measured test result: 89.95%.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1rem;margin:0 0 8px">What did not work</h3>
+        <ul class="clean small">
+          <li>Aggressive adaptive KD (α 0.2–0.8) caused underfitting and collapsed NSGA-II’s coverage.</li>
+          <li>KD at 104K was neutral-to-negative at every tested α/T.</li>
+          <li>NSGA-II did not beat random on best accuracy at 50 evaluations.</li>
+          <li>The +0.43 KD gain was one seed; it did not replicate at 600 epochs.</li>
+          <li>The plain CNN saturates around 89–90% with crop/flip.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="trail-2">
+    <div class="section-head">
+      <div><span class="kicker">Trail 2</span><h2>600 epochs: longer training, no adaptive-KD rescue</h2></div>
+      <span class="badge good">Complete · measured</span>
+    </div>
+    <p class="lead">
+      Trail 2 gave the 226K student the base paper’s 600-epoch schedule and tested whether
+      adaptive KD would separate from fixed KD once the student had enough time to absorb the
+      teacher. It did not. The 600-epoch schedule was stable and affordable, but it did not
+      move the plain CNN.
+    </p>
+
+    <div class="grid-2 mt-18">
+      <div class="card">
+        <h3 style="font-size:1.05rem;margin:0 0 8px">Setup</h3>
+        <dl class="kv">
+          <dt>Student</dt><dd>226,258 params · 13.94 M MACs · 27.87 M FLOPs</dd>
+          <dt>Schedule</dt><dd>600 epochs · batch 128 · SGD 0.05 · cosine</dd>
+          <dt>Augmentation</dt><dd>crop + hflip only</dd>
+          <dt>Variants</dt><dd>CE · fixed KD α=0.8 · adaptive v2 α=0.761</dd>
+          <dt>Loss</dt><dd>α·CE + (1−α)·KL · T=10 · no T²</dd>
+          <dt>Seeds</dt><dd>1 for all variants; 2 for CE and fixed</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="callout no-margin">
+          <div class="callout-title">The decisive number</div>
+          <p><strong>CE at 600 epochs = 89.52% test.</strong> That is identical to CE at
+          200 epochs. The extra 400 epochs bought nothing on the plain CNN. Fixed KD at
+          600 epochs averaged <strong>89.57%</strong> across two seeds — a statistical tie
+          with CE, not a robust win.</p>
+        </div>
+        <div class="divider"></div>
+        <div class="pill-row">
+          <span class="pill teal">~28.5 min/run</span>
+          <span class="pill">~$1.20/run</span>
+          <span class="pill red">adaptive −0.28</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chart-card mt-18">
+      <div class="chart-head">
+        <div><div class="chart-title">600-epoch validation curves · seed 1</div><div class="chart-sub">CE vs fixed KD vs adaptive v2 · 5k validation · thinned for display</div></div>
+        <span class="badge neutral">600 epochs</span>
+      </div>
+      <div id="chart-t2-600" class="chart"></div>
+      <div class="chart-note">Fixed KD ends at 90.06% validation (best 90.38%); adaptive v2 ends at 89.98% (best 90.14%). Final test: CE 89.52%, fixed 89.75%, adaptive 89.47%. The curves separate by less than one point.</div>
+    </div>
+
+    <div class="grid-2 mt-18">
+      <div class="card chart-card">
+        <div class="chart-head"><div><div class="chart-title">Seed spread · final test</div><div class="chart-sub">Two seeds for CE and fixed KD; one seed for adaptive</div></div></div>
+        <div id="chart-t2-seeds" class="chart"></div>
+        <div class="chart-note">CE: 89.52 / 89.58 (mean 89.55). Fixed KD: 89.75 / 89.39 (mean 89.57). The mean difference is 0.02 points — smaller than the seed spread. <strong>Axis starts at 88.5%.</strong></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.05rem;margin:0 0 8px">Why 600 epochs did not help</h3>
+        <ul class="clean small">
+          <li><strong>Architecture bottleneck.</strong> The 4-block plain CNN has no residual, dilated, or depthwise cell. Its capacity saturates around 89–90% with crop/flip.</li>
+          <li><strong>Recipe bottleneck.</strong> No RandAugment, CutMix, random erasing, or EMA. Longer training cannot invent the missing regularization or inductive bias.</li>
+          <li><strong>KD bottleneck.</strong> The teacher can only transfer what the student can represent. With a plain 226K CNN, the soft targets add little.</li>
+          <li><strong>Schedule is not the lever.</strong> 200 → 600 epochs changed CE by 0.00 points.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-stack mt-18">
+      <div>
+        <h3 style="font-size:1.05rem;margin:0 0 8px">Every Trail 2 evaluation</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Run</th><th>Seed</th><th>Variant</th><th class="num">Val</th><th class="num">Test</th><th class="num">Macro F1</th><th class="num">Train time</th></tr></thead>
+            <tbody>
+              <tr><td>600 ep</td><td>1</td><td>CE</td><td class="num">89.74%</td><td class="num">89.52%</td><td class="num">89.52%</td><td class="num">1732 s</td></tr>
+              <tr><td>600 ep</td><td>1</td><td>Fixed KD α=0.8</td><td class="num good">90.38%</td><td class="num good">89.75%</td><td class="num good">89.72%</td><td class="num">1720 s</td></tr>
+              <tr><td>600 ep</td><td>1</td><td>Adaptive v2 α=0.761</td><td class="num">90.14%</td><td class="num">89.47%</td><td class="num">89.48%</td><td class="num">1701 s</td></tr>
+              <tr><td>600 ep</td><td>2</td><td>CE</td><td class="num dim">—</td><td class="num">89.58%</td><td class="num dim">—</td><td class="num dim">—</td></tr>
+              <tr><td>600 ep</td><td>2</td><td>Fixed KD α=0.8</td><td class="num dim">—</td><td class="num">89.39%</td><td class="num dim">—</td><td class="num dim">—</td></tr>
+              <tr><td>600 ep</td><td>2</td><td>Adaptive v2</td><td class="num bad">85.02% at 259</td><td class="num dim">—</td><td class="num dim">—</td><td class="num dim">stopped</td></tr>
+              <tr><td>Two-seed mean</td><td>1+2</td><td>CE</td><td class="num dim">—</td><td class="num">89.55%</td><td class="num dim">—</td><td class="num dim">—</td></tr>
+              <tr><td>Two-seed mean</td><td>1+2</td><td>Fixed KD</td><td class="num dim">—</td><td class="num">89.57%</td><td class="num dim">—</td><td class="num dim">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-caption">Adaptive seed 2 was stopped at epoch 259/600 after trailing clearly; its 85.02% is a mid-run validation value, not a final result. The fixed-KD mean is 89.57% vs 89.55% CE — a tie.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trail-3">
+    <div class="section-head">
+      <div><span class="kicker">Trail 3</span><h2>0.18 M SE-inverted residual: the capacity was right, the recipe was not</h2></div>
+      <span class="badge bad">Stopped early · validation only</span>
+    </div>
+    <p class="lead">
+      Trail 3 changed the student family: a MobileNetV2-style SE-inverted residual block,
+      calibrated to the base paper’s parameter regime. It was intended to be a 600-epoch
+      fixed-KD run. The full strong-augmentation/teacher-on-augmented path was far outside
+      the remaining credit, so the run used cached clean logits and crop/flip only. It
+      plateaued at 80.34% EMA validation and was stopped at epoch 140.
+    </p>
+
+    <div class="grid-4 mt-18">
+      <div class="card metric accent"><div class="value">180,946</div><div class="label">parameters · matched to 0.18 M</div></div>
+      <div class="card metric navy"><div class="value">18.86 M</div><div class="label">MACs · 37.73 M FLOPs</div></div>
+      <div class="card metric orange"><div class="value">80.34%</div><div class="label">best EMA validation · epoch 134</div></div>
+      <div class="card metric red"><div class="value">0</div><div class="label">final test evaluations<br>stopped before test</div></div>
+    </div>
+
+    <div class="grid-2 mt-18">
+      <div class="card">
+        <h3 style="font-size:1.05rem;margin:0 0 8px">Setup</h3>
+        <dl class="kv">
+          <dt>Block</dt><dd>expand → depthwise → SE → project; residual if stride 1 and in=out</dd>
+          <dt>Layout</dt><dd>channels (24,36,72,112) · depths (1,2,1,1) · k (3,3,5,5)</dd>
+          <dt>KD</dt><dd>fixed α=0.8 · T=10 · no T²</dd>
+          <dt>Teacher logits</dt><dd>cached clean logits (not on augmented inputs)</dd>
+          <dt>Augmentation</dt><dd>random crop + hflip only</dd>
+          <dt>Schedule</dt><dd>600 planned · 5-epoch warmup · cosine · EMA 0.999</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="callout bad no-margin">
+          <div class="callout-title">Why it was stopped</div>
+          <p>At epoch 140 the best EMA was <strong>80.34%</strong> and the best raw validation was
+          <strong>81.60%</strong>. The cosine schedule still had 460 epochs left. A generous late
+          recovery would not add 13 points, so continuing would spend the remaining credit without
+          a credible path to 93%.</p>
+        </div>
+        <div class="divider"></div>
+        <div class="pill-row">
+          <span class="pill red">no test result</span>
+          <span class="pill orange">cached KD + weak aug</span>
+          <span class="pill">140/600 epochs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-18">
+      <div class="card chart-card">
+        <div class="chart-head"><div><div class="chart-title">Validation accuracy · 140 epochs</div><div class="chart-sub">Raw model vs EMA · 5k validation</div></div></div>
+        <div id="chart-t3-val" class="chart"></div>
+        <div class="chart-note">Raw validation peaks at 81.60%; EMA peaks at 80.34% (epoch 134). The last EMA value is 71.24% because the run was stopped mid-schedule while weights were still moving.</div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-head"><div><div class="chart-title">Training CE · 140 epochs</div><div class="chart-sub">Cross-entropy on the augmented batch</div></div></div>
+        <div id="chart-t3-ce" class="chart"></div>
+        <div class="chart-note">CE falls from 2.30 to ~0.925. The model fits the training data; validation does not follow. This is the signature of a recipe/regularization gap, not an optimization failure.</div>
+      </div>
+    </div>
+
+    <div class="card chart-card mt-18">
+      <div class="chart-head"><div><div class="chart-title">KD KL term · 140 epochs</div><div class="chart-sub">KL(student/T || teacher/T), batchmean · T=10</div></div></div>
+      <div id="chart-t3-kl" class="chart"></div>
+      <div class="chart-note">The KL term falls from 0.0111 to ~0.0054, so the loss is almost pure CE (α=0.8). The cached clean logits are not providing a strong enough regularization signal for this block under crop/flip. <strong>Y-axis starts at 0.005.</strong></div>
+    </div>
+
+    <div class="grid-2 mt-18">
+      <div class="card">
+        <h3 style="font-size:1rem;margin:0 0 8px">What worked</h3>
+        <ul class="clean small">
+          <li>The block builds and profiles at exactly the target capacity: 180,946 params / 18.86 M MACs.</li>
+          <li>Training is numerically stable; no NaNs or divergence.</li>
+          <li>Cached-logit KD is fast and cheap.</li>
+          <li>A real initialization bug was found and fixed: zeroing the last BN of non-residual stage blocks zeroed whole stages and produced a 10% dead model. Only true residual blocks may be zero-initialized.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1rem;margin:0 0 8px">What did not work</h3>
+        <ul class="clean small">
+          <li>Validation plateaued at 80–82%, far below 93%.</li>
+          <li>Cached clean-image logits + crop/flip do not regularize a 0.18 M SE block.</li>
+          <li>The 5-block layout (depths 1/2/1/1) may be too shallow; the teammate’s 0.114 M model used a different depth/width and Cutout/dynamic KD.</li>
+          <li>Fixed α=0.8/T=10 is weak here: KL ≈ 0.005, almost no distillation pressure.</li>
+          <li>No Cutout, RandAugment, CutMix, or random erasing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-stack mt-18">
+      <div>
+        <h3 style="font-size:1.05rem;margin:0 0 8px">Every Trail 3 evaluation</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Run</th><th>Scope</th><th class="num">Val raw</th><th class="num">Val EMA</th><th class="num">Test</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Smoke</td><td>1 epoch · 512 train / 256 val / 256 test</td><td class="num dim">—</td><td class="num dim">—</td><td class="num dim">13.28%</td><td>Plumbing only; not a result</td></tr>
+              <tr><td>Main · 0.18 M SE</td><td>140/600 epochs · cached KD · crop/flip</td><td class="num">81.60% best</td><td class="num bad">80.34% best (ep 134)</td><td class="num dim">—</td><td>Stopped; no final test</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-caption">Only validation was measured on the main run. The official 10k test set was never touched. The smoke run is included for completeness, not as evidence.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison">
+    <div class="section-head">
+      <div><span class="kicker">Comparison</span><h2>Matched capacity, matched honesty</h2></div>
+      <span class="badge warn">No base-paper win yet</span>
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-head">
+        <div><div class="chart-title">Accuracy at a glance</div><div class="chart-sub">Test accuracy unless marked validation · higher is better</div></div>
+        <span class="badge neutral">CIFAR-10</span>
+      </div>
+      <div id="chart-overall" class="chart"></div>
+      <div class="chart-note">Trail 3 has no test result; its bars are validation. The teammate’s 92.59% is an external, unverified lead from a 0.114 M model with a 93.43% teacher and a different KD recipe. <strong>Axis starts at 75%.</strong></div>
+    </div>
+
+    <div class="table-stack mt-18">
+      <div>
+        <h3 style="font-size:1.05rem;margin:0 0 8px">Capacity and accuracy</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>System</th><th class="num">Params</th><th class="num">MACs</th><th class="num">FLOPs</th><th class="num">Accuracy</th><th>Evaluation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Base paper</strong></td><td class="num">0.18 M</td><td class="num">34.88 M</td><td class="num">69.76 M</td><td class="num good">94.55%</td><td>CIFAR-10 test</td></tr>
+              <tr><td>Trail 1 · 226K fixed KD</td><td class="num">226,258</td><td class="num">13.94 M</td><td class="num">27.87 M</td><td class="num">89.95%</td><td>CIFAR-10 test · 1 seed</td></tr>
+              <tr><td>Trail 2 · 226K fixed KD</td><td class="num">226,258</td><td class="num">13.94 M</td><td class="num">27.87 M</td><td class="num">89.57%</td><td>CIFAR-10 test · 2-seed mean</td></tr>
+              <tr><td>Trail 3 · 0.18 M SE</td><td class="num">180,946</td><td class="num">18.86 M</td><td class="num">37.73 M</td><td class="num bad">81.60% / 80.34%</td><td>Validation only · 140/600</td></tr>
+              <tr><td>Teammate · 0.114 M SE</td><td class="num">0.114 M</td><td class="num dim">—</td><td class="num dim">—</td><td class="num">92.59%</td><td>External lead · unverified</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-caption">MACs and FLOPs are reported separately. The base paper’s “FLOPs” column is treated as MACs here; its 34.88 M MACs equals 69.76 M FLOPs. Our 226K model has fewer FLOPs than the base paper but also 4.6 fewer accuracy points.</div>
+      </div>
+
+      <div>
+        <h3 style="font-size:1.05rem;margin:0 0 8px">What the evidence supports — and what it does not</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Claim</th><th>Status</th><th>Evidence</th></tr></thead>
+            <tbody>
+              <tr><td>Fixed KD helps at 226K / 200 epochs</td><td><span class="badge good">Supported</span></td><td>+0.43 test over CE, one seed</td></tr>
+              <tr><td>Fixed KD is robust at 600 epochs</td><td><span class="badge bad">Not supported</span></td><td>Two-seed mean +0.02; seed 2 is −0.19</td></tr>
+              <tr><td>Adaptive KD beats fixed KD</td><td><span class="badge bad">Rejected</span></td><td>89.47 vs 89.75 at 600; 84.45 vs 84.88 at 104K</td></tr>
+              <tr><td>NSGA-II beats random on best accuracy</td><td><span class="badge bad">Not supported</span></td><td>83.78 vs 83.80 at 50 evaluations</td></tr>
+              <tr><td>NSGA-II gives a denser Pareto front</td><td><span class="badge good">Supported</span></td><td>24 vs 18 points at equal budget</td></tr>
+              <tr><td>600 epochs alone closes the gap</td><td><span class="badge bad">Rejected</span></td><td>CE 89.52% at 200 and 600 epochs</td></tr>
+              <tr><td>0.18 M SE block reaches 93%</td><td><span class="badge bad">Not demonstrated</span></td><td>80.34% EMA val at 140 epochs; no test</td></tr>
+              <tr><td>The base paper is beaten</td><td><span class="badge bad">No</span></td><td>Best measured test is 89.95% vs 94.55%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-18">
+      <div class="card">
+        <h3 style="font-size:1rem;margin:0 0 8px">Where the gap is</h3>
+        <p class="small muted no-margin">The teacher is <strong>1.41 points stronger</strong> than the base paper’s teacher (96.95 vs 95.54), yet the best student is 4.6 points weaker. Teacher quality is not the bottleneck. The gap is the student architecture and training recipe:</p>
+        <ul class="clean small">
+          <li>Plain 4-block CNN, no residual/dilated/depthwise cell.</li>
+          <li>Crop/flip only; no RandAugment, CutMix, random erasing, or EMA in Trails 1–2.</li>
+          <li>200–600 epochs, but no strong regularization to use the extra time.</li>
+          <li>45k training images instead of 50k because 5k is held for validation.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1rem;margin:0 0 8px">What would count as a win</h3>
+        <p class="small muted no-margin">At minimum, one of:</p>
+        <ul class="clean small">
+          <li>≥94.55% CIFAR-10 test at ≤0.18 M params and ≤34.88 M MACs.</li>
+          <li>Same accuracy as the base paper at lower latency or model size.</li>
+          <li>A better Pareto front at a fixed search/training budget, with matched evaluation.</li>
+        </ul>
+        <div class="callout warn mt-12 no-margin">
+          <div class="callout-title">Current position</div>
+          <p>Trails 1–2 are 4.6–4.8 points short on the matched-accuracy win. Trail 3 is not a finished run.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="verdict">
+    <div class="section-head">
+      <div><span class="kicker">Verdict & next move</span><h2>Do not spend the next budget on another 600-epoch plateau</h2></div>
+      <span class="badge orange">Decision</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="callout bad no-margin">
+          <div class="callout-title">What not to do</div>
+          <p>Do not run another cached-clean-logit + crop/flip 600-epoch job on the 5-block
+          SE model. Trail 3 already showed the plateau. Do not chase adaptive KD; it has
+          been negative at 104K, 226K/200, and 226K/600. Do not claim NSGA-II superiority
+          on best accuracy at 50 evaluations.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="callout no-margin">
+          <div class="callout-title">The next experiment</div>
+          <p><strong>An 80-epoch screen, not a 600-epoch run.</strong> Remove the residual
+          zero-init, add Cutout, increase depth (e.g. depths 1/2/2/1), and use a dual
+          clean/augmented KD path if the budget allows. Gate: only commit to 600 epochs
+          and strong augmentation if the screen clears ~90% validation.</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill teal">80-epoch screen</span>
+          <span class="pill">3 depth/width variants</span>
+          <span class="pill orange">gate at 90% val</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout neutral mt-18">
+      <div class="callout-title">Bottom line</div>
+      <p>Trail 1 proved the search loop and found a real but small KD gain. Trail 2 proved
+      that longer training does not fix the student. Trail 3 proved that the 0.18 M
+      capacity is reachable but the current cached/weak-aug recipe is not sufficient.
+      The project is a strong negative-result and methodology story right now; the
+      base-paper win still requires the full strong-augmentation, teacher-on-augmented
+      recipe — and a budget that can run it.</p>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="section-head">
+      <div><span class="kicker">Provenance</span><h2>Where every number came from</h2></div>
+      <span class="badge neutral">Reproducible</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:1rem;margin:0 0 8px">Primary reports</h3>
+        <ul class="clean small">
+          <li><a href="trail-1-200-epoch/README.md">results/trail-1-200-epoch/README.md</a></li>
+          <li><a href="trail-2-600-epoch/README.md">results/trail-2-600-epoch/README.md</a></li>
+          <li><a href="trail-3-se-inverted-residual/README.md">results/trail-3-se-inverted-residual/README.md</a></li>
+          <li><a href="teacher-training/report.md">results/teacher-training/report.md</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1rem;margin:0 0 8px">Per-epoch logs used by the charts</h3>
+        <ul class="clean small">
+          <li><span class="mono">agent-workspace/student_search/kd_probe226.log</span> — 200-epoch CE / fixed KD</li>
+          <li><span class="mono">agent-workspace/student_search/adapt600_s1.log</span> — 600-epoch curves</li>
+          <li><span class="mono">agent-workspace/student_search/adapt600_s2.log</span> — seed 2</li>
+          <li><span class="mono">results/trail-3-se-inverted-residual/partial/history.json</span> — 140 epochs</li>
+          <li><span class="mono">agent-workspace/student_search/results/comparison_ce.json</span> — Pareto fronts</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card mt-18">
+      <h3 style="font-size:1rem;margin:0 0 8px">Conventions and caveats</h3>
+      <div class="two-col small muted">
+        <div>
+          <p class="no-margin"><strong>Accuracy:</strong> percentages are shown as measured. “Val” is the fixed 5k split; “test” is the official 10k CIFAR-10 test set. Test is reported only when it was actually run.</p>
+          <p class="mt-12"><strong>Params/MACs/FLOPs:</strong> the base paper’s “FLOPs” column is treated as MACs (34.88 M MACs = 69.76 M FLOPs). Our counts report both; 1 MAC = 2 FLOPs.</p>
+        </div>
+        <div>
+          <p class="no-margin"><strong>Trail 3:</strong> validation only; no test. The run was stopped at 140/600 because the best EMA was 80.34% and the trajectory could not reach 93%. Do not read its bars as test results.</p>
+          <p class="mt-12"><strong>External lead:</strong> the teammate’s 92.59% at 0.114 M is unverified and uses a different teacher (93.43%) and KD recipe. It is shown as a lead, not as our baseline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <strong>Trails 1–3 · CIFAR-10 student search.</strong> Generated from saved logs on 27 November 2026.
+    Charts are inline SVG; the document is standalone and has no external dependencies.
+    <div class="footer-links">
+      <a href="README.md">Results index</a>
+      <a href="trail-1-200-epoch/README.md">Trail 1 report</a>
+      <a href="trail-2-600-epoch/README.md">Trail 2 report</a>
+      <a href="trail-3-se-inverted-residual/README.md">Trail 3 report</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const DATA = {"meta":{"generated":"2026-11-27","base_accuracy":0.9455,"teacher_accuracy":0.9695},"curves":{"trail1":{"ce200":[[1,0.4682],[2,0.662],[3,0.7238],[4,0.7548],[5,0.7604],[6,0.7628],[7,0.7728],[8,0.771],[9,0.7786],[10,0.7846],[11,0.7986],[12,0.7788],[13,0.791],[14,0.8014],[15,0.797],[16,0.8294],[17,0.798],[18,0.7906],[19,0.7936],[20,0.7848],[21,0.8094],[22,0.8092],[23,0.816],[24,0.8162],[25,0.7776],[26,0.8288],[27,0.833],[28,0.7796],[29,0.781],[30,0.807],[31,0.8096],[32,0.8246],[33,0.8292],[34,0.7956],[35,0.8346],[36,0.8164],[37,0.8198],[38,0.789],[39,0.8408],[40,0.8186],[41,0.8448],[42,0.821],[43,0.841],[44,0.8478],[45,0.8138],[46,0.7912],[47,0.8374],[48,0.8174],[49,0.833],[50,0.8386],[51,0.8498],[52,0.8364],[53,0.8272],[54,0.8022],[55,0.8452],[56,0.798],[57,0.8334],[58,0.826],[59,0.8316],[60,0.8524],[61,0.8402],[62,0.8102],[63,0.848],[64,0.8468],[65,0.8288],[66,0.834],[67,0.843],[68,0.848],[69,0.7946],[70,0.8324],[71,0.8246],[72,0.8232],[73,0.86],[74,0.8534],[75,0.8348],[76,0.8322],[77,0.866],[78,0.7962],[79,0.8394],[80,0.8658],[81,0.8408],[82,0.8376],[83,0.8392],[84,0.829],[85,0.8484],[86,0.835],[87,0.8442],[88,0.8612],[89,0.8508],[90,0.8326],[91,0.8428],[92,0.8472],[93,0.826],[94,0.8126],[95,0.8454],[96,0.857],[97,0.8606],[98,0.8594],[99,0.818],[100,0.8478],[101,0.845],[102,0.8402],[103,0.8538],[104,0.8586],[105,0.8662],[106,0.854],[107,0.8536],[108,0.8706],[109,0.8434],[110,0.8404],[111,0.867],[112,0.8522],[113,0.869],[114,0.8398],[115,0.8652],[116,0.8582],[117,0.864],[118,0.8648],[119,0.8674],[120,0.837],[121,0.8594],[122,0.8716],[123,0.8566],[124,0.8468],[125,0.8732],[126,0.8844],[127,0.8736],[128,0.8588],[129,0.858],[130,0.8698],[131,0.858],[132,0.8586],[133,0.8682],[134,0.8718],[135,0.8754],[136,0.8806],[137,0.8642],[138,0.8704],[139,0.8716],[140,0.8696],[141,0.8682],[142,0.8686],[143,0.876],[144,0.8764],[145,0.878],[146,0.8814],[147,0.8778],[148,0.8852],[149,0.8866],[150,0.8808],[151,0.8864],[152,0.8772],[153,0.878],[154,0.8806],[155,0.8814],[156,0.8878],[157,0.886],[158,0.8778],[159,0.896],[160,0.8872],[161,0.8912],[162,0.8848],[163,0.8904],[164,0.8898],[165,0.8914],[166,0.8906],[167,0.8936],[168,0.8944],[169,0.8976],[170,0.8962],[171,0.899],[172,0.8972],[173,0.8948],[174,0.8982],[175,0.895],[176,0.896],[177,0.897],[178,0.8964],[179,0.8952],[180,0.8988],[181,0.9012],[182,0.9008],[183,0.9034],[184,0.9006],[185,0.9004],[186,0.8998],[187,0.902],[188,0.9012],[189,0.9006],[190,0.9004],[191,0.9008],[192,0.901],[193,0.8998],[194,0.8998],[195,0.9004],[196,0.9012],[197,0.9006],[198,0.9018],[199,0.9016],[200,0.9002]],"kd200":[[1,0.5648],[2,0.4802],[3,0.7214],[4,0.7446],[5,0.7546],[6,0.7756],[7,0.7562],[8,0.7322],[9,0.7516],[10,0.7686],[11,0.7824],[12,0.815],[13,0.807],[14,0.759],[15,0.7878],[16,0.8242],[17,0.8124],[18,0.8242],[19,0.7508],[20,0.7846],[21,0.8014],[22,0.78],[23,0.7978],[24,0.8074],[25,0.8094],[26,0.819],[27,0.7976],[28,0.8028],[29,0.812],[30,0.8148],[31,0.8222],[32,0.813],[33,0.8066],[34,0.8034],[35,0.8284],[36,0.8106],[37,0.8272],[38,0.8126],[39,0.817],[40,0.8136],[41,0.8426],[42,0.8124],[43,0.8246],[44,0.85],[45,0.8212],[46,0.836],[47,0.8392],[48,0.7972],[49,0.8194],[50,0.8012],[51,0.8116],[52,0.8256],[53,0.8394],[54,0.8376],[55,0.8188],[56,0.8278],[57,0.8404],[58,0.7866],[59,0.8284],[60,0.845],[61,0.8418],[62,0.8012],[63,0.8494],[64,0.812],[65,0.8436],[66,0.8],[67,0.8404],[68,0.8356],[69,0.849],[70,0.8368],[71,0.8092],[72,0.8352],[73,0.8426],[74,0.8272],[75,0.845],[76,0.8568],[77,0.827],[78,0.8228],[79,0.8558],[80,0.8224],[81,0.8522],[82,0.8364],[83,0.8414],[84,0.8322],[85,0.8468],[86,0.8428],[87,0.8466],[88,0.8608],[89,0.8526],[90,0.862],[91,0.847],[92,0.8564],[93,0.8418],[94,0.8554],[95,0.8502],[96,0.84],[97,0.8534],[98,0.8464],[99,0.8608],[100,0.8632],[101,0.8506],[102,0.8626],[103,0.8498],[104,0.8456],[105,0.8544],[106,0.8632],[107,0.8682],[108,0.8532],[109,0.8708],[110,0.8522],[111,0.8606],[112,0.8478],[113,0.8562],[114,0.861],[115,0.8684],[116,0.851],[117,0.8714],[118,0.8726],[119,0.867],[120,0.8698],[121,0.86],[122,0.8566],[123,0.862],[124,0.8586],[125,0.8488],[126,0.8596],[127,0.8704],[128,0.8682],[129,0.8706],[130,0.8692],[131,0.8718],[132,0.8684],[133,0.8652],[134,0.8654],[135,0.8756],[136,0.8804],[137,0.8806],[138,0.8812],[139,0.8816],[140,0.8774],[141,0.8848],[142,0.8834],[143,0.8812],[144,0.8706],[145,0.876],[146,0.8782],[147,0.877],[148,0.8792],[149,0.8794],[150,0.8858],[151,0.8872],[152,0.8856],[153,0.8838],[154,0.8894],[155,0.8916],[156,0.8858],[157,0.8864],[158,0.8944],[159,0.8906],[160,0.8844],[161,0.8944],[162,0.8966],[163,0.8914],[164,0.8952],[165,0.8934],[166,0.8982],[167,0.895],[168,0.8924],[169,0.8904],[170,0.898],[171,0.8938],[172,0.8986],[173,0.8944],[174,0.8968],[175,0.8962],[176,0.9012],[177,0.899],[178,0.9004],[179,0.904],[180,0.9018],[181,0.9],[182,0.9044],[183,0.8998],[184,0.9],[185,0.9012],[186,0.9008],[187,0.9016],[188,0.9012],[189,0.902],[190,0.9016],[191,0.9018],[192,0.9022],[193,0.9028],[194,0.903],[195,0.903],[196,0.9016],[197,0.9014],[198,0.9022],[199,0.9026],[200,0.9022]],"ce50":[[1,0.521],[2,0.6056],[3,0.6492],[4,0.6298],[5,0.6844],[6,0.7302],[7,0.7002],[8,0.7114],[9,0.6932],[10,0.7006],[11,0.7432],[12,0.7674],[13,0.6812],[14,0.7296],[15,0.7654],[16,0.7716],[17,0.7592],[18,0.7876],[19,0.7352],[20,0.699],[21,0.7728],[22,0.776],[23,0.7706],[24,0.749],[25,0.7662],[26,0.804],[27,0.7854],[28,0.7868],[29,0.8124],[30,0.7906],[31,0.7936],[32,0.8118],[33,0.8136],[34,0.8234],[35,0.7946],[36,0.8156],[37,0.8294],[38,0.8234],[39,0.8346],[40,0.8334],[41,0.837],[42,0.841],[43,0.8464],[44,0.8452],[45,0.8444],[46,0.8434],[47,0.8456],[48,0.8448],[49,0.8476],[50,0.8476]],"fixed50":[[1,0.4824],[2,0.6306],[3,0.5968],[4,0.6406],[5,0.691],[6,0.6836],[7,0.7298],[8,0.7168],[9,0.7128],[10,0.7154],[11,0.73],[12,0.7328],[13,0.7666],[14,0.7566],[15,0.7008],[16,0.7318],[17,0.7582],[18,0.7702],[19,0.7694],[20,0.7548],[21,0.7498],[22,0.7562],[23,0.7896],[24,0.7896],[25,0.7564],[26,0.793],[27,0.7872],[28,0.8124],[29,0.7972],[30,0.8116],[31,0.8044],[32,0.7988],[33,0.81],[34,0.8136],[35,0.8206],[36,0.8046],[37,0.8334],[38,0.8218],[39,0.8258],[40,0.8396],[41,0.8332],[42,0.8344],[43,0.84],[44,0.8404],[45,0.8474],[46,0.8448],[47,0.8478],[48,0.8486],[49,0.8482],[50,0.8488]],"adaptive50":[[1,0.4466],[2,0.5976],[3,0.642],[4,0.6222],[5,0.6798],[6,0.6884],[7,0.7326],[8,0.6874],[9,0.7058],[10,0.722],[11,0.712],[12,0.721],[13,0.7572],[14,0.7442],[15,0.7466],[16,0.7388],[17,0.766],[18,0.7634],[19,0.7734],[20,0.7426],[21,0.723],[22,0.78],[23,0.7712],[24,0.7946],[25,0.7684],[26,0.7906],[27,0.7524],[28,0.7812],[29,0.8034],[30,0.81],[31,0.8168],[32,0.7958],[33,0.7888],[34,0.8084],[35,0.7906],[36,0.8058],[37,0.8148],[38,0.8096],[39,0.83],[40,0.83],[41,0.8308],[42,0.8314],[43,0.8376],[44,0.841],[45,0.8496],[46,0.841],[47,0.8428],[48,0.8418],[49,0.8434],[50,0.8436]],"reversed50":[[1,0.487],[2,0.6322],[3,0.6516],[4,0.6744],[5,0.675],[6,0.686],[7,0.7202],[8,0.6902],[9,0.7074],[10,0.6832],[11,0.721],[12,0.7532],[13,0.7462],[14,0.7314],[15,0.7482],[16,0.7666],[17,0.752],[18,0.763],[19,0.7658],[20,0.7418],[21,0.7506],[22,0.7788],[23,0.788],[24,0.798],[25,0.789],[26,0.761],[27,0.7862],[28,0.8012],[29,0.7806],[30,0.7984],[31,0.8048],[32,0.812],[33,0.8026],[34,0.8174],[35,0.8224],[36,0.7898],[37,0.8166],[38,0.8132],[39,0.8308],[40,0.8294],[41,0.8374],[42,0.8308],[43,0.8374],[44,0.8406],[45,0.8406],[46,0.8428],[47,0.8456],[48,0.8436],[49,0.8452],[50,0.8464]]},"trail2":{"ce600":[[1,0.4682],[5,0.7266],[9,0.7902],[13,0.7998],[17,0.8044],[21,0.8062],[25,0.8258],[29,0.7972],[33,0.8316],[37,0.8184],[41,0.8456],[45,0.8302],[49,0.8228],[53,0.8384],[57,0.8086],[61,0.8426],[65,0.8128],[69,0.8048],[73,0.826],[77,0.8372],[81,0.8362],[85,0.8446],[89,0.8254],[93,0.8362],[97,0.827],[101,0.8042],[105,0.8494],[109,0.8142],[113,0.8322],[117,0.8448],[121,0.834],[125,0.8426],[129,0.78],[133,0.825],[137,0.7586],[141,0.8158],[145,0.8486],[149,0.8398],[153,0.8356],[157,0.8096],[161,0.8304],[165,0.8338],[169,0.8238],[173,0.8156],[177,0.8318],[181,0.8272],[185,0.8398],[189,0.832],[193,0.8618],[197,0.8178],[201,0.8338],[205,0.8424],[209,0.8392],[213,0.8614],[217,0.857],[221,0.8488],[225,0.8322],[229,0.8364],[233,0.8332],[237,0.8616],[241,0.8398],[245,0.8428],[249,0.8446],[253,0.8648],[257,0.8538],[261,0.8484],[265,0.857],[269,0.8458],[273,0.8346],[277,0.8544],[281,0.8504],[285,0.8412],[289,0.849],[293,0.8576],[297,0.8658],[301,0.8292],[305,0.8568],[309,0.8642],[313,0.8606],[317,0.8516],[321,0.8588],[325,0.8414],[329,0.8704],[333,0.8728],[337,0.8434],[341,0.8642],[345,0.855],[349,0.8652],[353,0.8678],[357,0.8594],[361,0.8664],[365,0.864],[369,0.859],[373,0.8606],[377,0.8668],[381,0.869],[385,0.859],[389,0.8764],[393,0.88],[397,0.874],[401,0.8608],[405,0.8648],[409,0.8772],[413,0.8634],[417,0.8626],[421,0.8566],[425,0.8736],[429,0.8686],[433,0.8776],[437,0.8714],[441,0.8812],[445,0.8872],[449,0.8782],[453,0.8836],[457,0.8812],[461,0.8808],[465,0.8834],[469,0.8864],[473,0.876],[477,0.8884],[481,0.8876],[485,0.8866],[489,0.8896],[493,0.8864],[497,0.8874],[501,0.8884],[505,0.8878],[509,0.887],[513,0.8876],[517,0.889],[521,0.8896],[525,0.8956],[529,0.8898],[533,0.8944],[537,0.8942],[541,0.8928],[545,0.894],[549,0.8948],[553,0.893],[557,0.8938],[561,0.8944],[565,0.896],[569,0.8962],[573,0.8958],[577,0.8974],[581,0.8934],[585,0.8942],[589,0.8952],[593,0.8952],[597,0.894],[600,0.8942]],"fixed600":[[1,0.5652],[5,0.754],[9,0.7866],[13,0.7924],[17,0.8074],[21,0.7932],[25,0.8058],[29,0.832],[33,0.801],[37,0.8256],[41,0.8038],[45,0.8044],[49,0.783],[53,0.8346],[57,0.8036],[61,0.8298],[65,0.8012],[69,0.8216],[73,0.8348],[77,0.8362],[81,0.8142],[85,0.8462],[89,0.851],[93,0.8116],[97,0.806],[101,0.8242],[105,0.8232],[109,0.8394],[113,0.803],[117,0.8372],[121,0.8104],[125,0.8448],[129,0.8392],[133,0.8438],[137,0.8244],[141,0.8418],[145,0.8274],[149,0.7816],[153,0.8556],[157,0.8194],[161,0.8536],[165,0.824],[169,0.8248],[173,0.8586],[177,0.8028],[181,0.8232],[185,0.8072],[189,0.8418],[193,0.8326],[197,0.8172],[201,0.8574],[205,0.8496],[209,0.8224],[213,0.8508],[217,0.8422],[221,0.8538],[225,0.8254],[229,0.8422],[233,0.843],[237,0.8292],[241,0.8574],[245,0.8248],[249,0.839],[253,0.8204],[257,0.86],[261,0.8572],[265,0.8342],[269,0.8594],[273,0.8662],[277,0.8572],[281,0.8536],[285,0.8476],[289,0.8486],[293,0.861],[297,0.8542],[301,0.8442],[305,0.8604],[309,0.8552],[313,0.854],[317,0.856],[321,0.8648],[325,0.8514],[329,0.8574],[333,0.8688],[337,0.8646],[341,0.8298],[345,0.868],[349,0.8566],[353,0.8388],[357,0.8768],[361,0.8776],[365,0.8658],[369,0.8648],[373,0.8712],[377,0.8626],[381,0.8736],[385,0.8674],[389,0.8746],[393,0.8626],[397,0.8818],[401,0.8838],[405,0.8758],[409,0.8798],[413,0.8776],[417,0.8792],[421,0.8806],[425,0.8774],[429,0.8892],[433,0.8894],[437,0.8798],[441,0.8774],[445,0.8864],[449,0.8884],[453,0.8802],[457,0.8906],[461,0.8826],[465,0.8802],[469,0.8892],[473,0.891],[477,0.891],[481,0.8916],[485,0.8858],[489,0.8948],[493,0.892],[497,0.891],[501,0.8852],[505,0.891],[509,0.8916],[513,0.8944],[517,0.892],[521,0.8948],[525,0.8978],[529,0.8942],[533,0.8986],[537,0.8988],[541,0.9016],[545,0.896],[549,0.899],[553,0.9002],[557,0.8994],[561,0.9028],[565,0.9038],[569,0.9008],[573,0.9022],[577,0.9034],[581,0.902],[585,0.9028],[589,0.9016],[593,0.9028],[597,0.9028],[600,0.9006]],"adaptive600":[[1,0.6212],[5,0.7668],[9,0.796],[13,0.824],[17,0.794],[21,0.7996],[25,0.822],[29,0.8398],[33,0.8244],[37,0.8094],[41,0.8156],[45,0.812],[49,0.8208],[53,0.8052],[57,0.834],[61,0.8238],[65,0.819],[69,0.8246],[73,0.824],[77,0.814],[81,0.8344],[85,0.8274],[89,0.8418],[93,0.7958],[97,0.7734],[101,0.8286],[105,0.8368],[109,0.8386],[113,0.8016],[117,0.8302],[121,0.8108],[125,0.8316],[129,0.838],[133,0.8294],[137,0.8266],[141,0.8302],[145,0.8366],[149,0.832],[153,0.844],[157,0.8326],[161,0.8234],[165,0.8256],[169,0.8352],[173,0.8252],[177,0.8244],[181,0.8564],[185,0.832],[189,0.837],[193,0.8352],[197,0.8176],[201,0.8554],[205,0.848],[209,0.8396],[213,0.8406],[217,0.842],[221,0.8342],[225,0.8198],[229,0.8326],[233,0.8122],[237,0.8562],[241,0.8628],[245,0.839],[249,0.8534],[253,0.8272],[257,0.855],[261,0.8364],[265,0.8626],[269,0.8484],[273,0.8564],[277,0.8544],[281,0.8608],[285,0.8398],[289,0.862],[293,0.8618],[297,0.8692],[301,0.871],[305,0.857],[309,0.868],[313,0.8658],[317,0.8664],[321,0.8616],[325,0.8586],[329,0.8564],[333,0.8514],[337,0.8696],[341,0.8474],[345,0.855],[349,0.812],[353,0.8416],[357,0.852],[361,0.8594],[365,0.862],[369,0.8574],[373,0.8622],[377,0.8514],[381,0.8724],[385,0.8562],[389,0.8738],[393,0.8614],[397,0.8788],[401,0.8714],[405,0.8672],[409,0.8512],[413,0.8386],[417,0.8712],[421,0.881],[425,0.8742],[429,0.8722],[433,0.8756],[437,0.88],[441,0.876],[445,0.8722],[449,0.8732],[453,0.8866],[457,0.8828],[461,0.8752],[465,0.8758],[469,0.8868],[473,0.8828],[477,0.8724],[481,0.883],[485,0.8874],[489,0.8862],[493,0.877],[497,0.8916],[501,0.8892],[505,0.8838],[509,0.8874],[513,0.893],[517,0.892],[521,0.8912],[525,0.8936],[529,0.8934],[533,0.89],[537,0.8966],[541,0.8986],[545,0.895],[549,0.8988],[553,0.899],[557,0.899],[561,0.8976],[565,0.8986],[569,0.899],[573,0.8972],[577,0.8982],[581,0.8998],[585,0.9],[589,0.8992],[593,0.8992],[597,0.8986],[600,0.8998]]},"trail3":{"val_raw":[[1,0.5516],[2,0.622],[3,0.67],[4,0.6978],[5,0.6952],[6,0.7536],[7,0.765],[8,0.7802],[9,0.791],[10,0.7452],[11,0.7772],[12,0.808],[13,0.7464],[14,0.7606],[15,0.7442],[16,0.7882],[17,0.7764],[18,0.7608],[19,0.786],[20,0.8028],[21,0.7912],[22,0.7702],[23,0.7874],[24,0.7782],[25,0.7518],[26,0.7708],[27,0.7908],[28,0.8028],[29,0.8024],[30,0.7574],[31,0.7846],[32,0.79],[33,0.7836],[34,0.7792],[35,0.7768],[36,0.7592],[37,0.7594],[38,0.791],[39,0.7692],[40,0.7488],[41,0.748],[42,0.7606],[43,0.8094],[44,0.792],[45,0.7698],[46,0.7816],[47,0.8086],[48,0.7914],[49,0.7564],[50,0.7862],[51,0.7898],[52,0.774],[53,0.7696],[54,0.796],[55,0.7688],[56,0.7338],[57,0.7578],[58,0.777],[59,0.7724],[60,0.6998],[61,0.816],[62,0.7772],[63,0.7734],[64,0.8144],[65,0.7996],[66,0.761],[67,0.7666],[68,0.7208],[69,0.749],[70,0.742],[71,0.7824],[72,0.766],[73,0.779],[74,0.7032],[75,0.749],[76,0.7652],[77,0.736],[78,0.7588],[79,0.7852],[80,0.7446],[81,0.7184],[82,0.7828],[83,0.7456],[84,0.7548],[85,0.7766],[86,0.7736],[87,0.7484],[88,0.7476],[89,0.796],[90,0.7934],[91,0.7738],[92,0.7438],[93,0.7966],[94,0.777],[95,0.7646],[96,0.7888],[97,0.7778],[98,0.7724],[99,0.6944],[100,0.8018],[101,0.791],[102,0.7636],[103,0.779],[104,0.745],[105,0.7896],[106,0.7956],[107,0.7516],[108,0.7888],[109,0.778],[110,0.7126],[111,0.7514],[112,0.7772],[113,0.7038],[114,0.787],[115,0.7758],[116,0.733],[117,0.7422],[118,0.7914],[119,0.7644],[120,0.793],[121,0.7832],[122,0.776],[123,0.7726],[124,0.7494],[125,0.773],[126,0.7674],[127,0.8024],[128,0.774],[129,0.76],[130,0.765],[131,0.785],[132,0.771],[133,0.7968],[134,0.7912],[135,0.8124],[136,0.769],[137,0.7974],[138,0.7684],[139,0.7722],[140,0.785]],"val_ema":[[1,0.0948],[2,0.1484],[3,0.1048],[4,0.3344],[5,0.3272],[6,0.1842],[7,0.1562],[8,0.1604],[9,0.1084],[10,0.1038],[11,0.1032],[12,0.1024],[13,0.1822],[14,0.2048],[15,0.2268],[16,0.2758],[17,0.4742],[18,0.3934],[19,0.3972],[20,0.3914],[21,0.4786],[22,0.634],[23,0.4806],[24,0.482],[25,0.5074],[26,0.5536],[27,0.4762],[28,0.6156],[29,0.6768],[30,0.4214],[31,0.4724],[32,0.664],[33,0.6324],[34,0.4248],[35,0.4432],[36,0.3964],[37,0.6864],[38,0.3162],[39,0.6038],[40,0.7032],[41,0.664],[42,0.4778],[43,0.2596],[44,0.2292],[45,0.472],[46,0.733],[47,0.623],[48,0.477],[49,0.6716],[50,0.647],[51,0.4198],[52,0.3584],[53,0.4236],[54,0.7228],[55,0.5564],[56,0.7172],[57,0.7178],[58,0.4412],[59,0.6466],[60,0.571],[61,0.7674],[62,0.6566],[63,0.5004],[64,0.6572],[65,0.6704],[66,0.6766],[67,0.6142],[68,0.7176],[69,0.6568],[70,0.5262],[71,0.5296],[72,0.4024],[73,0.6514],[74,0.4918],[75,0.4262],[76,0.6322],[77,0.4688],[78,0.7132],[79,0.5546],[80,0.4464],[81,0.7172],[82,0.4712],[83,0.4812],[84,0.6608],[85,0.5138],[86,0.613],[87,0.6248],[88,0.6238],[89,0.7776],[90,0.271],[91,0.6686],[92,0.6908],[93,0.7156],[94,0.462],[95,0.2198],[96,0.6962],[97,0.5556],[98,0.4938],[99,0.6264],[100,0.6586],[101,0.3566],[102,0.4586],[103,0.5726],[104,0.6862],[105,0.6958],[106,0.6802],[107,0.6794],[108,0.7742],[109,0.6928],[110,0.716],[111,0.2726],[112,0.6862],[113,0.4818],[114,0.2116],[115,0.3742],[116,0.5432],[117,0.7232],[118,0.6698],[119,0.672],[120,0.642],[121,0.3644],[122,0.557],[123,0.5006],[124,0.6652],[125,0.358],[126,0.6122],[127,0.6678],[128,0.6496],[129,0.6816],[130,0.7486],[131,0.665],[132,0.6288],[133,0.6512],[134,0.8034],[135,0.7328],[136,0.6792],[137,0.6982],[138,0.6332],[139,0.672],[140,0.7124]],"ce":[[1,1.720428370836046],[2,1.407032270918952],[3,1.2646966483222113],[4,1.1693032852596708],[5,1.1041255758285522],[6,1.0528563268025717],[7,1.0208226172977024],[8,0.9937852169884576],[9,0.9832511298709445],[10,0.9710517355177137],[11,0.9634775421566434],[12,0.9566002447764079],[13,0.9561316032515632],[14,0.9535197356647915],[15,0.9540762451171875],[16,0.9533275131437513],[17,0.9471324957529704],[18,0.9453493854522705],[19,0.9403862292607625],[20,0.9409556415769789],[21,0.9360215499030219],[22,0.9391244568506877],[23,0.9374897658454048],[24,0.9408777886284723],[25,0.9370825845718384],[26,0.9370085384262933],[27,0.9390672116173638],[28,0.933722543949551],[29,0.935045174853007],[30,0.9329546507517497],[31,0.9332895337528653],[32,0.9351026145511203],[33,0.9310520610809326],[34,0.9308736421055264],[35,0.93029263543023],[36,0.931044071091546],[37,0.9296559259202746],[38,0.9306684373643663],[39,0.9278038583967421],[40,0.9249785238477919],[41,0.9283821092393664],[42,0.9306905819786919],[43,0.9323922213872273],[44,0.9313010132577684],[45,0.9294940635045369],[46,0.9281754031075372],[47,0.9324101954142252],[48,0.9309981322606404],[49,0.9352007548862034],[50,0.933325623872545],[51,0.931288237423367],[52,0.9309276224560208],[53,0.9334718708462185],[54,0.9251938219282362],[55,0.9308594585206773],[56,0.933432847044203],[57,0.9290088238186306],[58,0.9305238352033827],[59,0.9263573386934069],[60,0.9279093475553725],[61,0.9262306504673428],[62,0.9270786425590515],[63,0.929969037077162],[64,0.9281935539881389],[65,0.9267020971934],[66,0.9245609486685858],[67,0.9286651091045803],[68,0.9259388201289707],[69,0.9246003952874078],[70,0.9267471575631036],[71,0.9287251573668586],[72,0.9268748043908013],[73,0.9233581587685479],[74,0.9249082131491767],[75,0.9326431821399265],[76,0.9285050904697842],[77,0.9273683082792494],[78,0.9253007543351915],[79,0.9258245107120938],[80,0.9264720757696364],[81,0.9239788837644789],[82,0.9255472815195719],[83,0.9273254474639893],[84,0.9320858418146769],[85,0.9286285021252102],[86,0.9219984909905328],[87,0.9247421190473768],[88,0.9262738443162706],[89,0.9309038674778408],[90,0.925883388434516],[91,0.9263637958738539],[92,0.9265308027055529],[93,0.9310636846118503],[94,0.9237594262017144],[95,0.9274339232762655],[96,0.9291720824135674],[97,0.9344309762530857],[98,0.930221231842041],[99,0.9270730262650384],[100,0.9299338535944621],[101,0.9319268049240113],[102,0.9311488312827216],[103,0.9294423028098212],[104,0.9300132349014282],[105,0.9309742574373882],[106,0.9271060572094387],[107,0.930219906255934],[108,0.9276853864881728],[109,0.9285431045320299],[110,0.9302410235934787],[111,0.9295318596733941],[112,0.9296372750388251],[113,0.932698556889428],[114,0.9272716204537286],[115,0.9266018520355225],[116,0.9259987007564968],[117,0.9271435373730129],[118,0.9291100121710035],[119,0.9281966534084743],[120,0.93073721086714],[121,0.9276008854548137],[122,0.9328052469995287],[123,0.9283255034234789],[124,0.9330663315561083],[125,0.9327658031675551],[126,0.9324938017103407],[127,0.928464466020796],[128,0.9318286099116008],[129,0.9325664379331801],[130,0.9282891624874539],[131,0.9282882406022813],[132,0.929304136827257],[133,0.9293439097086589],[134,0.9331841433842977],[135,0.9283317824257745],[136,0.9300846493826972],[137,0.927969981956482],[138,0.9260142985873752],[139,0.9264967631869846],[140,0.9245931257883707]],"kl":[[1,0.011108435943722725],[2,0.010308628063731723],[3,0.009599514708254072],[4,0.008910268811219268],[5,0.008320647652033303],[6,0.007751291631576088],[7,0.007334967644761006],[8,0.007149170628190041],[9,0.006958677566713757],[10,0.006852020388013786],[11,0.006757495472331842],[12,0.006636565118779739],[13,0.00671209609657526],[14,0.006641011458966467],[15,0.0066055414359602665],[16,0.0065843991069330105],[17,0.006473362549063232],[18,0.00636884283506208],[19,0.0063520161487162115],[20,0.006284661759601699],[21,0.006253959775633282],[22,0.006229337784399589],[23,0.00626420476809144],[24,0.006224307567791807],[25,0.006182384460419416],[26,0.006156539802998304],[27,0.00619323412552476],[28,0.006116277856296963],[29,0.0060987831252316636],[30,0.006041355542673005],[31,0.006032222312274907],[32,0.0060413407402733965],[33,0.005953335862441195],[34,0.00598481303875645],[35,0.0060218765683472154],[36,0.00597812659252021],[37,0.005952630806052022],[38,0.0059437613603141575],[39,0.005908638277981017],[40,0.005873805182261599],[41,0.005860974594536755],[42,0.005872638866636489],[43,0.005903309692525201],[44,0.005840677804168728],[45,0.0058757798119551605],[46,0.00582523103190793],[47,0.005851409964925713],[48,0.0058476923825840155],[49,0.00589477872442868],[50,0.00589502315065927],[51,0.00580829649741451],[52,0.005845002835906214],[53,0.005815952661385139],[54,0.005740745165778531],[55,0.005780831242932214],[56,0.005777104844815201],[57,0.005787839451018307],[58,0.005793786614471012],[59,0.005732902278006077],[60,0.005714736870924632],[61,0.005736052363697026],[62,0.005717449911601014],[63,0.005739614415582683],[64,0.005713921957628595],[65,0.005722847393403451],[66,0.005667923605442047],[67,0.005673917658213112],[68,0.0056797385983169075],[69,0.005633815033651061],[70,0.005672084845188591],[71,0.005646165139476458],[72,0.005616644325852394],[73,0.005558692369278934],[74,0.00562903002401193],[75,0.005642271325571669],[76,0.005632539243251085],[77,0.005640833565592766],[78,0.005581324643972848],[79,0.005570727805544933],[80,0.005571793461922142],[81,0.005571404058320655],[82,0.005522600114097198],[83,0.005584434021429883],[84,0.005639746659083499],[85,0.0056296234673923915],[86,0.005550661356416013],[87,0.005578656879895263],[88,0.005545797497696347],[89,0.005583281855947441],[90,0.0055623090600801835],[91,0.005533748340606689],[92,0.005564401786029339],[93,0.005559778544058402],[94,0.005512644521229797],[95,0.005544345903562175],[96,0.005567877094613182],[97,0.005549535472028785],[98,0.005541540856162707],[99,0.005519859174638987],[100,0.005498573230206966],[101,0.005556825132999156],[102,0.0055081424137784375],[103,0.005517844890140825],[104,0.005519879964904653],[105,0.005513873968190617],[106,0.005517491652319829],[107,0.005514331079605553],[108,0.005486641852226522],[109,0.005485149913529555],[110,0.005479135499066777],[111,0.005472181710766422],[112,0.005483854202843375],[113,0.005526967463642359],[114,0.005465285677297248],[115,0.00543549349721935],[116,0.005419514526675145],[117,0.005434156595584419],[118,0.005477483443667492],[119,0.005472413794613547],[120,0.005472345475273],[121,0.005446450747218397],[122,0.005493946188357141],[123,0.005496444815480047],[124,0.005548113156027264],[125,0.0054951833195156525],[126,0.005475784688111809],[127,0.005477610887504286],[128,0.005483635034908851],[129,0.005456556157602204],[130,0.005452734396027194],[131,0.005433116256280078],[132,0.005425577500462532],[133,0.005484034912950463],[134,0.005462923716753721],[135,0.005438859574165609],[136,0.005445671852843629],[137,0.005405470074878798],[138,0.005401036391407252],[139,0.005386018482181761],[140,0.005402506928642591]],"train_loss":[[1,1.3785644054200914],[2,1.1276875631544325],[3,1.013677241367764],[4,0.9372246941778395],[5,0.8849646040916442],[6,0.8438353301048279],[7,0.8181250968297322],[8,0.7964580192989773],[9,0.7879926514413622],[10,0.778211805068122],[11,0.7721335430781047],[12,0.7666075204531352],[13,0.7662477128982544],[14,0.7641440024163988],[15,0.7645821123758951],[16,0.7639789018207126],[17,0.7590006800439623],[18,0.7575532905260722],[19,0.7535793977313572],[20,0.7540214581277636],[21,0.7500680436982049],[22,0.7525454458236694],[23,0.7512446674452887],[24,0.7539471059799194],[25,0.7509025573094685],[26,0.7508381508085463],[27,0.7524924269676209],[28,0.7482013036727905],[29,0.7492559085845947],[30,0.7475720042970445],[31,0.747838085354699],[32,0.7492903720008003],[33,0.7460323280864292],[34,0.745895886739095],[35,0.7454384947458903],[36,0.7460308954662747],[37,0.7449152771631876],[38,0.7457235125753615],[39,0.743424826727973],[40,0.7411575902091132],[41,0.7438778959592184],[42,0.7457270059055752],[43,0.7470944498380026],[44,0.7462089578204685],[45,0.7447704195340474],[46,0.7437053783310784],[47,0.747098450533549],[48,0.745968057346344],[49,0.7493395713806152],[50,0.7478395144250658],[51,0.7461922611130608],[52,0.7459111096594069],[53,0.7479406998952229],[54,0.7413032188839382],[55,0.7458437450091044],[56,0.7479017097791036],[57,0.7443646385298834],[58,0.7455778358777364],[59,0.7422324615266588],[60,0.7434704363611009],[61,0.7421317423184712],[62,0.7428064160876804],[63,0.7451231647173564],[64,0.7436976385010613],[65,0.7425062591552735],[66,0.7407823572688632],[67,0.7440668823560079],[68,0.7418870150460137],[69,0.740807090388404],[70,0.7425321562449138],[71,0.7441093713654412],[72,0.7426231836318969],[73,0.7397982776641846],[74,0.7410523895051744],[75,0.7472430115911696],[76,0.7439305930455525],[77,0.7430228256861369],[78,0.7413568800608317],[79,0.7417737634234958],[80,0.742292031150394],[81,0.7402974004957411],[82,0.7415423544459873],[83,0.7429772554397583],[84,0.7467966370052761],[85,0.7440287362946404],[86,0.7387089392873976],[87,0.7409094368404813],[88,0.7421282464239333],[89,0.7458397633552551],[90,0.7418191836145189],[91,0.7421978008376228],[92,0.7423375363032023],[93,0.7459629161940681],[94,0.7401100809309218],[95,0.7430560220294529],[96,0.7444512515068055],[97,0.7486546975241767],[98,0.7452853040483263],[99,0.7427624051411946],[100,0.7450468109872606],[101,0.7466528202162849],[102,0.746020705487993],[103,0.7446574248949687],[104,0.745114576096005],[105,0.7458821903546651],[106,0.7427883555518257],[107,0.7452788047684563],[108,0.7432456496662564],[109,0.7439315216594272],[110,0.7452886576228671],[111,0.7447199370172288],[112,0.744806601937612],[113,0.7472642499711778],[114,0.7429103676689995],[115,0.7423685922728644],[116,0.7418828747007582],[117,0.7428016745673286],[118,0.7443835180706448],[119,0.7436518202145894],[120,0.7456842482672797],[121,0.7431700101746453],[122,0.7473430004225837],[123,0.7437597056494819],[124,0.7475626986291674],[125,0.7473116917610169],[126,0.7470902083714803],[127,0.7438671065966288],[128,0.7465596268759833],[129,0.7471444729381137],[130,0.7437218879063924],[131,0.7437172270139059],[132,0.7445284353150262],[133,0.7445719467586941],[134,0.7476399105707804],[135,0.743753210205502],[136,0.7451568672604031],[137,0.7434570921897888],[138,0.7418916582213507],[139,0.7422746250894334],[140,0.7407550155533684]]}},"pareto":{"nsga2":[{"method":"nsga2","val":0.8378,"lat":1.2798699999621022,"params":226258,"size":918262,"flops":27873024,"config":{"depth":4,"channels":[24,48,96,192],"kernel":3,"op":"regular","se":false}},{"method":"nsga2","val":0.8142,"lat":0.8108609999908367,"params":101306,"size":417462,"flops":12683776,"config":{"depth":4,"channels":[16,32,64,128],"kernel":3,"op":"regular","se":false}},{"method":"nsga2","val":0.7832,"lat":1.725202000045556,"params":51306,"size":228974,"flops":7865344,"config":{"depth":4,"channels":[32,64,128,256],"kernel":3,"op":"dw","se":false}},{"method":"nsga2","val":0.7656,"lat":1.0828739998487436,"params":59026,"size":245768,"flops":22562688,"config":{"depth":3,"channels":[24,48,96],"kernel":3,"op":"regular","se":false}},{"method":"nsga2","val":0.7648,"lat":1.6341350000175225,"params":34450,"size":159662,"flops":8405760,"config":{"depth":4,"channels":[24,48,96,192],"kernel":5,"op":"dw","se":false}},{"method":"nsga2","val":0.7564,"lat":1.475617000096463,"params":30226,"size":142766,"flops":4915968,"config":{"depth":4,"channels":[24,48,96,192],"kernel":3,"op":"dw","se":false}},{"method":"nsga2","val":0.7294,"lat":1.7596889999822452,"params":28646,"size":140542,"flops":4970240,"config":{"depth":4,"channels":[16,32,64,128],"kernel":5,"op":"dw","se":true}},{"method":"nsga2","val":0.7282,"lat":2.0442750000029264,"params":25830,"size":129278,"flops":2643712,"config":{"depth":4,"channels":[16,32,64,128],"kernel":3,"op":"dw","se":true}},{"method":"nsga2","val":0.7222,"lat":1.3422560000435624,"params":17466,"size":90478,"flops":4948480,"config":{"depth":4,"channels":[16,32,64,128],"kernel":5,"op":"dw","se":false}},{"method":"nsga2","val":0.7122,"lat":1.1847470000247995,"params":14650,"size":79214,"flops":2621952,"config":{"depth":4,"channels":[16,32,64,128],"kernel":3,"op":"dw","se":false}},{"method":"nsga2","val":0.688,"lat":1.1432090000198514,"params":9394,"size":53394,"flops":4296576,"config":{"depth":3,"channels":[24,48,96],"kernel":3,"op":"dw","se":false}},{"method":"nsga2","val":0.6754,"lat":1.1494889999994484,"params":6650,"size":41938,"flops":4633856,"config":{"depth":3,"channels":[16,32,64],"kernel":5,"op":"dw","se":false}},{"method":"nsga2","val":0.6722,"lat":0.9186299998873437,"params":29418,"size":125018,"flops":30082304,"config":{"depth":2,"channels":[32,64],"kernel":3,"op":"regular","se":false}},{"method":"nsga2","val":0.6554,"lat":1.1363860000415116,"params":4858,"size":34770,"flops":2340096,"config":{"depth":3,"channels":[16,32,64],"kernel":3,"op":"dw","se":false}},{"method":"nsga2","val":0.635,"lat":0.9039720000600937,"params":16882,"size":74714,"flops":17253312,"config":{"depth":2,"channels":[24,48],"kernel":3,"op":"regular","se":false}},{"method":"nsga2","val":0.6064,"lat":1.2477780001063365,"params":5116,"size":33886,"flops":3653376,"config":{"depth":2,"channels":[24,48],"kernel":3,"op":"dw","se":true}},{"method":"nsga2","val":0.6048,"lat":0.8971000002020446,"params":3586,"size":25334,"flops":3650496,"config":{"depth":2,"channels":[24,48],"kernel":3,"op":"dw","se":false}},{"method":"nsga2","val":0.5324,"lat":0.8391730000028019,"params":4810,"size":26650,"flops":8258496,"config":{"depth":1,"channels":[48],"kernel":3,"op":"dw","se":false}},{"method":"nsga2","val":0.5208,"lat":0.7279210000206149,"params":3370,"size":20314,"flops":6095328,"config":{"depth":1,"channels":[24],"kernel":5,"op":"dw","se":false}},{"method":"nsga2","val":0.5154,"lat":0.7196710000698658,"params":3370,"size":20314,"flops":6095328,"config":{"depth":1,"channels":[24],"kernel":5,"op":"dw","se":false}},{"method":"nsga2","val":0.5012,"lat":0.6768370000145296,"params":6178,"size":29740,"flops":11944416,"config":{"depth":1,"channels":[24],"kernel":3,"op":"regular","se":false}},{"method":"nsga2","val":0.4952,"lat":0.8016060000954894,"params":2152,"size":16590,"flops":2950176,"config":{"depth":1,"channels":[24],"kernel":3,"op":"dw","se":true}},{"method":"nsga2","val":0.4924,"lat":0.774856000134605,"params":2152,"size":16590,"flops":2950176,"config":{"depth":1,"channels":[24],"kernel":3,"op":"dw","se":true}},{"method":"nsga2","val":0.49,"lat":0.5643140000017866,"params":1834,"size":14170,"flops":2949600,"config":{"depth":1,"channels":[24],"kernel":3,"op":"dw","se":false}}],"random":[{"method":"random","val":0.838,"lat":1.3741010000103415,"params":251188,"size":1022982,"flops":27921984,"config":{"depth":4,"channels":[24,48,96,192],"kernel":3,"op":"regular","se":true}},{"method":"random","val":0.8376,"lat":1.0573560000466387,"params":226258,"size":918262,"flops":27873024,"config":{"depth":4,"channels":[24,48,96,192],"kernel":3,"op":"regular","se":false}},{"method":"random","val":0.8028,"lat":1.3518119999389455,"params":56938,"size":251502,"flops":12518400,"config":{"depth":4,"channels":[32,64,128,256],"kernel":5,"op":"dw","se":false}},{"method":"random","val":0.7812,"lat":1.4706130000377016,"params":36826,"size":165714,"flops":20193024,"config":{"depth":3,"channels":[48,96,192],"kernel":5,"op":"dw","se":false}},{"method":"random","val":0.7682,"lat":1.442131999965568,"params":55156,"size":247550,"flops":4964928,"config":{"depth":4,"channels":[24,48,96,192],"kernel":3,"op":"dw","se":true}},{"method":"random","val":0.768,"lat":1.3283000000683387,"params":27170,"size":126034,"flops":15516800,"config":{"depth":3,"channels":[40,80,160],"kernel":5,"op":"dw","se":false}},{"method":"random","val":0.7648,"lat":1.2004489999526413,"params":34450,"size":159662,"flops":8405760,"config":{"depth":4,"channels":[24,48,96,192],"kernel":5,"op":"dw","se":false}},{"method":"random","val":0.732,"lat":1.0818960000165134,"params":15338,"size":78226,"flops":6777344,"config":{"depth":3,"channels":[32,64,128],"kernel":3,"op":"dw","se":false}},{"method":"random","val":0.7194,"lat":0.8510130001013749,"params":29510,"size":131108,"flops":10328576,"config":{"depth":3,"channels":[16,32,64],"kernel":3,"op":"regular","se":true}},{"method":"random","val":0.7038,"lat":0.981604999992669,"params":12082,"size":64146,"flops":7737216,"config":{"depth":3,"channels":[24,48,96],"kernel":5,"op":"dw","se":false}},{"method":"random","val":0.6918,"lat":0.90734300002282,"params":9394,"size":53394,"flops":4296576,"config":{"depth":3,"channels":[24,48,96],"kernel":3,"op":"dw","se":false}},{"method":"random","val":0.6658,"lat":0.8794929999567103,"params":29418,"size":125018,"flops":30082304,"config":{"depth":2,"channels":[32,64],"kernel":3,"op":"regular","se":false}},{"method":"random","val":0.6368,"lat":1.0010149999288842,"params":8226,"size":47070,"flops":5658880,"config":{"depth":2,"channels":[32,64],"kernel":3,"op":"dw","se":true}},{"method":"random","val":0.601,"lat":0.8273829998870497,"params":3990,"size":29342,"flops":4269952,"config":{"depth":2,"channels":[16,32],"kernel":5,"op":"dw","se":true}},{"method":"random","val":0.598,"lat":0.6622900000365917,"params":3290,"size":23990,"flops":4268672,"config":{"depth":2,"channels":[16,32],"kernel":5,"op":"dw","se":false}},{"method":"random","val":0.5334,"lat":0.6303699999534729,"params":3690,"size":21978,"flops":6226720,"config":{"depth":1,"channels":[40],"kernel":3,"op":"dw","se":false}},{"method":"random","val":0.5188,"lat":0.535528999989765,"params":3370,"size":20314,"flops":6095328,"config":{"depth":1,"channels":[24],"kernel":5,"op":"dw","se":false}},{"method":"random","val":0.4962,"lat":0.4834769999888522,"params":6178,"size":29740,"flops":11944416,"config":{"depth":1,"channels":[24],"kernel":3,"op":"regular","se":false}}]}};
+
+const C = {
+  teal: "#0f766e",
+  teal2: "#14b8a6",
+  orange: "#c2410c",
+  amber: "#b45309",
+  red: "#b42318",
+  gray: "#64748b",
+  blue: "#1d4ed8",
+  violet: "#6d28d9",
+  navy: "#0a2748"
+};
+const pct = v => (v * 100).toFixed(2) + "%";
+const pct1 = v => (v * 100).toFixed(1) + "%";
+const num = v => new Intl.NumberFormat("en-US").format(v);
+
+function niceTicks(min, max, count) {
+  const span = max - min;
+  if (!isFinite(span) || span <= 0) return [min];
+  const raw = span / Math.max(1, count);
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+  const start = Math.ceil(min / step) * step;
+  const ticks = [];
+  for (let v = start; v <= max + step * 0.001; v += step) ticks.push(+v.toFixed(10));
+  return ticks;
+}
+
+function esc(s) {
+  return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function renderLine(id, series, opts = {}) {
+  const host = document.getElementById(id);
+  if (!host) return;
+  const W = opts.width || 960;
+  const H = opts.height || 360;
+  const m = { l: opts.marginLeft ?? 62, r: opts.marginRight ?? 24, t: 18, b: opts.marginBottom ?? 46 };
+  const iw = W - m.l - m.r;
+  const ih = H - m.t - m.b;
+  const all = series.flatMap(s => s.points);
+  let xmin = opts.xDomain ? opts.xDomain[0] : Math.min(...all.map(p => p[0]));
+  let xmax = opts.xDomain ? opts.xDomain[1] : Math.max(...all.map(p => p[0]));
+  let ymin = opts.yDomain ? opts.yDomain[0] : Math.min(...all.map(p => p[1]));
+  let ymax = opts.yDomain ? opts.yDomain[1] : Math.max(...all.map(p => p[1]));
+  if (!opts.yDomain) {
+    const pad = (ymax - ymin) * 0.08 || 0.01;
+    ymin = Math.max(0, ymin - pad);
+    ymax = Math.min(1.05, ymax + pad);
+  }
+  const x = v => m.l + ((v - xmin) / (xmax - xmin || 1)) * iw;
+  const y = v => m.t + (1 - (v - ymin) / (ymax - ymin || 1)) * ih;
+  const yTicks = opts.yTicks || niceTicks(ymin, ymax, 6);
+  const xTicks = opts.xTicks || niceTicks(xmin, xmax, 6);
+  const yFmt = opts.yFormat || pct;
+  const xFmt = opts.xFormat || (v => String(Math.round(v)));
+  const grid = [];
+  yTicks.forEach(v => {
+    grid.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e7edf4" stroke-width="1"/>`);
+    grid.push(`<text x="${m.l - 10}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#6b7c90">${esc(yFmt(v))}</text>`);
+  });
+  xTicks.forEach(v => {
+    grid.push(`<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${m.t + ih}" stroke="#f0f4f9" stroke-width="1"/>`);
+    grid.push(`<text x="${x(v)}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#6b7c90">${esc(xFmt(v))}</text>`);
+  });
+  grid.push(`<line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${m.t + ih}" stroke="#cbd5e1" stroke-width="1"/>`);
+  grid.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="#cbd5e1" stroke-width="1"/>`);
+  if (opts.vLine) {
+    const vx = x(opts.vLine.value);
+    grid.push(`<line x1="${vx}" x2="${vx}" y1="${m.t}" y2="${m.t + ih}" stroke="${opts.vLine.color || "#94a3b8"}" stroke-width="1.4" stroke-dasharray="5 5"/>`);
+    grid.push(`<text x="${vx + 6}" y="${m.t + 14}" font-size="10" fill="${opts.vLine.color || "#64748b"}">${esc(opts.vLine.label || "")}</text>`);
+  }
+  if (opts.hLine) {
+    const hy = y(opts.hLine.value);
+    grid.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${hy}" y2="${hy}" stroke="${opts.hLine.color || "#94a3b8"}" stroke-width="1.4" stroke-dasharray="5 5"/>`);
+    grid.push(`<text x="${W - m.r - 4}" y="${hy - 6}" text-anchor="end" font-size="10" fill="${opts.hLine.color || "#64748b"}">${esc(opts.hLine.label || "")}</text>`);
+  }
+  if (opts.xLabel) {
+    grid.push(`<text x="${m.l + iw / 2}" y="${H - 1}" text-anchor="middle" font-size="11" fill="#64748b">${esc(opts.xLabel)}</text>`);
+  }
+  if (opts.yLabel) {
+    grid.push(`<text x="14" y="${m.t + ih / 2}" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-90 14 ${m.t + ih / 2})">${esc(opts.yLabel)}</text>`);
+  }
+  const paths = [];
+  const dots = [];
+  series.forEach((s, i) => {
+    const color = s.color || [C.teal, C.orange, C.gray, C.violet, C.red][i % 5];
+    const d = s.points.map((p, j) => `${j === 0 ? "M" : "L"}${x(p[0]).toFixed(2)},${y(p[1]).toFixed(2)}`).join(" ");
+    paths.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="${s.width || 2.2}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`);
+    const last = s.points[s.points.length - 1];
+    dots.push(`<circle cx="${x(last[0])}" cy="${y(last[1])}" r="3.2" fill="${color}" stroke="#fff" stroke-width="1.5"><title>${esc(s.name)} · epoch ${last[0]} · ${esc(yFmt(last[1]))}</title></circle>`);
+    s.points.forEach(p => {
+      dots.push(`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="7" fill="transparent"><title>${esc(s.name)} · epoch ${p[0]} · ${esc(yFmt(p[1]))}</title></circle>`);
+    });
+  });
+  const legend = series.map((s, i) => {
+    const color = s.color || [C.teal, C.orange, C.gray, C.violet, C.red][i % 5];
+    const last = s.points[s.points.length - 1];
+    const note = s.note ? ` · ${s.note}` : ` · ${yFmt(last[1])}`;
+    return `<span class="legend-item"><span class="swatch" style="background:${color}"></span>${esc(s.name)}${esc(note)}</span>`;
+  }).join("");
+  host.innerHTML = `<div class="chart-legend">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria || "Line chart")}">${grid.join("")}${paths.join("")}${dots.join("")}</svg>`;
+}
+
+function renderBars(id, items, opts = {}) {
+  const host = document.getElementById(id);
+  if (!host) return;
+  const W = opts.width || 960;
+  const rowH = opts.rowHeight || 34;
+  const left = opts.labelWidth || 250;
+  const right = 86;
+  const top = 12;
+  const H = top + items.length * rowH + (opts.bottom || 16);
+  const plotW = W - left - right;
+  const vals = items.map(d => d.value);
+  const min = opts.min ?? 0;
+  const max = opts.max ?? 100;
+  const x = v => left + ((v - min) / (max - min || 1)) * plotW;
+  const grid = [];
+  const ticks = opts.ticks || niceTicks(min, max, 5);
+  ticks.forEach(t => {
+    grid.push(`<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - 10}" stroke="#eef2f7" stroke-width="1"/>`);
+    grid.push(`<text x="${x(t)}" y="${H - 1}" text-anchor="middle" font-size="10" fill="#8492a6">${esc(opts.axisFormat ? opts.axisFormat(t) : t)}</text>`);
+  });
+  const bars = items.map((d, i) => {
+    const yy = top + i * rowH + 7;
+    const color = d.color || C.teal;
+    const w = Math.max(0, x(d.value) - left);
+    const display = d.display || (opts.valueFormat ? opts.valueFormat(d.value) : d.value);
+    return `<text x="${left - 10}" y="${yy + 14}" text-anchor="end" font-size="11.5" fill="#344256">${esc(d.label)}</text>
+      <rect x="${left}" y="${yy}" width="${plotW}" height="17" rx="4" fill="#f1f5f9"/>
+      <rect x="${left}" y="${yy}" width="${w}" height="17" rx="4" fill="${color}" opacity="${d.opacity || 0.92}"/>
+      <text x="${x(d.value) + 7}" y="${yy + 13}" font-size="11" font-weight="700" fill="${color}">${esc(display)}</text>`;
+  }).join("");
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.aria || "Bar chart")}">${grid.join("")}${bars}</svg>`;
+}
+
+function renderScatter(id, groups, opts = {}) {
+  const host = document.getElementById(id);
+  if (!host) return;
+  const W = opts.width || 960;
+  const H = opts.height || 350;
+  const m = { l: 62, r: 24, t: 18, b: 46 };
+  const iw = W - m.l - m.r;
+  const ih = H - m.t - m.b;
+  const all = groups.flatMap(g => g.points);
+  const xmin = opts.xDomain?.[0] ?? Math.min(...all.map(p => p.x));
+  const xmax = opts.xDomain?.[1] ?? Math.max(...all.map(p => p.x));
+  const ymin = opts.yDomain?.[0] ?? Math.min(...all.map(p => p.y));
+  const ymax = opts.yDomain?.[1] ?? Math.max(...all.map(p => p.y));
+  const x = v => m.l + ((v - xmin) / (xmax - xmin || 1)) * iw;
+  const y = v => m.t + (1 - (v - ymin) / (ymax - ymin || 1)) * ih;
+  const xTicks = niceTicks(xmin, xmax, 6);
+  const yTicks = niceTicks(ymin, ymax, 6);
+  const grid = [];
+  yTicks.forEach(v => {
+    grid.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e7edf4"/>`);
+    grid.push(`<text x="${m.l - 10}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#6b7c90">${pct(v)}</text>`);
+  });
+  xTicks.forEach(v => {
+    grid.push(`<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${m.t + ih}" stroke="#f0f4f9"/>`);
+    grid.push(`<text x="${x(v)}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#6b7c90">${v.toFixed(1)}</text>`);
+  });
+  grid.push(`<line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${m.t + ih}" stroke="#cbd5e1"/>`);
+  grid.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="#cbd5e1"/>`);
+  if (opts.vLine) {
+    const vx = x(opts.vLine.value);
+    grid.push(`<line x1="${vx}" x2="${vx}" y1="${m.t}" y2="${m.t + ih}" stroke="#94a3b8" stroke-dasharray="5 5"/>`);
+    grid.push(`<text x="${vx + 6}" y="${m.t + 13}" font-size="10" fill="#64748b">${esc(opts.vLine.label || "")}</text>`);
+  }
+  grid.push(`<text x="${m.l + iw / 2}" y="${H - 1}" text-anchor="middle" font-size="11" fill="#64748b">CPU latency proxy (ms)</text>`);
+  grid.push(`<text x="14" y="${m.t + ih / 2}" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-90 14 ${m.t + ih / 2})">Validation accuracy</text>`);
+  const points = [];
+  groups.forEach(g => {
+    g.points.forEach(p => {
+      const r = Math.max(3, Math.min(7.5, Math.sqrt(p.params / 30000)));
+      const label = `${g.name} · ${pct(p.y)} · ${p.lat.toFixed(2)} ms · ${num(p.params)} params · ${Math.round(p.size / 1024)} KB`;
+      points.push(`<circle cx="${x(p.lat)}" cy="${y(p.y)}" r="${r}" fill="${g.color}" fill-opacity=".8" stroke="#fff" stroke-width="1.2"><title>${esc(label)}</title></circle>`);
+    });
+  });
+  const legend = groups.map(g => `<span class="legend-item"><span class="swatch" style="background:${g.color}"></span>${esc(g.name)} · ${g.points.length} pts</span>`).join("");
+  host.innerHTML = `<div class="chart-legend">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pareto scatter">${grid.join("")}${points.join("")}</svg>`;
+}
+
+/* ---------------- charts ---------------- */
+
+renderBars("chart-search", [
+  { label: "Random · aggressive adaptive", value: 83.94, color: C.gray },
+  { label: "NSGA-II · aggressive adaptive", value: 78.46, color: C.orange },
+  { label: "Random · clean CE", value: 83.80, color: C.gray },
+  { label: "NSGA-II · clean CE", value: 83.78, color: C.teal }
+], {
+  min: 75, max: 86, ticks: [75, 78, 81, 84, 86],
+  axisFormat: v => v + "%", valueFormat: v => v.toFixed(2) + "%",
+  labelWidth: 270, rowHeight: 38, aria: "Search best validation accuracy"
+});
+
+renderLine("chart-t1-200", [
+  { name: "CE", points: DATA.curves.trail1.ce200, color: C.gray },
+  { name: "Fixed KD", points: DATA.curves.trail1.kd200, color: C.teal, note: "best 90.44%" }
+], {
+  yDomain: [0.45, 0.92], yFormat: pct, xLabel: "Epoch", yLabel: "Validation accuracy",
+  aria: "Trail 1 200 epoch validation curves"
+});
+
+renderLine("chart-t1-kd50", [
+  { name: "CE", points: DATA.curves.trail1.ce50, color: C.gray },
+  { name: "Fixed KD", points: DATA.curves.trail1.fixed50, color: C.teal },
+  { name: "Adaptive KD", points: DATA.curves.trail1.adaptive50, color: C.orange },
+  { name: "Reversed KD", points: DATA.curves.trail1.reversed50, color: C.violet }
+], {
+  yDomain: [0.44, 0.86], yTicks: [0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85], yFormat: pct, xLabel: "Epoch", yLabel: "Validation accuracy",
+  aria: "Trail 1 104K KD ablation curves"
+});
+
+renderScatter("chart-pareto", [
+  { name: "NSGA-II", color: C.teal, points: DATA.pareto.nsga2 },
+  { name: "Random", color: C.orange, points: DATA.pareto.random }
+], {
+  xDomain: [0.4, 2.3], yDomain: [0.45, 0.86],
+  vLine: { value: 1.149, label: "common cap 1.149 ms" }
+});
+
+renderLine("chart-t2-600", [
+  { name: "CE", points: DATA.curves.trail2.ce600, color: C.gray },
+  { name: "Fixed KD", points: DATA.curves.trail2.fixed600, color: C.teal },
+  { name: "Adaptive v2", points: DATA.curves.trail2.adaptive600, color: C.orange }
+], {
+  yDomain: [0.45, 0.92], yFormat: pct, xLabel: "Epoch", yLabel: "Validation accuracy",
+  aria: "Trail 2 600 epoch validation curves"
+});
+
+renderBars("chart-t2-seeds", [
+  { label: "CE · seed 1", value: 89.52, color: C.gray },
+  { label: "CE · seed 2", value: 89.58, color: C.gray },
+  { label: "Fixed KD · seed 1", value: 89.75, color: C.teal },
+  { label: "Fixed KD · seed 2", value: 89.39, color: C.teal },
+  { label: "Adaptive · seed 1", value: 89.47, color: C.orange }
+], {
+  min: 88.5, max: 90.2, ticks: [88.5, 89, 89.5, 90, 90.2],
+  axisFormat: v => v.toFixed(1) + "%", valueFormat: v => v.toFixed(2) + "%",
+  labelWidth: 200, rowHeight: 36, aria: "Trail 2 seed comparison"
+});
+
+renderLine("chart-t3-val", [
+  { name: "Raw", points: DATA.curves.trail3.val_raw, color: C.teal, note: "best 81.60%" },
+  { name: "EMA", points: DATA.curves.trail3.val_ema, color: C.orange, note: "best 80.34%" }
+], {
+  yDomain: [0.05, 0.85], yFormat: pct, xLabel: "Epoch", yLabel: "Validation accuracy",
+  aria: "Trail 3 validation curves"
+});
+
+renderLine("chart-t3-ce", [
+  { name: "Train CE", points: DATA.curves.trail3.ce, color: C.navy, note: "final 0.925" }
+], {
+  yDomain: [0.85, 2.4], yFormat: v => v.toFixed(2), xLabel: "Epoch", yLabel: "Cross-entropy",
+  aria: "Trail 3 training CE"
+});
+
+renderLine("chart-t3-kl", [
+  { name: "KD KL", points: DATA.curves.trail3.kl, color: C.violet, note: "final 0.0054" }
+], {
+  yDomain: [0.005, 0.012], yFormat: v => v.toFixed(4), xLabel: "Epoch", yLabel: "KL (batchmean)",
+  aria: "Trail 3 KL term"
+});
+
+renderBars("chart-overall", [
+  { label: "Base paper · 0.18 M · test", value: 94.55, color: C.navy },
+  { label: "Our teacher · ResNet-50", value: 96.95, color: C.blue },
+  { label: "Trail 1 · CE · 226K · test", value: 89.52, color: C.gray },
+  { label: "Trail 1 · fixed KD · 226K · test", value: 89.95, color: C.teal },
+  { label: "Trail 2 · CE mean · 226K · test", value: 89.55, color: C.gray },
+  { label: "Trail 2 · fixed KD mean · 226K · test", value: 89.57, color: C.teal },
+  { label: "Trail 2 · adaptive · 226K · test", value: 89.47, color: C.orange },
+  { label: "Trail 3 · raw val · 0.18M SE", value: 81.60, color: C.red },
+  { label: "Trail 3 · EMA val · 0.18M SE", value: 80.34, color: C.red },
+  { label: "Teammate · 0.114M SE · test", value: 92.59, color: C.violet }
+], {
+  min: 75, max: 100, ticks: [75, 80, 85, 90, 95, 100],
+  axisFormat: v => v + "%", valueFormat: v => v.toFixed(2) + "%",
+  labelWidth: 300, rowHeight: 31, aria: "Accuracy comparison"
+});
+
+/* active nav */
+const sections = [...document.querySelectorAll("main section[id]")];
+const links = [...document.querySelectorAll("nav.toc a")];
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+    }
+  });
+}, { rootMargin: "-30% 0px -60% 0px", threshold: 0.1 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
